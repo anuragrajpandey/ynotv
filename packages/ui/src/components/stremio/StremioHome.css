@@ -92,7 +92,7 @@
 .stremio-meta-card:hover {
   transform: var(--stremio-card-hover-transform, translateY(-4px));
   border-color: var(--stremio-card-hover-border-color, transparent);
-  box-shadow: var(--stremio-card-hover-shadow, 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px var(--accent-glow, rgba(0, 212, 255, 0.05)));
+  box-shadow: var(--stremio-card-hover-shadow, 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px var(--accent-glow, rgba(255, 140, 0, 0.05)));
 }
 
 .stremio-meta-poster {
@@ -264,7 +264,7 @@
 .stremio-row-card:hover {
   transform: var(--stremio-card-hover-transform, translateY(-4px));
   border-color: var(--stremio-card-hover-border-color, transparent);
-  box-shadow: var(--stremio-card-hover-shadow, 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-glow, rgba(0, 212, 255, 0.05)));
+  box-shadow: var(--stremio-card-hover-shadow, 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-glow, rgba(255, 140, 0, 0.05)));
 }
 
 .stremio-row-poster {
@@ -342,7 +342,7 @@
 }
 
 .stremio-catalog-detail-view:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 /* Themed scrollbar for catalog detail view */
@@ -360,7 +360,7 @@
 }
 
 .stremio-catalog-detail-view::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 /* ─── Shimmer Loading Skeleton ────────────────────────────── */
@@ -446,7 +446,7 @@
 .stremio-rw-icon {
   width: 16px;
   height: 16px;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   flex-shrink: 0;
 }
 
@@ -465,7 +465,7 @@
 .stremio-rw-card:hover {
   transform: var(--stremio-card-hover-transform, translateY(-4px));
   border-color: var(--stremio-card-hover-border-color, transparent);
-  box-shadow: var(--stremio-card-hover-shadow, 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-glow, rgba(0, 212, 255, 0.05)));
+  box-shadow: var(--stremio-card-hover-shadow, 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-glow, rgba(255, 140, 0, 0.05)));
 }
 
 .stremio-rw-card--loading {
@@ -514,7 +514,7 @@
 
 .stremio-rw-progress-fill {
   height: 100%;
-  background: var(--stremio-rw-fill-bg, var(--accent-primary, #00d4ff));
+  background: var(--stremio-rw-fill-bg, var(--accent-primary, #ff8c00));
   box-shadow: var(--stremio-rw-fill-shadow, none);
   border-radius: 0 2px 2px 0;
   transition: width 0.3s ease;
@@ -682,7 +682,7 @@
   background: #0d0d0d;
   transform: translateY(-4px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .stremio-service-tile-btn img {
@@ -782,7 +782,7 @@
 }
 
 .stremio-row-card.landscape:hover .stremio-row-poster {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 15px var(--accent-glow, rgba(0, 212, 255, 0.08));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 15px var(--accent-glow, rgba(255, 140, 0, 0.08));
 }
 
 .stremio-row-poster.landscape {

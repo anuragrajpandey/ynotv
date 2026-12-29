@@ -34,7 +34,7 @@
 }
 
 .nuvio-search-bar-inner:focus-within {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
   background: rgba(0, 0, 0, 0.3);
 }
 
@@ -187,7 +187,7 @@
 }
 
 .nuvio-discover-item:hover .nuvio-discover-poster-wrap {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .nuvio-discover-poster {

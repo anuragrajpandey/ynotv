@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import { eventInvolvesTeam } from '../favoritesMatch';
 
 function makeEvent(homeId: string, awayId: string, leagueId: string): SportsEvent {

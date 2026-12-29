@@ -67,7 +67,7 @@
 }
 
 .stremio-addon-body:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .stremio-addon-body::-webkit-scrollbar {
@@ -84,7 +84,7 @@
 }
 
 .stremio-addon-body::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .stremio-addon-section-title {
@@ -118,8 +118,8 @@
 }
 
 .stremio-addon-input:focus {
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.5));
-  box-shadow: 0 0 10px var(--accent-glow, rgba(0, 212, 255, 0.1));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.5));
+  box-shadow: 0 0 10px var(--accent-glow, rgba(255, 140, 0, 0.1));
 }
 
 .stremio-addon-input::placeholder {
@@ -130,8 +130,8 @@
   padding: 10px 20px;
   border-radius: 8px;
   border: none;
-  background: linear-gradient(135deg, var(--accent-glow, rgba(0, 212, 255, 0.2)), var(--surface-color, rgba(0, 212, 255, 0.1)));
-  color: var(--accent-primary, #00d4ff);
+  background: linear-gradient(135deg, var(--accent-glow, rgba(255, 140, 0, 0.2)), var(--surface-color, rgba(255, 140, 0, 0.1)));
+  color: var(--accent-primary, #ff8c00);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
@@ -140,8 +140,8 @@
 }
 
 .stremio-addon-install-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--accent-glow, rgba(0, 212, 255, 0.3)), var(--surface-hover, rgba(0, 212, 255, 0.15)));
-  box-shadow: 0 0 15px var(--accent-glow, rgba(0, 212, 255, 0.15));
+  background: linear-gradient(135deg, var(--accent-glow, rgba(255, 140, 0, 0.3)), var(--surface-hover, rgba(255, 140, 0, 0.15)));
+  box-shadow: 0 0 15px var(--accent-glow, rgba(255, 140, 0, 0.15));
 }
 
 .stremio-addon-install-btn:disabled {
@@ -198,8 +198,8 @@
   font-size: 0.65rem;
   padding: 2px 6px;
   border-radius: 4px;
-  background: var(--accent-glow, rgba(0, 212, 255, 0.15));
-  color: var(--accent-primary, #00d4ff);
+  background: var(--accent-glow, rgba(255, 140, 0, 0.15));
+  color: var(--accent-primary, #ff8c00);
   text-transform: uppercase;
 }
 
@@ -340,32 +340,32 @@
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-  border: 1px solid var(--accent-primary, #00d4ff);
+  border: 1px solid var(--accent-primary, #ff8c00);
   background: transparent;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   display: inline-flex;
   align-items: center;
   gap: 6px;
   animation: pulse-sync-btn 2.5s infinite;
-  box-shadow: 0 0 8px rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
 }
 
 @keyframes pulse-sync-btn {
   0% {
-    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(0, 212, 255, 0);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 0%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-primary, #ff8c00) 0%, transparent);
   }
 }
 
 .stremio-addon-sync-btn:hover:not(:disabled) {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   color: #14141e;
-  box-shadow: 0 0 12px var(--accent-glow, rgba(0, 212, 255, 0.4));
+  box-shadow: 0 0 12px var(--accent-glow, rgba(255, 140, 0, 0.4));
 }
 
 .stremio-addon-sync-btn:disabled {

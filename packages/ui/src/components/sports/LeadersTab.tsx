@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { SportsTeam } from '@ynotv/core';
+import type { SportsTeam } from '@elitestockstv/core';
 import {
   getLeagueLeaders,
   type LeadersCategory,

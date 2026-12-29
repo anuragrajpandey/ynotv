@@ -1,12 +1,12 @@
 {
-  "name": "@ynotv/app",
+  "name": "@elitestockstv/app",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://github.com/tbeezy/ynotv",
+  "homepage": "https://github.com/anuragrajpandey/elitestocks",
   "author": {
-    "name": "tbeezy",
-    "email": "tbeezy@users.noreply.github.com"
+    "name": "EliteStocks TV",
+    "email": "anuragrajpandey@users.noreply.github.com"
   },
   "scripts": {
     "prebuild": "node scripts/download-ffmpeg.js",
@@ -16,8 +16,8 @@
     "tauri": "tauri"
   },
   "dependencies": {
-    "@ynotv/core": "workspace:*",
-    "@ynotv/ui": "workspace:*",
+    "@elitestockstv/core": "workspace:*",
+    "@elitestockstv/ui": "workspace:*",
     "@tauri-apps/api": "^2.1.1",
     "@tauri-apps/plugin-dialog": "^2.2.0",
     "@tauri-apps/plugin-fs": "^2.2.0",

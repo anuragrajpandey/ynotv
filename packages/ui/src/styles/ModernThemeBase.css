@@ -76,8 +76,8 @@ html, body, button, input, select, textarea {
    7. ANIMATIONS
    -------------------------------------------------- */
 @keyframes accent-glow {
-  0%, 100% { opacity: 1; box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary, #00d4ff) 70%, transparent); }
-  50% { opacity: 0.7; box-shadow: 0 0 16px color-mix(in srgb, var(--accent-primary, #00d4ff) 50%, transparent); }
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary, #ff8c00) 70%, transparent); }
+  50% { opacity: 0.7; box-shadow: 0 0 16px color-mix(in srgb, var(--accent-primary, #ff8c00) 50%, transparent); }
 }
 
 @keyframes live-pulse {
@@ -619,9 +619,9 @@ html[data-theme="light"] .category-manager-stats button:hover {
 
 html[data-theme="light"] .category-manager-actions button.active-toggle,
 html[data-theme="light"] .channel-manager-actions button.active-toggle {
-  background: color-mix(in srgb, var(--accent-primary, #00d4ff) 12%, rgba(0, 0, 0, 0.04)) !important;
-  color: var(--accent-primary, #00d4ff) !important;
-  border-color: color-mix(in srgb, var(--accent-primary, #00d4ff) 25%, rgba(0, 0, 0, 0.1)) !important;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, rgba(0, 0, 0, 0.04)) !important;
+  color: var(--accent-primary, #ff8c00) !important;
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 25%, rgba(0, 0, 0, 0.1)) !important;
 }
 
 html[data-theme="light"] .filter-words-panel {

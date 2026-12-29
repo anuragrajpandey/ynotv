@@ -64,9 +64,9 @@
 }
 
 .tvcal-sync {
-  background: rgba(0, 212, 255, 0.15) !important;
-  color: #00d4ff !important;
-  border-color: rgba(0, 212, 255, 0.3) !important;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent) !important;
+  color: var(--accent-primary, #ff8c00) !important;
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent) !important;
 }
 
 .tvcal-manage-btn {
@@ -147,8 +147,8 @@
 }
 
 .tvcal-day.today {
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
 }
 
 .tvcal-daynum {
@@ -159,7 +159,7 @@
 }
 
 .tvcal-day.today .tvcal-daynum {
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
 }
 
 .tvcal-daycontent {
@@ -198,7 +198,7 @@
 }
 
 .tvcal-ep-time {
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
   font-weight: 600;
   font-size: 0.7rem;
 }

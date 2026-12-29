@@ -2,11 +2,11 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "EliteStocks TV",
   "version": "2.5.2",
-  "identifier": "com.ynotv.app",
+  "identifier": "com.elitestockstv.app",
   "build": {
-    "beforeDevCommand": "pnpm --filter @ynotv/ui dev",
+    "beforeDevCommand": "pnpm --filter @elitestockstv/ui dev",
     "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "pnpm --filter @ynotv/ui build",
+    "beforeBuildCommand": "pnpm --filter @elitestockstv/ui build",
     "frontendDist": "../../ui/dist"
   },
   "app": {

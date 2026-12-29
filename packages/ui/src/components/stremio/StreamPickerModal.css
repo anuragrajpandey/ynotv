@@ -67,7 +67,7 @@
 }
 
 .stremio-picker-body:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .stremio-picker-body::-webkit-scrollbar {
@@ -84,7 +84,7 @@
 }
 
 .stremio-picker-body::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .stremio-picker-section-title {
@@ -120,8 +120,8 @@
 
 .stremio-picker-item:hover {
   background: var(--surface-hover, rgba(255, 255, 255, 0.08));
-  border-color: var(--stremio-card-hover-border-color, var(--accent-primary, rgba(0, 212, 255, 0.3)));
-  box-shadow: var(--stremio-card-hover-shadow, 0 0 12px var(--accent-glow, rgba(0, 212, 255, 0.1)));
+  border-color: var(--stremio-card-hover-border-color, var(--accent-primary, rgba(255, 140, 0, 0.3)));
+  box-shadow: var(--stremio-card-hover-shadow, 0 0 12px var(--accent-glow, rgba(255, 140, 0, 0.1)));
   transform: var(--stremio-card-hover-transform, none);
 }
 
@@ -153,9 +153,9 @@
 
 .stremio-picker-item-download:hover {
   background: var(--surface-hover, rgba(255, 255, 255, 0.08));
-  border-color: var(--stremio-card-hover-border-color, var(--accent-primary, rgba(0, 212, 255, 0.3)));
-  color: var(--accent-primary, #00d4ff);
-  box-shadow: var(--stremio-card-hover-shadow, 0 0 12px var(--accent-glow, rgba(0, 212, 255, 0.1)));
+  border-color: var(--stremio-card-hover-border-color, var(--accent-primary, rgba(255, 140, 0, 0.3)));
+  color: var(--accent-primary, #ff8c00);
+  box-shadow: var(--stremio-card-hover-shadow, 0 0 12px var(--accent-glow, rgba(255, 140, 0, 0.1)));
   transform: var(--stremio-card-hover-transform, none);
 }
 
@@ -165,8 +165,8 @@
 }
 
 .stremio-picker-item-download.downloading {
-  color: #00d4ff;
-  border-color: rgba(0, 212, 255, 0.3);
+  color: var(--accent-primary, #ff8c00);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
 }
 
 .stremio-picker-item-name {

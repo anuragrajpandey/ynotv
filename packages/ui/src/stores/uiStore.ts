@@ -6,7 +6,7 @@
  */
 
 import { create } from 'zustand';
-import type { SportsTabId } from '@ynotv/core';
+import type { SportsTabId } from '@elitestockstv/core';
 import type { MediaItem } from '../types/media';
 import type { StremioMetaPreview, StremioMeta } from '../types/stremio';
 import type { NuvioCollectionFolder } from '../services/nuvio-api';

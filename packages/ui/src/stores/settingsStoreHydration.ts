@@ -18,6 +18,8 @@ import i18n, { isSupportedLocale } from '../i18n';
    missing values.
    --------------------------------------------------------------------------- */
 
+import { isLowEndDevice, LOW_END_SETTINGS } from '../utils/performanceProfile';
+
 // The theme picker's id set is the source of truth; keep a copy here so the
 // store layer validates without importing a component (ThemeTab renders THEMES).
 const THEME_IDS: ReadonlySet<string> = new Set([
@@ -268,6 +270,25 @@ async function hydrateSettingsStore(): Promise<void> {
         }
       }
 
+      // Low-end PCs start with the lighter visual settings. Runs once, and only
+      // if the user has never chosen any of them. Changeable in Performance.
+      if (!data.performanceProfileChecked) {
+        data.performanceProfileChecked = true;
+        const untouched = Object.keys(LOW_END_SETTINGS).every(
+          (key) => (data as Record<string, unknown>)[key] === undefined,
+        );
+        const patch = {
+          performanceProfileChecked: true,
+          ...(untouched && isLowEndDevice() ? LOW_END_SETTINGS : {}),
+        };
+        Object.assign(data, patch);
+        try {
+          window.storage.updateSettings(patch as any).catch(() => {});
+        } catch (e) {
+          console.warn('[settingsHydration] Failed to persist performance profile:', e);
+        }
+      }
+
       // collapseSourceCategoriesOnStartup default ON migration: runs once for
       // users upgrading or installing. If the flag is missing, force it ON once
       // and mark the migration done. If a user later turns it off, the flag
@@ -286,8 +307,8 @@ async function hydrateSettingsStore(): Promise<void> {
 
       if (data.savedVolume !== undefined) {
         try {
-          if (localStorage.getItem('ynotv_volume') === null) {
-            localStorage.setItem('ynotv_volume', String(data.savedVolume));
+          if (localStorage.getItem('elitestocks_volume') === null) {
+            localStorage.setItem('elitestocks_volume', String(data.savedVolume));
           }
         } catch {}
       }
@@ -572,7 +593,7 @@ async function hydrateSettingsStore(): Promise<void> {
       // Theme — Tauri storage is authoritative; localStorage mirror is the
       // fallback (the mirror is seeded at module load for first paint, so a
       // fresh install without a stored theme resolves to the default below).
-      const savedTheme: ThemeId = (data.theme as ThemeId) || (localStorageTheme as ThemeId) || 'dark-cyan';
+      const savedTheme: ThemeId = (data.theme as ThemeId) || (localStorageTheme as ThemeId) || 'dark-orange';
       store.setState({ theme: savedTheme });
 
       // Propagate Tauri values to localStorage

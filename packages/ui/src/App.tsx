@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { lazy, Suspense, useState, useEffect, useCallback, useRef, useMemo } from 'react';
 
 // Auto-sync check interval: 10 minutes
 const AUTO_SYNC_CHECK_INTERVAL_MS = 10 * 60 * 1000;
@@ -19,7 +19,8 @@ import { checkForUpdates, checkForUpdatesSilent } from './services/updater';
 import { getCachedSettings } from './services/settings-cache';
 import { startAutoBackupScheduler, stopAutoBackupScheduler } from './services/autoBackup';
 import { pruneLogoCache } from './services/logoCache';
-import { Settings } from './components/Settings';
+import './lazyStyles';
+import { LoginScreen } from './components/LoginScreen/LoginScreen';
 import type { SettingsTabId } from './components/settings/SettingsSidebar';
 import { useModal } from './components/Modal';
 
@@ -35,9 +36,7 @@ import { CategoryStrip } from './components/CategoryStrip';
 import { ChannelPanel } from './components/ChannelPanel';
 import { MoviesPage } from './components/MoviesPage';
 import { SeriesPage } from './components/SeriesPage';
-import { DvrDashboard } from './components/DvrDashboard';
 import { SportsHub, SportsMultiviewOverlay } from './components/sports/SportsHub';
-import { TVCalendarPage } from './components/TVCalendarPage';
 import { LiveSportsOverlay } from './components/LiveSportsOverlay';
 import { SportsLiveGameSidebar } from './components/sports/SportsLiveGameSidebar';
 import { LiveGamesModal } from './components/sports/LiveGamesModal';
@@ -132,8 +131,6 @@ import { useLayoutPersistence, type LayoutMode } from './hooks/useLayoutPersiste
 import { useMpvListeners } from './hooks/useMpvListeners';
 import { AdvancedSearchModal, type AdvancedSearchConfig } from './components/AdvancedSearchModal';
 import { ChannelProbeModal } from './components/ChannelProbeModal';
-import { StremioPage } from './components/stremio/StremioPage';
-import { NuvioPage } from './components/nuvio/NuvioPage';
 import { useStremioAddonStore } from './stores/stremioAddonStore';
 import { useStremioWatchStore } from './stores/stremioWatchStore';
 import { useStremioAuthStore } from './stores/stremioAuthStore';
@@ -230,6 +227,14 @@ async function resolveChannelNavList(
   return { list, index, resolvedCategoryId };
 }
 
+// Heavy screens are loaded the first time they are opened, so startup only
+// parses what is visible.
+const Settings = lazy(() => import('./components/Settings').then((m) => ({ default: m.Settings })));
+const DvrDashboard = lazy(() => import('./components/DvrDashboard').then((m) => ({ default: m.DvrDashboard })));
+const TVCalendarPage = lazy(() => import('./components/TVCalendarPage').then((m) => ({ default: m.TVCalendarPage })));
+const StremioPage = lazy(() => import('./components/stremio/StremioPage').then((m) => ({ default: m.StremioPage })));
+const NuvioPage = lazy(() => import('./components/nuvio/NuvioPage').then((m) => ({ default: m.NuvioPage })));
+
 // ============================================================================
 // TransitionView Component
 // ============================================================================
@@ -263,7 +268,7 @@ function TransitionView({ visible, children }: TransitionViewProps) {
 
   return (
     <div className={`view-transition-container ${animationClass}`}>
-      {children}
+      <Suspense fallback={null}>{children}</Suspense>
     </div>
   );
 }
@@ -786,7 +791,7 @@ function App() {
 
   const [audioVisualizerMode, setAudioVisualizerMode] = useState<VisualizerMode>(() => {
     try {
-      return (localStorage.getItem('ynotv_audio_visualizer_mode') as VisualizerMode) || 'spectrum';
+      return (localStorage.getItem('elitestocks_audio_visualizer_mode') as VisualizerMode) || 'spectrum';
     } catch {
       return 'spectrum';
     }
@@ -795,7 +800,7 @@ function App() {
   const handleSetAudioVisualizerMode = useCallback((mode: VisualizerMode) => {
     setAudioVisualizerMode(mode);
     try {
-      localStorage.setItem('ynotv_audio_visualizer_mode', mode);
+      localStorage.setItem('elitestocks_audio_visualizer_mode', mode);
     } catch {}
   }, []);
 
@@ -1687,7 +1692,7 @@ function useTmdbPresencePoster(
   // ==========================================================================
   const [pipAspectRatio, setPipAspectRatio] = useState<AspectRatioMode>(() => {
     try {
-      const v = localStorage.getItem('ynotv_pip_aspect_ratio');
+      const v = localStorage.getItem('elitestocks_pip_aspect_ratio');
       return (v as AspectRatioMode) || 'fit';
     } catch { return 'fit'; }
   });
@@ -2034,9 +2039,9 @@ function useTmdbPresencePoster(
   // every dispatched directional action.
   useEffect(() => {
     const onSpatialActivity = () => handleMouseMovePip();
-    window.addEventListener('ynotv:spatial-activity', onSpatialActivity);
+    window.addEventListener('elitestocks:spatial-activity', onSpatialActivity);
     return () => {
-      window.removeEventListener('ynotv:spatial-activity', onSpatialActivity);
+      window.removeEventListener('elitestocks:spatial-activity', onSpatialActivity);
     };
   }, [handleMouseMovePip]);
 
@@ -2075,7 +2080,7 @@ function useTmdbPresencePoster(
   // Persist & apply PiP aspect ratio
   const handleSetPipAspectRatio = useCallback(async (mode: AspectRatioMode) => {
     setPipAspectRatio(mode);
-    try { localStorage.setItem('ynotv_pip_aspect_ratio', mode); } catch {}
+    try { localStorage.setItem('elitestocks_pip_aspect_ratio', mode); } catch {}
     if (mpvReady && pipMode) {
       await applyAspectRatio(mode).catch(() => {});
     }
@@ -2358,6 +2363,17 @@ function useTmdbPresencePoster(
   // What's New Modal State
   // ==========================================================================
   const [whatsNewModalOpen, setWhatsNewModalOpen] = useState(false);
+
+  // Sign-in screen: offered on every launch until a playlist exists. Closing
+  // it only hides it for this run.
+  const [loginOpen, setLoginOpen] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    window.storage?.getSources().then((result) => {
+      if (!cancelled && result.success !== false && (result.data?.length ?? 0) === 0) setLoginOpen(true);
+    });
+    return () => { cancelled = true; };
+  }, []);
   const [appVersion, setAppVersion] = useState('');
 
   // ==========================================================================
@@ -2443,8 +2459,8 @@ function useTmdbPresencePoster(
     const handleToggleLiveGameSidebar = () => {
       setLiveGamesModalOpen((prev) => !prev);
     };
-    window.addEventListener('ynotv:gamepad-toggle-live-game-sidebar', handleToggleLiveGameSidebar);
-    return () => window.removeEventListener('ynotv:gamepad-toggle-live-game-sidebar', handleToggleLiveGameSidebar);
+    window.addEventListener('elitestocks:gamepad-toggle-live-game-sidebar', handleToggleLiveGameSidebar);
+    return () => window.removeEventListener('elitestocks:gamepad-toggle-live-game-sidebar', handleToggleLiveGameSidebar);
   }, []);
 
   // Close the Live Game Sidebar drawer and the Live Games modal when the user
@@ -2711,8 +2727,8 @@ function useTmdbPresencePoster(
         }
       }
     };
-    window.addEventListener('ynotv:remote-search-query', handleRemoteSearchQuery);
-    return () => window.removeEventListener('ynotv:remote-search-query', handleRemoteSearchQuery);
+    window.addEventListener('elitestocks:remote-search-query', handleRemoteSearchQuery);
+    return () => window.removeEventListener('elitestocks:remote-search-query', handleRemoteSearchQuery);
   }, []);
 
   // Text typed in the phone remote's type-into-field modal routes to whichever
@@ -2728,8 +2744,8 @@ function useTmdbPresencePoster(
         field.commit(text);
       }
     };
-    window.addEventListener('ynotv:remote-text-input', handleRemoteTextInput);
-    return () => window.removeEventListener('ynotv:remote-text-input', handleRemoteTextInput);
+    window.addEventListener('elitestocks:remote-text-input', handleRemoteTextInput);
+    return () => window.removeEventListener('elitestocks:remote-text-input', handleRemoteTextInput);
   }, []);
 
   // Determine active filters for search
@@ -2988,7 +3004,7 @@ function useTmdbPresencePoster(
   }, [handlePlayChannelWrapper]);
 
   // ==========================================================================
-  // Stremio Playback Handler (listens for ynotv:stremio-play events)
+  // Stremio Playback Handler (listens for elitestocks:stremio-play events)
   // ==========================================================================
   const handlePlayVodRef = useRef(handlePlayVod);
   useEffect(() => { handlePlayVodRef.current = handlePlayVod; }, [handlePlayVod]);
@@ -3207,8 +3223,8 @@ function useTmdbPresencePoster(
         console.error('[Stremio] Playback handler error:', err);
       }
     };
-    window.addEventListener('ynotv:stremio-play', handler);
-    return () => window.removeEventListener('ynotv:stremio-play', handler);
+    window.addEventListener('elitestocks:stremio-play', handler);
+    return () => window.removeEventListener('elitestocks:stremio-play', handler);
   }, []);
 
   // Stream switch handler for SourcePickerModal
@@ -3217,7 +3233,7 @@ function useTmdbPresencePoster(
     const episodeVideo = stremioEpisodeVideoRef.current;
     const isNuvio = stremioIsNuvioRef.current;
     if (!meta) return;
-    window.dispatchEvent(new CustomEvent('ynotv:stremio-play', {
+    window.dispatchEvent(new CustomEvent('elitestocks:stremio-play', {
       detail: { stream, meta, episodeVideo, isNuvio },
     }));
   }, []);
@@ -3246,8 +3262,8 @@ function useTmdbPresencePoster(
         logoUrl,
       }, undefined, targetMode);
     };
-    window.addEventListener('ynotv:play-url', handler);
-    return () => window.removeEventListener('ynotv:play-url', handler);
+    window.addEventListener('elitestocks:play-url', handler);
+    return () => window.removeEventListener('elitestocks:play-url', handler);
   }, []);
 
   // ==========================================================================
@@ -3260,8 +3276,8 @@ function useTmdbPresencePoster(
       setActiveViewRef.current?.('stremio');
       useUIStore.getState().stremioNavigate({ view: 'person', personId });
     };
-    window.addEventListener('ynotv:navigate-to-person', navigateHandler);
-    return () => window.removeEventListener('ynotv:navigate-to-person', navigateHandler);
+    window.addEventListener('elitestocks:navigate-to-person', navigateHandler);
+    return () => window.removeEventListener('elitestocks:navigate-to-person', navigateHandler);
   }, []);
 
   useEffect(() => {
@@ -3279,8 +3295,8 @@ function useTmdbPresencePoster(
         setActiveViewRef.current?.('series');
       }
     };
-    window.addEventListener('ynotv:search-vod', searchHandler);
-    return () => window.removeEventListener('ynotv:search-vod', searchHandler);
+    window.addEventListener('elitestocks:search-vod', searchHandler);
+    return () => window.removeEventListener('elitestocks:search-vod', searchHandler);
   }, []);
 
 
@@ -4659,32 +4675,32 @@ function useTmdbPresencePoster(
       }
     };
 
-    window.addEventListener('ynotv:navigate-view', onNavView);
-    window.addEventListener('ynotv:gamepad-play-pause', onPlayPause);
-    window.addEventListener('ynotv:gamepad-seek', onSeek);
-    window.addEventListener('ynotv:gamepad-channel-step', onChannelStep);
-    window.addEventListener('ynotv:gamepad-toggle-fullscreen', onFullscreen);
-    window.addEventListener('ynotv:gamepad-toggle-mute', onMute);
-    window.addEventListener('ynotv:gamepad-volume-step', onVolumeStep);
-    window.addEventListener('ynotv:gamepad-set-volume', onSetVolume);
-    window.addEventListener('ynotv:gamepad-open-subtitles', onSubtitles);
-    window.addEventListener('ynotv:gamepad-open-search', onSearch);
-    window.addEventListener('ynotv:gamepad-toggle-transparent-guide', onToggleTransparentGuide);
-    window.addEventListener('ynotv:gamepad-toggle-overlay', onToggleOverlay);
+    window.addEventListener('elitestocks:navigate-view', onNavView);
+    window.addEventListener('elitestocks:gamepad-play-pause', onPlayPause);
+    window.addEventListener('elitestocks:gamepad-seek', onSeek);
+    window.addEventListener('elitestocks:gamepad-channel-step', onChannelStep);
+    window.addEventListener('elitestocks:gamepad-toggle-fullscreen', onFullscreen);
+    window.addEventListener('elitestocks:gamepad-toggle-mute', onMute);
+    window.addEventListener('elitestocks:gamepad-volume-step', onVolumeStep);
+    window.addEventListener('elitestocks:gamepad-set-volume', onSetVolume);
+    window.addEventListener('elitestocks:gamepad-open-subtitles', onSubtitles);
+    window.addEventListener('elitestocks:gamepad-open-search', onSearch);
+    window.addEventListener('elitestocks:gamepad-toggle-transparent-guide', onToggleTransparentGuide);
+    window.addEventListener('elitestocks:gamepad-toggle-overlay', onToggleOverlay);
 
     return () => {
-      window.removeEventListener('ynotv:navigate-view', onNavView);
-      window.removeEventListener('ynotv:gamepad-play-pause', onPlayPause);
-      window.removeEventListener('ynotv:gamepad-seek', onSeek);
-      window.removeEventListener('ynotv:gamepad-channel-step', onChannelStep);
-      window.removeEventListener('ynotv:gamepad-toggle-fullscreen', onFullscreen);
-      window.removeEventListener('ynotv:gamepad-toggle-mute', onMute);
-      window.removeEventListener('ynotv:gamepad-volume-step', onVolumeStep);
-      window.removeEventListener('ynotv:gamepad-set-volume', onSetVolume);
-      window.removeEventListener('ynotv:gamepad-open-subtitles', onSubtitles);
-      window.removeEventListener('ynotv:gamepad-open-search', onSearch);
-      window.removeEventListener('ynotv:gamepad-toggle-transparent-guide', onToggleTransparentGuide);
-      window.removeEventListener('ynotv:gamepad-toggle-overlay', onToggleOverlay);
+      window.removeEventListener('elitestocks:navigate-view', onNavView);
+      window.removeEventListener('elitestocks:gamepad-play-pause', onPlayPause);
+      window.removeEventListener('elitestocks:gamepad-seek', onSeek);
+      window.removeEventListener('elitestocks:gamepad-channel-step', onChannelStep);
+      window.removeEventListener('elitestocks:gamepad-toggle-fullscreen', onFullscreen);
+      window.removeEventListener('elitestocks:gamepad-toggle-mute', onMute);
+      window.removeEventListener('elitestocks:gamepad-volume-step', onVolumeStep);
+      window.removeEventListener('elitestocks:gamepad-set-volume', onSetVolume);
+      window.removeEventListener('elitestocks:gamepad-open-subtitles', onSubtitles);
+      window.removeEventListener('elitestocks:gamepad-open-search', onSearch);
+      window.removeEventListener('elitestocks:gamepad-toggle-transparent-guide', onToggleTransparentGuide);
+      window.removeEventListener('elitestocks:gamepad-toggle-overlay', onToggleOverlay);
     };
   }, []);
 
@@ -4981,10 +4997,10 @@ function useTmdbPresencePoster(
       try {
         const currentVersion = await getVersion();
         setAppVersion(currentVersion);
-        const lastVersion = localStorage.getItem('ynotv_last_version');
+        const lastVersion = localStorage.getItem('elitestocks_last_version');
         if (!lastVersion || lastVersion !== currentVersion) {
           setWhatsNewModalOpen(true);
-          localStorage.setItem('ynotv_last_version', currentVersion);
+          localStorage.setItem('elitestocks_last_version', currentVersion);
         }
       } catch (err) {
         console.error('[App] Failed to check for What\'s New:', err);
@@ -6362,6 +6378,7 @@ function useTmdbPresencePoster(
 
       {/* Settings Panel - as popup overlay */}
       {showSettingsPopup && (
+        <Suspense fallback={null}>
         <Settings
           language={language}
           onLanguageChange={setLanguage}
@@ -6504,6 +6521,7 @@ function useTmdbPresencePoster(
           epgMetadataBadgeAudioBitrateSports={epgMetadataBadgeAudioBitrateSports}
           onEpgMetadataBadgeAudioBitrateSportsChange={setEpgMetadataBadgeAudioBitrateSports}
         />
+        </Suspense>
       )}
 
       {/* Movies Page */}
@@ -6682,6 +6700,7 @@ function useTmdbPresencePoster(
       />
 
       {/* Sync Toast Notifications */}
+      {loginOpen && !showSettingsPopup && <LoginScreen onClose={() => setLoginOpen(false)} />}
       <ToastContainer />
 
       {/* Active sync status toast (mirrors the hero screen sync indicator) */}
@@ -6727,7 +6746,7 @@ function useTmdbPresencePoster(
         >
           {/* Title row */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 500 }}>
-            <span style={{ color: 'var(--accent, #00d4ff)', fontSize: '15px' }}>🖥️</span>
+            <span style={{ color: 'var(--accent, #ff8c00)', fontSize: '15px' }}>🖥️</span>
             <span style={{ opacity: 0.95, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '180px' }}>
               {popout.content?.type === 'channel'
                 ? popout.content.channel.name
@@ -6803,7 +6822,7 @@ function useTmdbPresencePoster(
                 background: popoutAlwaysOnTop ? 'rgba(0, 212, 255, 0.25)' : 'rgba(255,255,255,0.1)',
                 border: 'none',
                 borderRadius: '8px',
-                color: popoutAlwaysOnTop ? 'var(--accent, #00d4ff)' : '#fff',
+                color: popoutAlwaysOnTop ? 'var(--accent, #ff8c00)' : '#fff',
                 width: '32px',
                 height: '32px',
                 display: 'flex',
@@ -6866,7 +6885,7 @@ function useTmdbPresencePoster(
               onChange={(e) => setPopoutVolume(parseInt(e.target.value, 10))}
               style={{
                 flex: 1,
-                accentColor: 'var(--accent, #00d4ff)',
+                accentColor: 'var(--accent, #ff8c00)',
                 height: '4px',
               }}
             />
@@ -6882,7 +6901,7 @@ function useTmdbPresencePoster(
 
       {/* What's New Modal */}
       <WhatsNewModal
-        isOpen={whatsNewModalOpen}
+        isOpen={whatsNewModalOpen && !loginOpen}
         onClose={() => setWhatsNewModalOpen(false)}
         version={appVersion}
       />
@@ -6905,7 +6924,7 @@ function useTmdbPresencePoster(
             const params = sourcePickerParams;
             setSourcePickerParams(null);
             window.dispatchEvent(
-              new CustomEvent('ynotv:stremio-play', {
+              new CustomEvent('elitestocks:stremio-play', {
                 detail: {
                   meta: params.meta,
                   episodeVideo: params.video,

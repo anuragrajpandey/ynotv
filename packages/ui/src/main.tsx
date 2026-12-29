@@ -1,3 +1,5 @@
+// Must stay the first import: stores read localStorage as soon as they load.
+import './services/migrateLegacyKeys';
 import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';

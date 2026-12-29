@@ -468,7 +468,7 @@ export const useDownloadStore = create<DownloadState>()(
       },
     }),
     {
-      name: 'ynotv-media-downloads',
+      name: 'elitestocks-media-downloads',
       partialize: (state) => ({ downloads: state.downloads }),
       onRehydrateStorage: () => (state) => {
         if (state && state.downloads) {

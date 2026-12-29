@@ -145,7 +145,7 @@
   min-width: 300px;
   max-width: 420px;
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(0, 122, 255, 0.14), rgba(0, 212, 255, 0.08));
+  background: linear-gradient(135deg, rgba(0, 122, 255, 0.14), rgba(255, 140, 0, 0.08));
   border: 1px solid rgba(0, 180, 255, 0.28);
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.35),
@@ -168,10 +168,10 @@
   flex-shrink: 0;
   margin-top: 2px;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #00d4ff;
+  border-top-color: var(--accent-primary, #ff8c00);
   border-radius: 50%;
   animation: spin 1s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.4));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent));
 }
 
 .sync-toast__body {
@@ -211,7 +211,7 @@
   display: block;
   height: 100%;
   border-radius: 2px;
-  background: linear-gradient(90deg, #00a2ff, #00d4ff);
+  background: linear-gradient(90deg, #00a2ff, var(--accent-primary, #ff8c00));
   box-shadow: 0 0 8px rgba(0, 190, 255, 0.5);
   transition: width 0.3s ease;
 }

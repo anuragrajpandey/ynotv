@@ -14,7 +14,7 @@ export interface DiscordSettings {
 }
 
 const VIEW_LABELS: Record<string, string> = {
-  none: 'discord:browsingYnotv',
+  none: 'discord:browsingApp',
   guide: 'discord:browsingLiveTv',
   movies: 'discord:browsingMovies',
   series: 'discord:browsingSeries',
@@ -80,7 +80,7 @@ export function useDiscordPresence(
       return;
     }
 
-    const labelKey = VIEW_LABELS[activeView] ?? 'discord:browsingYnotv';
-    setBrowsePresence({ details: i18n.t(labelKey, { defaultValue: i18n.t('discord:browsingYnotv') }) });
+    const labelKey = VIEW_LABELS[activeView] ?? 'discord:browsingApp';
+    setBrowsePresence({ details: i18n.t(labelKey, { defaultValue: i18n.t('discord:browsingApp') }) });
   }, [activeView, moviesSelectedItem, seriesSelectedItem, settings.discordRichPresence]);
 }

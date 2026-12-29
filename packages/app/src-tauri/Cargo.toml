@@ -1,8 +1,8 @@
 [package]
-name = "ynotv"
+name = "elitestocks-tv"
 version = "2.5.2"
-description = "A Tauri App"
-authors = ["tbeezy"]
+description = "EliteStocks TV desktop IPTV player"
+authors = ["EliteStocks TV"]
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -11,7 +11,7 @@ edition = "2021"
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
-name = "packagesapp_lib"
+name = "elitestocks_tv_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -144,6 +144,12 @@ windows = { version = "0.58", features = [
 
 [dev-dependencies]
 tempfile = "3"
+
+# Smaller, faster release binary (matters on low-end PCs).
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
 
 [patch.crates-io]
 # Local patch adds: set_read_timeout(), receive_nonblocking(), connect_with_timeout()

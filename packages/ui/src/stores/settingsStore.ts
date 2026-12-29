@@ -654,7 +654,7 @@ const DEFAULT_CUSTOM_THEME_CONFIG: CustomThemeConfig = {
   gradientEnd: '#2d1b4e',
   gradientColor4: '#1a0b2e',
   gradientColor5: '#2d1b4e',
-  accentColor: '#00d4ff',
+  accentColor: '#ff8c00',
   textColor: '#ffffff',
   textSecondaryColor: 'rgba(255,255,255,0.7)',
   surfaceColor: '#282828',
@@ -767,7 +767,7 @@ function getInitialTheme(): ThemeId {
     const activeDomTheme = document.documentElement.getAttribute('data-theme');
     if (activeDomTheme) return activeDomTheme as ThemeId;
   }
-  return 'dark-cyan';
+  return 'dark-orange';
 }
 
 function getInitialCustomThemeConfig(): CustomThemeConfig {
@@ -1475,19 +1475,19 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   setCatchupStartPadding: (padding) => {
     set({ catchupStartPadding: padding });
     persistSettings({ catchupStartPadding: padding }, true);
-    dispatchAppEvent('ynotv:catchup-settings-changed', { catchupStartPadding: padding });
+    dispatchAppEvent('elitestocks:catchup-settings-changed', { catchupStartPadding: padding });
   },
   catchupEndPadding: 0,
   setCatchupEndPadding: (padding) => {
     set({ catchupEndPadding: padding });
     persistSettings({ catchupEndPadding: padding }, true);
-    dispatchAppEvent('ynotv:catchup-settings-changed', { catchupEndPadding: padding });
+    dispatchAppEvent('elitestocks:catchup-settings-changed', { catchupEndPadding: padding });
   },
   catchupContinuePlaying: false,
   setCatchupContinuePlaying: (continuePlaying) => {
     set({ catchupContinuePlaying: continuePlaying });
     persistSettings({ catchupContinuePlaying: continuePlaying });
-    dispatchAppEvent('ynotv:catchup-settings-changed', { catchupContinuePlaying: continuePlaying });
+    dispatchAppEvent('elitestocks:catchup-settings-changed', { catchupContinuePlaying: continuePlaying });
   },
 
   // VOD
@@ -1495,61 +1495,61 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   setVodAutoPlayNextEpisode: (enabled) => {
     set({ vodAutoPlayNextEpisode: enabled });
     persistSettings({ vodAutoPlayNextEpisode: enabled });
-    dispatchAppEvent('ynotv:vod-settings-changed', { vodAutoPlayNextEpisode: enabled });
+    dispatchAppEvent('elitestocks:vod-settings-changed', { vodAutoPlayNextEpisode: enabled });
   },
   vodShowSourceBadge: false,
   setVodShowSourceBadge: (enabled) => {
     set({ vodShowSourceBadge: enabled });
     persistSettings({ vodShowSourceBadge: enabled });
-    dispatchAppEvent('ynotv:vod-settings-changed', { vodShowSourceBadge: enabled });
+    dispatchAppEvent('elitestocks:vod-settings-changed', { vodShowSourceBadge: enabled });
   },
   blurUnwatchedEpisodes: false,
   setBlurUnwatchedEpisodes: (enabled) => {
     set({ blurUnwatchedEpisodes: enabled });
     persistSettings({ blurUnwatchedEpisodes: enabled });
-    dispatchAppEvent('ynotv:vod-settings-changed', { blurUnwatchedEpisodes: enabled });
+    dispatchAppEvent('elitestocks:vod-settings-changed', { blurUnwatchedEpisodes: enabled });
   },
   useScrollwheelSeek: false,
   setUseScrollwheelSeek: (enabled) => {
     set({ useScrollwheelSeek: enabled });
     persistSettings({ useScrollwheelSeek: enabled });
-    dispatchAppEvent('ynotv:vod-settings-changed', { useScrollwheelSeek: enabled });
+    dispatchAppEvent('elitestocks:vod-settings-changed', { useScrollwheelSeek: enabled });
   },
   useScrollwheelSeekInvert: false,
   setUseScrollwheelSeekInvert: (enabled) => {
     set({ useScrollwheelSeekInvert: enabled });
     persistSettings({ useScrollwheelSeekInvert: enabled });
-    dispatchAppEvent('ynotv:vod-settings-changed', { useScrollwheelSeekInvert: enabled });
+    dispatchAppEvent('elitestocks:vod-settings-changed', { useScrollwheelSeekInvert: enabled });
   },
   failoverGroupShowSource: false,
   setFailoverGroupShowSource: (enabled) => {
     set({ failoverGroupShowSource: enabled });
     persistSettings({ failoverGroupShowSource: enabled });
-    dispatchAppEvent('ynotv:livetv-settings-changed', { failoverGroupShowSource: enabled });
+    dispatchAppEvent('elitestocks:livetv-settings-changed', { failoverGroupShowSource: enabled });
   },
   failoverAlwaysPlayPrimary: false,
   setFailoverAlwaysPlayPrimary: (enabled) => {
     set({ failoverAlwaysPlayPrimary: enabled });
     persistSettings({ failoverAlwaysPlayPrimary: enabled });
-    dispatchAppEvent('ynotv:livetv-settings-changed', { failoverAlwaysPlayPrimary: enabled });
+    dispatchAppEvent('elitestocks:livetv-settings-changed', { failoverAlwaysPlayPrimary: enabled });
   },
   failoverKeepView: false,
   setFailoverKeepView: (enabled) => {
     set({ failoverKeepView: enabled });
     persistSettings({ failoverKeepView: enabled });
-    dispatchAppEvent('ynotv:livetv-settings-changed', { failoverKeepView: enabled });
+    dispatchAppEvent('elitestocks:livetv-settings-changed', { failoverKeepView: enabled });
   },
   showFailoverLiveTvWidget: true,
   setShowFailoverLiveTvWidget: (enabled) => {
     set({ showFailoverLiveTvWidget: enabled });
     persistSettings({ showFailoverLiveTvWidget: enabled });
-    dispatchAppEvent('ynotv:livetv-settings-changed', { showFailoverLiveTvWidget: enabled });
+    dispatchAppEvent('elitestocks:livetv-settings-changed', { showFailoverLiveTvWidget: enabled });
   },
   showFailoverMediaBarWidget: true,
   setShowFailoverMediaBarWidget: (enabled) => {
     set({ showFailoverMediaBarWidget: enabled });
     persistSettings({ showFailoverMediaBarWidget: enabled });
-    dispatchAppEvent('ynotv:livetv-settings-changed', { showFailoverMediaBarWidget: enabled });
+    dispatchAppEvent('elitestocks:livetv-settings-changed', { showFailoverMediaBarWidget: enabled });
   },
 
   // Custom scrollbar
@@ -1592,19 +1592,19 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   setStreamingCatalogsEnabled: (enabled) => {
     set({ streamingCatalogsEnabled: enabled });
     persistSettings({ streamingCatalogsEnabled: enabled });
-    dispatchAppEvent('ynotv:streaming-catalogs-changed', {});
+    dispatchAppEvent('elitestocks:streaming-catalogs-changed', {});
   },
   streamingNuvioCatalogsEnabled: true,
   setStreamingNuvioCatalogsEnabled: (enabled) => {
     set({ streamingNuvioCatalogsEnabled: enabled });
     persistSettings({ streamingNuvioCatalogsEnabled: enabled });
-    dispatchAppEvent('ynotv:streaming-catalogs-changed', {});
+    dispatchAppEvent('elitestocks:streaming-catalogs-changed', {});
   },
   enabledStreamingServices: ['netflix', 'disney', 'hulu', 'prime', 'apple', 'max', 'paramount', 'peacock'],
   setEnabledStreamingServices: (services) => {
     set({ enabledStreamingServices: services });
     persistSettings({ enabledStreamingServices: services });
-    dispatchAppEvent('ynotv:streaming-catalogs-changed', {});
+    dispatchAppEvent('elitestocks:streaming-catalogs-changed', {});
   },
 
   // VOD trailer preferences
@@ -1625,7 +1625,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   setTmdbApiKey: (key) => {
     set({ tmdbApiKey: key });
     persistSettings({ tmdbApiKey: key });
-    dispatchAppEvent('ynotv:tmdb-key-changed', {});
+    dispatchAppEvent('elitestocks:tmdb-key-changed', {});
   },
   tmdbLanguage: cachedSettings?.tmdbLanguage ?? 'en-US',
   setTmdbLanguage: (language) => {
@@ -1747,7 +1747,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     set(patch);
     persistSettings(patch);
     if (Object.keys(patch).length > 0) {
-      dispatchAppEvent('ynotv:category-settings-changed', patch);
+      dispatchAppEvent('elitestocks:category-settings-changed', patch);
     }
   },
   collapseSourceCategoriesOnStartup: true,
@@ -1772,7 +1772,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     set(patch);
     persistSettings(patch);
     if (Object.keys(patch).length > 0) {
-      dispatchAppEvent('ynotv:vod-navigation-settings-changed', patch);
+      dispatchAppEvent('elitestocks:vod-navigation-settings-changed', patch);
     }
   },
 
@@ -1793,7 +1793,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     set(patch);
     persistSettings(patch, true); // debounced — the old Settings writers used debouncedUpdateSettings
     if (Object.keys(patch).length > 0) {
-      dispatchAppEvent('ynotv:retry-settings-changed', patch);
+      dispatchAppEvent('elitestocks:retry-settings-changed', patch);
     }
   },
 
@@ -1819,7 +1819,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     if (partial.directory !== undefined) patch.autoBackupDirectory = partial.directory;
     set(patch);
     persistSettings(patch);
-    dispatchAppEvent('ynotv:auto-backup-settings-changed', {});
+    dispatchAppEvent('elitestocks:auto-backup-settings-changed', {});
   },
 
   // Controller & Gamepad — controller support is opt-in, so it's OFF unless

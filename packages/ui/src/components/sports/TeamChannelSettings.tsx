@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
-import type { SportsTeam } from '@ynotv/core';
+import type { SportsTeam } from '@elitestockstv/core';
 import { db, type StoredChannel, type TeamChannelLink } from '../../db';
 import { getLeagueTeams } from '../../services/sports';
 import {

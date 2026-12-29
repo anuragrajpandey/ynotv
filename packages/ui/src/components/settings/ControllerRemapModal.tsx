@@ -151,7 +151,7 @@ export function ControllerRemapModal({ isOpen, onClose, connectedDevices }: Cont
             </h3>
             <span className="remap-subtitle">
               {i18n.t('settings:controllers.remap.subtitle', {
-                defaultValue: 'Map any generic or 3rd-party controller buttons to YNOTV standard controls.',
+                defaultValue: 'Map any generic or 3rd-party controller buttons to EliteStocks TV standard controls.',
               })}
             </span>
           </div>

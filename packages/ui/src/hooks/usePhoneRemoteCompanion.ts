@@ -1,7 +1,7 @@
 /**
  * usePhoneRemoteCompanion.ts
  *
- * Provides real-time synchronization between YNOTV desktop app and the
+ * Provides real-time synchronization between EliteStocks TV desktop app and the
  * embedded Virtual Phone Remote web companion.
  *
  * Highly optimized for instant response:
@@ -572,8 +572,8 @@ async function buildCategoryTree(categories: StoredCategory[]): Promise<Category
       playlistLinksList,
       sidebarOrder,
       categorySortOrder: useSettingsStore.getState().categorySortOrder || 'default',
-      pinnedCategories: readStoredKeys('ynotv:pinnedCategories'),
-      pinnedFolders: readStoredKeys('ynotv:pinnedFolders'),
+      pinnedCategories: readStoredKeys('elitestocks:pinnedCategories'),
+      pinnedFolders: readStoredKeys('elitestocks:pinnedFolders'),
       customizedSourceIds: getCustomizedCategorySortOrders(),
     });
   } catch (err) {

@@ -269,7 +269,7 @@ export function LiveViewTab({
                     style={{
                       flex: 1,
                       padding: '8px 12px',
-                      background: channelInfoOverlayLogoShape === 'square' ? 'var(--accent-primary, #00d4ff)' : 'var(--surface-color)',
+                      background: channelInfoOverlayLogoShape === 'square' ? 'var(--accent-primary, #ff8c00)' : 'var(--surface-color)',
                       color: channelInfoOverlayLogoShape === 'square' ? '#000' : 'var(--text-primary)',
                       fontWeight: channelInfoOverlayLogoShape === 'square' ? 600 : 400,
                       border: '1px solid var(--surface-border)',
@@ -285,7 +285,7 @@ export function LiveViewTab({
                     style={{
                       flex: 1,
                       padding: '8px 12px',
-                      background: channelInfoOverlayLogoShape === 'horizontal' ? 'var(--accent-primary, #00d4ff)' : 'var(--surface-color)',
+                      background: channelInfoOverlayLogoShape === 'horizontal' ? 'var(--accent-primary, #ff8c00)' : 'var(--surface-color)',
                       color: channelInfoOverlayLogoShape === 'horizontal' ? '#000' : 'var(--text-primary)',
                       fontWeight: channelInfoOverlayLogoShape === 'horizontal' ? 600 : 400,
                       border: '1px solid var(--surface-border)',

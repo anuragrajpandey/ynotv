@@ -86,7 +86,7 @@
 }
 
 .controllers-tab .toggle-switch input:checked + .toggle-slider {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
 }
 
 .controllers-tab .toggle-switch input:checked + .toggle-slider::before {

@@ -76,7 +76,7 @@ export function CatchupDownloadModal({
 
         <div className="dvr-options-modal-body">
           {/* Program Info */}
-          <div className="dvr-options-program-info" style={{ borderLeftColor: '#00d4ff' }}>
+          <div className="dvr-options-program-info" style={{ borderLeftColor: '#ff8c00' }}>
             <div className="dvr-options-program-title">{programTitle}</div>
             <div className="dvr-options-program-channel">{channelName}</div>
             <div className="dvr-options-program-time">{timeString}</div>

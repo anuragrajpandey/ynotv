@@ -243,6 +243,7 @@ use tauri::TitleBarStyle;
 
 // Platform-specific MPV modules
 mod mpv_core;
+mod legacy_migration;
 #[cfg(target_os = "macos")]
 mod mpv_render_mac;
 #[cfg(target_os = "macos")]
@@ -1087,7 +1088,7 @@ async fn fetch_latest_ytdlp_version() -> Option<String> {
     let client = reqwest::Client::new();
     let resp = client
         .get("https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest")
-        .header("User-Agent", "ynotv")
+        .header("User-Agent", "elitestocks")
         .send()
         .await
         .ok()?;
@@ -1176,7 +1177,7 @@ async fn update_ytdlp() -> Result<YtdlpUpdateResult, String> {
 
     log::info!("[yt-dlp] Downloading latest release from {}", url);
     let client = reqwest::Client::builder()
-        .user_agent("ynotv")
+        .user_agent("elitestocks")
         .build()
         .map_err(|e| format!("Failed to build HTTP client: {e}"))?;
     let resp = client
@@ -2444,12 +2445,12 @@ async fn open_log_folder() -> Result<(), String> {
     let app_data_dir = if cfg!(target_os = "windows") {
         dirs::cache_dir()  // On Windows, cache_dir is actually LocalAppData
             .ok_or("Failed to get local data directory")?
-            .join("com.ynotv.app")
+            .join("com.elitestockstv.app")
             .join("logs")
     } else {
         dirs::data_dir()
             .ok_or("Failed to get data directory")?
-            .join("com.ynotv.app")
+            .join("com.elitestockstv.app")
             .join("logs")
     };
     
@@ -5051,11 +5052,14 @@ impl ExternalPlayerState {
 // ─── App Entry Point ─────────────────────────────────────────────────────────
 
 pub fn run() {
+    // Before anything opens files under the app data folders.
+    legacy_migration::run();
+
     #[cfg(target_os = "windows")]
     {
         let mut enable_hw_accel = true;
         if let Some(data_dir) = dirs::data_dir() {
-            let store_path = data_dir.join("com.ynotv.app").join(".settings.dat");
+            let store_path = data_dir.join("com.elitestockstv.app").join(".settings.dat");
             if let Ok(contents) = std::fs::read_to_string(&store_path) {
                 if let Ok(val) = serde_json::from_str::<serde_json::Value>(&contents) {
                     if let Some(settings) = val.get("settings") {
@@ -5104,7 +5108,7 @@ pub fn run() {
             .timezone_strategy(tauri_plugin_log::TimezoneStrategy::UseLocal)
             .rotation_strategy(tauri_plugin_log::RotationStrategy::KeepAll)
             .target(tauri_plugin_log::Target::new(tauri_plugin_log::TargetKind::LogDir {
-                file_name: Some("ynotv".into())
+                file_name: Some("elitestocks".into())
             }))
             .build())
         .plugin(tauri_plugin_updater::Builder::new().build())
@@ -5537,7 +5541,7 @@ pub fn run() {
         });
 }
 
-/// Flush the SQLite WAL back into ynotv.db on a clean close/exit.
+/// Flush the SQLite WAL back into elitestocks.db on a clean close/exit.
 ///
 /// Without this, a large database that was force-closed mid-sync leaves a
 /// multi-GB WAL that must be recovered on the next launch, blocking the first
@@ -5556,9 +5560,9 @@ fn checkpoint_databases(app: &tauri::AppHandle) {
 
 #[derive(Debug, Serialize)]
 struct DbHealth {
-    /// Size of ynotv.db in bytes (0 if it doesn't exist yet).
+    /// Size of elitestocks.db in bytes (0 if it doesn't exist yet).
     db_size: u64,
-    /// Size of ynotv.db-wal in bytes (0 if absent).
+    /// Size of elitestocks.db-wal in bytes (0 if absent).
     wal_size: u64,
     /// Whether the database can be opened quickly. False if it fails or times
     /// out (e.g. it is mid-recovery of a huge WAL).
@@ -5573,7 +5577,7 @@ struct DbHealth {
 #[tauri::command]
 async fn db_health(app: AppHandle) -> DbHealth {
     let data_dir = app.path().app_data_dir().ok();
-    let db_path = data_dir.as_ref().map(|d| d.join("ynotv.db"));
+    let db_path = data_dir.as_ref().map(|d| d.join("elitestocks.db"));
 
     let file_size = |path: Option<std::path::PathBuf>| -> u64 {
         path.as_ref()
@@ -5582,7 +5586,7 @@ async fn db_health(app: AppHandle) -> DbHealth {
             .unwrap_or(0)
     };
     let db_size = file_size(db_path.clone());
-    let wal_size = file_size(data_dir.as_ref().map(|d| d.join("ynotv.db-wal")));
+    let wal_size = file_size(data_dir.as_ref().map(|d| d.join("elitestocks.db-wal")));
 
     // Nothing to recover from if the database file doesn't exist yet (first run).
     let Some(db_path) = db_path else {
@@ -5692,8 +5696,26 @@ fn handle_exit_requested(app_handle: &tauri::AppHandle, api: tauri::ExitRequestA
 // Secure Credentials (Keyring)
 // ============================================================================
 
-const KEYRING_SERVICE: &str = "ynotv";
+const KEYRING_SERVICE: &str = "elitestocks";
 const KEYRING_USER: &str = "opensubtitles_credentials";
+/// Service name used before the rename; read once, then moved across.
+const LEGACY_KEYRING_SERVICE: &str = "ynotv";
+
+fn adopt_legacy_credentials() {
+    let (Ok(old), Ok(new)) = (
+        keyring::Entry::new(LEGACY_KEYRING_SERVICE, KEYRING_USER),
+        keyring::Entry::new(KEYRING_SERVICE, KEYRING_USER),
+    ) else {
+        return;
+    };
+    if matches!(new.get_password(), Err(keyring::Error::NoEntry)) {
+        if let Ok(secret) = old.get_password() {
+            if new.set_password(&secret).is_ok() {
+                let _ = old.delete_credential();
+            }
+        }
+    }
+}
 
 #[tauri::command]
 fn save_opensubtitles_credentials(username: String, password: String) -> Result<(), String> {
@@ -5707,6 +5729,7 @@ fn save_opensubtitles_credentials(username: String, password: String) -> Result<
 
 #[tauri::command]
 fn get_opensubtitles_credentials() -> Result<Option<(String, String)>, String> {
+    adopt_legacy_credentials();
     let entry = keyring::Entry::new(KEYRING_SERVICE, KEYRING_USER)
         .map_err(|e| format!("Keyring error: {}", e))?;
     match entry.get_password() {
@@ -5724,6 +5747,7 @@ fn get_opensubtitles_credentials() -> Result<Option<(String, String)>, String> {
 
 #[tauri::command]
 fn delete_opensubtitles_credentials() -> Result<(), String> {
+    adopt_legacy_credentials();
     let entry = keyring::Entry::new(KEYRING_SERVICE, KEYRING_USER)
         .map_err(|e| format!("Keyring error: {}", e))?;
     match entry.delete_credential() {

@@ -183,7 +183,7 @@
 .tcs-picker-dialog:hover .tcs-picker-dialog-body,
 .tcs-modal-body:hover,
 .tcs-picker-dialog-body:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .tcs-modal-body::-webkit-scrollbar,
@@ -206,12 +206,12 @@
 
 .tcs-modal:hover .tcs-modal-body::-webkit-scrollbar-thumb,
 .tcs-picker-dialog:hover .tcs-picker-dialog-body::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .tcs-modal-body::-webkit-scrollbar-thumb:hover,
 .tcs-picker-dialog-body::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
   filter: brightness(1.2);
 }
 
@@ -1201,10 +1201,10 @@
   left: 8px;
   right: 8px;
   height: 2px;
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   border-radius: 1px;
   pointer-events: none;
-  box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
 }
 
 .tcs-team-channel-row.drop-above::before {

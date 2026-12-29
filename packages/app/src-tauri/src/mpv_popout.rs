@@ -290,7 +290,7 @@ pub async fn spawn_and_load<R: Runtime>(
     // a normal media player window (hover for OSC, keyboard shortcuts, etc.)
     let mut args = vec![
         format!("--input-ipc-server={}", socket_path),
-        "--title=YNOTV_POPOUT".into(),
+        "--title=ELITESTOCKS_POPOUT".into(),
         "--force-window=immediate".into(),
         "--idle=yes".into(),
         "--keep-open=yes".into(),

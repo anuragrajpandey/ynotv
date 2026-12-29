@@ -56,7 +56,7 @@ export function usePopoutPlayer(): PopoutPlayerState {
         setIsLoading(false);
         // Notify usePlayback so it clears the intentional-stop flag and
         // resumes normal stream-death retry handling.
-        window.dispatchEvent(new CustomEvent('ynotv:popout-closed'));
+        window.dispatchEvent(new CustomEvent('elitestocks:popout-closed'));
       }).then((fn) => {
         if (disposed) fn();
         else unlistenClosed = fn;
@@ -121,7 +121,7 @@ export function usePopoutPlayer(): PopoutPlayerState {
       if (shouldStopMain) {
         // Signal to usePlayback that this stop is intentional so retry/watchdog
         // doesn't try to reconnect the main player.
-        window.dispatchEvent(new CustomEvent('ynotv:intentional-stop'));
+        window.dispatchEvent(new CustomEvent('elitestocks:intentional-stop'));
         await Bridge.stop().catch(() => {});
       }
     } catch (e) {

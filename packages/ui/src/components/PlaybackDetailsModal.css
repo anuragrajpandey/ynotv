@@ -662,8 +662,8 @@
 }
 
 .playback-details-ep-card.active {
-  border-color: var(--accent-primary, #00d4ff);
-  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--accent-primary, #ff8c00);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent);
 }
 
 .playback-details-ep-thumb-wrap {

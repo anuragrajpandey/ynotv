@@ -155,7 +155,7 @@ export const ALL_PHONE_REMOTE_TABS: PhoneRemoteTabMeta[] = [
   { id: 'guide', label: 'Live Guide', description: 'Interactive channel categories and EPG tree', iconName: 'tv' },
   { id: 'sports', label: 'Sports', description: 'Live scores and upcoming game streams', iconName: 'trophy' },
   { id: 'multiview', label: 'Multiview', description: 'Screen layout switcher and slot picker', iconName: 'grid' },
-  { id: 'destinations', label: 'Destinations', description: 'Quick jump to all sections of YNOTV', iconName: 'compass' },
+  { id: 'destinations', label: 'Destinations', description: 'Quick jump to all sections of EliteStocks TV', iconName: 'compass' },
 ];
 
 export interface PhoneRemoteActionMeta {

@@ -131,7 +131,7 @@ export function AdvancedSearchModal({ isOpen, initialConfig, onSearch, onClose }
         // Load pinned categories
         let pinnedCategories: string[] = [];
         try {
-          const savedPinned = localStorage.getItem('ynotv:pinnedCategories');
+          const savedPinned = localStorage.getItem('elitestocks:pinnedCategories');
           if (savedPinned) {
             pinnedCategories = JSON.parse(savedPinned);
           }
@@ -606,7 +606,7 @@ export function AdvancedSearchModal({ isOpen, initialConfig, onSearch, onClose }
                                           </svg>
                                         )}
                                       </div>
-                                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary, #00d4ff)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary, #ff8c00)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                                       </svg>
                                       <span className="filter-folder-name">{folder.name}</span>

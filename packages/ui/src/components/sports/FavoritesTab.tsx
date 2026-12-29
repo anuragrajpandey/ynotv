@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback, memo } from 'react';
 import i18n from '../../i18n';
-import type { SportsTeam, SportsEvent, SportsTabId } from '@ynotv/core';
+import type { SportsTeam, SportsEvent, SportsTabId } from '@elitestockstv/core';
 import { 
   useFavoriteTeams, 
   useRemoveFavorite, 

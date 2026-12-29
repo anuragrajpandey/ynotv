@@ -454,9 +454,9 @@
 }
 
 .tvcp-sync-btn {
-  background: rgba(0, 212, 255, 0.15) !important;
-  color: #00d4ff !important;
-  border-color: rgba(0, 212, 255, 0.3) !important;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent) !important;
+  color: var(--accent-primary, #ff8c00) !important;
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent) !important;
 }
 
 .tvcp-weekdays {
@@ -536,7 +536,7 @@
 
 .tvcp-ep-time {
   display: block;
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
   font-weight: 600;
   font-size: 10px;
 }

@@ -68,15 +68,15 @@
 }
 
 .ple-name-title:hover {
-    color: var(--accent-primary, #00d4ff);
-    border-color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
+    border-color: var(--accent-primary, #ff8c00);
 }
 
 .ple-name-input {
     font-size: 1.15rem;
     font-weight: 600;
     background: var(--modal-input-bg, rgba(0, 0, 0, 0.4));
-    border: 1px solid var(--modal-input-border-color, var(--accent-primary, #00d4ff));
+    border: 1px solid var(--modal-input-border-color, var(--accent-primary, #ff8c00));
     color: var(--modal-input-color, #fff);
     border-radius: var(--modal-input-radius, 6px);
     padding: var(--modal-input-padding, 4px 8px);
@@ -88,7 +88,7 @@
 
 .ple-name-input:focus {
     background: var(--modal-input-focus-bg, var(--modal-input-bg, rgba(0, 0, 0, 0.4)));
-    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #00d4ff));
+    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #ff8c00));
     box-shadow: var(--modal-input-focus-shadow, none);
     outline: none;
 }
@@ -112,7 +112,7 @@
 }
 
 .ple-export-btn {
-    background: var(--mg-export-bg, var(--accent-primary, #00d4ff));
+    background: var(--mg-export-bg, var(--accent-primary, #ff8c00));
     color: var(--mg-export-color, #000);
     border: var(--mg-export-border, none);
 }
@@ -196,9 +196,9 @@
 }
 
 .ple-search-input:focus {
-    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #00d4ff));
+    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #ff8c00));
     background: var(--modal-input-focus-bg, var(--modal-input-bg, rgba(0, 0, 0, 0.3)));
-    box-shadow: var(--modal-input-focus-shadow, 0 0 0 2px rgba(0, 212, 255, 0.15));
+    box-shadow: var(--modal-input-focus-shadow, 0 0 0 2px color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent));
 }
 
 .ple-search-clear {
@@ -228,7 +228,7 @@
 }
 
 .ple-panel-content:hover {
-    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .ple-panel-content::-webkit-scrollbar {
@@ -251,7 +251,7 @@
 }
 
 .ple-panel-content::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff)) !important;
+    background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00)) !important;
 }
 
 /* ── Left Side Browsing ── */
@@ -362,9 +362,9 @@
 }
 
 .ple-add-btn:hover {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
-    border-color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
 }
 
 .ple-cat-channels {
@@ -383,7 +383,7 @@
 }
 
 .ple-cat-channels:hover {
-    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .ple-cat-channels::-webkit-scrollbar {
@@ -405,7 +405,7 @@
 }
 
 .ple-cat-channels::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff)) !important;
+    background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00)) !important;
 }
 
 .ple-cat-channel-row {
@@ -435,7 +435,7 @@
 }
 
 .ple-add-indiv-btn:hover {
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
 }
 
 /* ── Search Results ── */
@@ -517,13 +517,13 @@
 }
 
 .ple-block-card.drag-over {
-    border-top: 2px solid var(--accent-primary, #00d4ff);
-    background: rgba(0, 212, 255, 0.05);
+    border-top: 2px solid var(--accent-primary, #ff8c00);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 5%, transparent);
 }
 
 .ple-block-card.dragging {
     opacity: 0.3;
-    border: 1px dashed var(--accent-primary, #00d4ff);
+    border: 1px dashed var(--accent-primary, #ff8c00);
 }
 
 .ple-block-card,
@@ -561,8 +561,8 @@
 }
 
 .ple-block-title:hover {
-    color: var(--accent-primary, #00d4ff);
-    border-color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
+    border-color: var(--accent-primary, #ff8c00);
 }
 
 .ple-original-title-hint {
@@ -582,7 +582,7 @@
 
 .ple-rename-input {
     background: rgba(0, 0, 0, 0.4);
-    border: 1px solid var(--accent-primary, #00d4ff);
+    border: 1px solid var(--accent-primary, #ff8c00);
     color: #fff;
     border-radius: 4px;
     padding: 3px 6px;
@@ -652,10 +652,10 @@
     left: 8px;
     right: 8px;
     height: 2px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border-radius: 1px;
     pointer-events: none;
-    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
     z-index: 3;
 }
 
@@ -669,7 +669,7 @@
 
 .ple-indiv-card.dragging {
     opacity: 0.3;
-    border: 1px dashed var(--accent-primary, #00d4ff);
+    border: 1px dashed var(--accent-primary, #ff8c00);
 }
 
 .ple-indiv-ch-info {
@@ -771,10 +771,10 @@
     left: 8px;
     right: 8px;
     height: 2px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border-radius: 1px;
     pointer-events: none;
-    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
     z-index: 3;
 }
 
@@ -788,7 +788,7 @@
 
 .ple-block-card-wrapper.dragging {
     opacity: 0.3;
-    border: 1px dashed var(--accent-primary, #00d4ff);
+    border: 1px dashed var(--accent-primary, #ff8c00);
 }
 
 .ple-block-card-wrapper .ple-block-card {
@@ -856,7 +856,7 @@
 }
 
 .ple-nested-channels-list.read-only:hover {
-    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .ple-nested-channels-list.read-only::-webkit-scrollbar {
@@ -878,7 +878,7 @@
 }
 
 .ple-nested-channels-list.read-only::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff)) !important;
+    background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00)) !important;
 }
 
 .ple-nested-channel-row {
@@ -901,13 +901,13 @@
 }
 
 .ple-nested-channel-row.reorderable.drag-over {
-    border-top: 2px solid var(--accent-primary, #00d4ff);
-    background: rgba(0, 212, 255, 0.05);
+    border-top: 2px solid var(--accent-primary, #ff8c00);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 5%, transparent);
 }
 
 .ple-nested-channel-row.reorderable.dragging {
     opacity: 0.3;
-    border: 1px dashed var(--accent-primary, #00d4ff);
+    border: 1px dashed var(--accent-primary, #ff8c00);
 }
 
 .ple-nested-ch-logo {
@@ -954,8 +954,8 @@
 }
 
 .ple-adder-search-input:focus {
-    border-color: var(--accent-primary, #00d4ff);
-    box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+    border-color: var(--accent-primary, #ff8c00);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
 }
 
 .ple-adder-search-clear {
@@ -1011,7 +1011,7 @@
 }
 
 .ple-adder-result-row:hover {
-    background: rgba(0, 212, 255, 0.08);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent);
 }
 
 .ple-adder-ch-logo {
@@ -1048,14 +1048,14 @@
 .ple-adder-add-icon {
     font-size: 0.72rem;
     font-weight: 600;
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
     padding: 2px 6px;
     border-radius: 4px;
-    background: rgba(0, 212, 255, 0.1);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent);
 }
 
 .ple-adder-result-row:hover .ple-adder-add-icon {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
 }
 
@@ -1086,10 +1086,10 @@
 }
 
 .ple-add-custom-cat-btn:hover {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
-    border-color: var(--accent-primary, #00d4ff);
-    box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+    border-color: var(--accent-primary, #ff8c00);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
 }
 
 .ple-block-target-btn {
@@ -1302,9 +1302,9 @@
 }
 
 .ple-tree-add-btn:hover {
-    background: rgba(0, 212, 255, 0.15);
-    border-color: #00d4ff;
-    color: #00d4ff;
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+    border-color: var(--accent-primary, #ff8c00);
+    color: var(--accent-primary, #ff8c00);
 }
 
 /* ── Visibility Toggles & Show Hidden ── */
@@ -1322,7 +1322,7 @@
 }
 
 .ple-visibility-btn:hover {
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
     background: rgba(255, 255, 255, 0.08);
 }
 
@@ -1357,11 +1357,11 @@
 
 .ple-show-hidden-label:hover {
     background: rgba(255, 255, 255, 0.08);
-    border-color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
 }
 
 .ple-show-hidden-label input[type="checkbox"] {
-    accent-color: var(--accent-primary, #00d4ff);
+    accent-color: var(--accent-primary, #ff8c00);
     cursor: pointer;
     width: 14px;
     height: 14px;
@@ -1401,9 +1401,9 @@
 }
 
 .ple-filter-words-input:focus {
-    border-color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
     background: rgba(0, 0, 0, 0.5);
-    box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.12);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent);
 }
 
 .ple-tree-ch-actions,
@@ -1427,7 +1427,7 @@
 .ple-folder-select {
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   border-radius: 4px;
   padding: 3px 6px;
   font-size: 0.75rem;
@@ -1438,7 +1438,7 @@
 }
 
 .ple-folder-select:hover {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .ple-folder-select option {
@@ -1447,9 +1447,9 @@
 }
 
 .ple-add-folder-btn {
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
+  color: var(--accent-primary, #ff8c00);
   border-radius: 6px;
   padding: 4px 10px;
   font-size: 0.78rem;
@@ -1462,13 +1462,13 @@
 }
 
 .ple-add-folder-btn:hover {
-  background: rgba(0, 212, 255, 0.18);
-  border-color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 18%, transparent);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .ple-folder-card {
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  background: rgba(0, 212, 255, 0.03);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 3%, transparent);
   border-radius: 8px;
   margin-bottom: 12px;
   overflow: hidden;
@@ -1479,8 +1479,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background: rgba(0, 212, 255, 0.06);
-  border-bottom: 1px solid rgba(0, 212, 255, 0.12);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 6%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent);
 }
 
 .ple-folder-header-left {

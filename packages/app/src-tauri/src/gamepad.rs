@@ -12,13 +12,13 @@ static RUNNING: AtomicBool = AtomicBool::new(false);
 
 static DEBUG: OnceLock<bool> = OnceLock::new();
 
-/// Opt-in diagnostics via `YNOTV_GAMEPAD_DEBUG=1`. When enabled, every
+/// Opt-in diagnostics via `ELITESTOCKS_GAMEPAD_DEBUG=1`. When enabled, every
 /// gilrs event and emitted payload is logged at info level so phantom input
 /// from the native XInput backend can be traced (e.g. a virtual Xbox pad
 /// left behind by a controller-emulation tool).
 pub fn debug_enabled() -> bool {
     *DEBUG.get_or_init(|| {
-        std::env::var("YNOTV_GAMEPAD_DEBUG")
+        std::env::var("ELITESTOCKS_GAMEPAD_DEBUG")
             .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
             .unwrap_or(false)
     })
@@ -72,7 +72,7 @@ pub struct GamepadStickPayload {
 /// updates; 16 ms (~60 Hz) keeps scrolling smooth while staying cheap.
 pub const STICK_SCROLL_MIN_INTERVAL_MS: u128 = 16;
 
-/// Emit a right-stick scroll update (`ynotv://gamepad-stick`), throttled to
+/// Emit a right-stick scroll update (`elitestocks://gamepad-stick`), throttled to
 /// ~60 Hz. `last_emit` is the caller's per-device throttle clock. Both native
 /// backends (gilrs XInput + raw HID) use this so claimed pads scroll too —
 /// the browser poller only handles pads the native side hasn't claimed.
@@ -90,7 +90,7 @@ pub fn emit_stick_scroll(
     }
     *last_emit = now;
     let _ = handle.emit(
-        "ynotv://gamepad-stick",
+        "elitestocks://gamepad-stick",
         GamepadStickPayload {
             x,
             y,
@@ -128,10 +128,10 @@ pub fn unregister_connected(id: usize) {
     }
 }
 
-/// Emit the current connected-pad list to the frontend (`ynotv://gamepad-status`).
+/// Emit the current connected-pad list to the frontend (`elitestocks://gamepad-status`).
 pub fn broadcast_status(handle: &AppHandle) {
     let _ = handle.emit(
-        "ynotv://gamepad-status",
+        "elitestocks://gamepad-status",
         GamepadStatusPayload {
             gamepads: get_connected_gamepads(),
         },
@@ -146,7 +146,7 @@ pub fn start(app_handle: &AppHandle) {
     let handle = app_handle.clone();
 
     thread::Builder::new()
-        .name("ynotv-gamepad".to_string())
+        .name("elitestocks-gamepad".to_string())
         .spawn(move || {
             let mut gilrs = match Gilrs::new() {
                 Ok(g) => g,
@@ -174,7 +174,7 @@ pub fn start(app_handle: &AppHandle) {
             }
 
             let initial_list = get_connected_gamepads();
-            let _ = handle.emit("ynotv://gamepad-status", GamepadStatusPayload { gamepads: initial_list });
+            let _ = handle.emit("elitestocks://gamepad-status", GamepadStatusPayload { gamepads: initial_list });
 
             const AXIS_DEADZONE: f32 = 0.45;
             const REPEAT_DELAY_MS: u128 = 280;
@@ -222,7 +222,7 @@ pub fn start(app_handle: &AppHandle) {
                             if let Ok(mut map) = connected_gamepads_slot().lock() {
                                 map.insert(gamepad_id, info);
                             }
-                            let _ = handle.emit("ynotv://gamepad-status", GamepadStatusPayload {
+                            let _ = handle.emit("elitestocks://gamepad-status", GamepadStatusPayload {
                                 gamepads: get_connected_gamepads(),
                             });
                         }
@@ -231,7 +231,7 @@ pub fn start(app_handle: &AppHandle) {
                             if let Ok(mut map) = connected_gamepads_slot().lock() {
                                 map.remove(&gamepad_id);
                             }
-                            let _ = handle.emit("ynotv://gamepad-status", GamepadStatusPayload {
+                            let _ = handle.emit("elitestocks://gamepad-status", GamepadStatusPayload {
                                 gamepads: get_connected_gamepads(),
                             });
                         }
@@ -246,7 +246,7 @@ pub fn start(app_handle: &AppHandle) {
                                     gamepad_id,
                                     gamepad_name: gamepad_name.clone(),
                                 };
-                                let _ = handle.emit("ynotv://gamepad", payload);
+                                let _ = handle.emit("elitestocks://gamepad", payload);
                             }
                         }
                         EventType::ButtonReleased(btn, code) => {
@@ -260,7 +260,7 @@ pub fn start(app_handle: &AppHandle) {
                                     gamepad_id,
                                     gamepad_name: gamepad_name.clone(),
                                 };
-                                let _ = handle.emit("ynotv://gamepad", payload);
+                                let _ = handle.emit("elitestocks://gamepad", payload);
                             }
                         }
                         EventType::ButtonChanged(btn, val, code) => {
@@ -275,7 +275,7 @@ pub fn start(app_handle: &AppHandle) {
                                     gamepad_id,
                                     gamepad_name: gamepad_name.clone(),
                                 };
-                                let _ = handle.emit("ynotv://gamepad", payload);
+                                let _ = handle.emit("elitestocks://gamepad", payload);
                             }
                         }
                         EventType::AxisChanged(axis, val, _) => {
@@ -342,7 +342,7 @@ pub fn start(app_handle: &AppHandle) {
                             gamepad_id: 0,
                             gamepad_name: "Analog".to_string(),
                         };
-                        let _ = handle.emit("ynotv://gamepad", payload);
+                        let _ = handle.emit("elitestocks://gamepad", payload);
                     } else {
                         let held_duration = now.duration_since(dir_held_since).as_millis();
                         let since_last = now.duration_since(last_dir_time).as_millis();
@@ -356,7 +356,7 @@ pub fn start(app_handle: &AppHandle) {
                                 gamepad_id: 0,
                                 gamepad_name: "Analog".to_string(),
                             };
-                            let _ = handle.emit("ynotv://gamepad", payload);
+                            let _ = handle.emit("elitestocks://gamepad", payload);
                         }
                     }
                 } else if active_dir.is_some() {
@@ -382,7 +382,7 @@ pub fn start(app_handle: &AppHandle) {
                 };
                 let emit_dpad = |action: &str, pressed: bool| {
                     emit_debug(&last_axis_name, action, "DPad", pressed, last_axis_id);
-                    let _ = handle.emit("ynotv://gamepad", GamepadPayload {
+                    let _ = handle.emit("elitestocks://gamepad", GamepadPayload {
                         action: action.to_string(),
                         button: "DPad".to_string(),
                         pressed,
@@ -407,7 +407,7 @@ pub fn start(app_handle: &AppHandle) {
                     _ => {}
                 }
 
-                // Right analog stick → smooth page scrolling (ynotv://gamepad-stick),
+                // Right analog stick → smooth page scrolling (elitestocks://gamepad-stick),
                 // emitted natively so XInput pads keep scrolling even after the
                 // browser poller hands them off to the claimed native backend.
                 let rmag = (stick_rx * stick_rx + stick_ry * stick_ry).sqrt();
@@ -429,7 +429,7 @@ pub fn start(app_handle: &AppHandle) {
 
             info!("[gamepad] Background listener stopped.");
         })
-        .expect("failed to spawn ynotv-gamepad thread");
+        .expect("failed to spawn elitestocks-gamepad thread");
 }
 
 pub fn shutdown() {

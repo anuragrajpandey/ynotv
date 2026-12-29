@@ -117,7 +117,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           padding: '32px',
         }}
       >
-        <div style={{ fontSize: '22px', fontWeight: 600, letterSpacing: '1px', color: '#00d4ff' }}>
+        <div style={{ fontSize: '22px', fontWeight: 600, letterSpacing: '1px', color: '#ff8c00' }}>
           EliteStocks TV
         </div>
         <div style={{ fontSize: '15px', fontWeight: 600 }}>
@@ -159,7 +159,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             </div>
             {usage.entries.slice(0, 5).map((entry) => (
               <div key={entry.key} style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                <span style={{ color: '#00d4ff' }}>{formatBytes(entry.bytes)}</span> {entry.key}
+                <span style={{ color: '#ff8c00' }}>{formatBytes(entry.bytes)}</span> {entry.key}
               </div>
             ))}
             {usage.entries.length > 5 && (
@@ -175,7 +175,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               padding: '8px 20px',
               borderRadius: '6px',
               border: 'none',
-              background: '#00d4ff',
+              background: '#ff8c00',
               color: '#06131a',
               fontSize: '13px',
               fontWeight: 600,

@@ -1,6 +1,6 @@
 .settings-sidebar {
-  width: 140px;
-  min-width: 140px;
+  width: 200px;
+  min-width: 200px;
   background: var(--stg-sidebar-bg, var(--bg-secondary, #1a1a1a));
   border-right: var(--stg-sidebar-border-right, 1px solid var(--border-color, rgba(255, 255, 255, 0.1)));
   display: flex;
@@ -25,7 +25,7 @@
 }
 
 .settings-sidebar:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .settings-sidebar::-webkit-scrollbar {
@@ -42,7 +42,7 @@
 }
 
 .settings-sidebar::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .settings-nav {
@@ -58,15 +58,15 @@
   align-items: center;
   gap: 12px;
   width: 100%;
-  padding: 5px 16px;
+  padding: 7px 14px;
   background: transparent;
   border: var(--stg-nav-border, none);
   border-radius: 8px;
   text-align: left;
   color: var(--stg-nav-color, var(--text-secondary, rgba(255, 255, 255, 0.6)));
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   cursor: pointer;
-  transition: var(--stg-nav-transition, all 0.15s ease);
+  transition: var(--stg-nav-transition, background-color 0.12s ease, color 0.12s ease);
 }
 
 .settings-nav-item:hover {
@@ -75,9 +75,28 @@
 }
 
 .settings-nav-item.active {
-  background: var(--stg-nav-active-bg, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--stg-nav-active-bg, var(--accent-primary, rgba(255, 140, 0, 0.5)));
   color: var(--stg-nav-active-color, white);
   font-weight: var(--stg-nav-active-weight, 500);
   border: var(--stg-nav-active-border, none);
   box-shadow: var(--stg-nav-active-shadow, none);
+}
+
+.settings-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.settings-nav-heading {
+  margin: 12px 0 4px;
+  padding: 0 14px;
+  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.settings-nav-item:focus-visible {
+  outline: 2px solid var(--accent-primary, #ff8c00);
+  outline-offset: -2px;
 }

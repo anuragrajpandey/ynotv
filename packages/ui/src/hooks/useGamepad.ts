@@ -39,13 +39,13 @@ function isClaimedByNative(browserPadName: string): boolean {
 }
 
 // ── Per-frame diagnostics ──────────────────────────────────────────────────
-// Enable by setting window.__ynotvGamepadDebug = true in the webview console,
-// or by launching with YNOTV_HID_DEBUG=1 / YNOTV_GAMEPAD_DEBUG=1 (the native
+// Enable by setting window.__elitestocksGamepadDebug = true in the webview console,
+// or by launching with ELITESTOCKS_HID_DEBUG=1 / ELITESTOCKS_GAMEPAD_DEBUG=1 (the native
 // side auto-enables it via the gamepad_debug_enabled command). Logs go through
 // the tauri-plugin-log bridge, so they reach the same log file / terminal as
 // the Rust logs.
 async function debugGamepad(message: string) {
-  if ((window as any).__ynotvGamepadDebug !== true) return;
+  if ((window as any).__elitestocksGamepadDebug !== true) return;
   try {
     const { info } = await import('@tauri-apps/plugin-log');
     await info('[gamepad-debug] ' + message);
@@ -453,13 +453,13 @@ export function useGamepad() {
         // Auto-enable per-frame diagnostics when the native debug env vars are set.
         invoke<boolean>('gamepad_debug_enabled')
           .then((enabled) => {
-            if (enabled) (window as any).__ynotvGamepadDebug = true;
+            if (enabled) (window as any).__elitestocksGamepadDebug = true;
           })
           .catch(() => {});
 
         // Listen for connection / disconnection
         unlistenStatus = await listen<{ gamepads: GamepadDeviceInfo[] }>(
-          'ynotv://gamepad-status',
+          'elitestocks://gamepad-status',
           (event) => {
             if (!isCancelled && event.payload?.gamepads) {
               setConnectedGamepads((prev) => {
@@ -477,7 +477,7 @@ export function useGamepad() {
         );
 
         // Listen for controller button / stick events from Rust
-        unlistenGamepad = await listen<GamepadEventPayload>('ynotv://gamepad', (event) => {
+        unlistenGamepad = await listen<GamepadEventPayload>('elitestocks://gamepad', (event) => {
           let rawAction = event.payload?.action;
           const pressed = event.payload?.pressed;
           const gpName = event.payload?.gamepad_name || 'Controller';
@@ -562,7 +562,7 @@ export function useGamepad() {
         // Listen for native right-stick scroll updates (both gilrs XInput and
         // the raw HID backend emit these). Claimed pads never reach the browser
         // poller's scroll path, so this is the only way they can scroll.
-        unlistenStick = await listen<GamepadStickPayload>('ynotv://gamepad-stick', (event) => {
+        unlistenStick = await listen<GamepadStickPayload>('elitestocks://gamepad-stick', (event) => {
           const p = event.payload;
           if (!p) return;
           // Any native event from a pad means the native side owns it.
@@ -592,7 +592,7 @@ export function useGamepad() {
 
           if (payload.action === 'openView' && payload.view) {
             window.dispatchEvent(
-              new CustomEvent('ynotv:navigate-view', { detail: { view: payload.view } })
+              new CustomEvent('elitestocks:navigate-view', { detail: { view: payload.view } })
             );
             return;
           }
@@ -602,7 +602,7 @@ export function useGamepad() {
           // the query is recorded in search history.
           if (payload.action === 'searchQuery') {
             window.dispatchEvent(
-              new CustomEvent('ynotv:remote-search-query', {
+              new CustomEvent('elitestocks:remote-search-query', {
                 detail: {
                   query: typeof payload.query === 'string' ? payload.query : '',
                   commit: payload.commit === true,
@@ -616,7 +616,7 @@ export function useGamepad() {
           // search box the user activated from the remote.
           if (payload.action === 'textInput') {
             window.dispatchEvent(
-              new CustomEvent('ynotv:remote-text-input', {
+              new CustomEvent('elitestocks:remote-text-input', {
                 detail: {
                   fieldId: typeof payload.fieldId === 'string' ? payload.fieldId : '',
                   text: typeof payload.text === 'string' ? payload.text : '',
@@ -666,7 +666,7 @@ export function useGamepad() {
     if (typeof window === 'undefined') return;
 
     console.info(
-      '[useGamepad] Diagnostics: set window.__ynotvGamepadDebug = true in the webview console (or launch with YNOTV_HID_DEBUG=1 / YNOTV_GAMEPAD_DEBUG=1) to log per-frame gamepad state.'
+      '[useGamepad] Diagnostics: set window.__elitestocksGamepadDebug = true in the webview console (or launch with ELITESTOCKS_HID_DEBUG=1 / ELITESTOCKS_GAMEPAD_DEBUG=1) to log per-frame gamepad state.'
     );
 
     let rafId: number;
@@ -966,82 +966,82 @@ export function executeAction(action: string) {
       dispatchSpatialNav('right');
       break;
     case 'play_pause':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-play-pause'));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-play-pause'));
       break;
     case 'seek_forward':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-seek', { detail: { delta: 10 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-seek', { detail: { delta: 10 } }));
       break;
     case 'seek_backward':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-seek', { detail: { delta: -10 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-seek', { detail: { delta: -10 } }));
       break;
     case 'seek_forward_30':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-seek', { detail: { delta: 30 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-seek', { detail: { delta: 30 } }));
       break;
     case 'seek_backward_30':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-seek', { detail: { delta: -30 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-seek', { detail: { delta: -30 } }));
       break;
     case 'next_channel':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-channel-step', { detail: { step: 1 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-channel-step', { detail: { step: 1 } }));
       break;
     case 'prev_channel':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-channel-step', { detail: { step: -1 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-channel-step', { detail: { step: -1 } }));
       break;
     case 'epg_shift_forward':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-epg-shift', { detail: { delta: 1 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-epg-shift', { detail: { delta: 1 } }));
       break;
     case 'epg_shift_backward':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-epg-shift', { detail: { delta: -1 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-epg-shift', { detail: { delta: -1 } }));
       break;
     case 'toggle_fullscreen':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-toggle-fullscreen'));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-toggle-fullscreen'));
       break;
     case 'toggle_mute':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-toggle-mute'));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-toggle-mute'));
       break;
     case 'volume_up':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-volume-step', { detail: { delta: 5 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-volume-step', { detail: { delta: 5 } }));
       break;
     case 'volume_down':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-volume-step', { detail: { delta: -5 } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-volume-step', { detail: { delta: -5 } }));
       break;
     case 'search':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-open-search'));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-open-search'));
       break;
     case 'subtitles':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-open-subtitles'));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-open-subtitles'));
       break;
     case 'toggle_livetv':
     case 'toggle_guide':
-      window.dispatchEvent(new CustomEvent('ynotv:navigate-view', { detail: { view: 'livetv' } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:navigate-view', { detail: { view: 'livetv' } }));
       break;
     case 'toggle_nuvio':
-      window.dispatchEvent(new CustomEvent('ynotv:navigate-view', { detail: { view: 'nuvio' } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:navigate-view', { detail: { view: 'nuvio' } }));
       break;
     case 'toggle_stremio':
-      window.dispatchEvent(new CustomEvent('ynotv:navigate-view', { detail: { view: 'stremio' } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:navigate-view', { detail: { view: 'stremio' } }));
       break;
     case 'toggle_transparent_overlay':
     case 'open_sections':
     case 'toggle_sections':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-toggle-transparent-guide'));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-toggle-transparent-guide'));
       break;
     case 'toggle_overlay':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-toggle-overlay'));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-toggle-overlay'));
       break;
     case 'toggle_live_game_sidebar':
-      window.dispatchEvent(new CustomEvent('ynotv:gamepad-toggle-live-game-sidebar'));
+      window.dispatchEvent(new CustomEvent('elitestocks:gamepad-toggle-live-game-sidebar'));
       break;
     case 'open_movies':
-      window.dispatchEvent(new CustomEvent('ynotv:navigate-view', { detail: { view: 'movies' } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:navigate-view', { detail: { view: 'movies' } }));
       break;
     case 'open_series':
-      window.dispatchEvent(new CustomEvent('ynotv:navigate-view', { detail: { view: 'series' } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:navigate-view', { detail: { view: 'series' } }));
       break;
     case 'open_sports':
-      window.dispatchEvent(new CustomEvent('ynotv:navigate-view', { detail: { view: 'sports' } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:navigate-view', { detail: { view: 'sports' } }));
       break;
     case 'open_settings':
-      window.dispatchEvent(new CustomEvent('ynotv:navigate-view', { detail: { view: 'settings' } }));
+      window.dispatchEvent(new CustomEvent('elitestocks:navigate-view', { detail: { view: 'settings' } }));
       break;
     case 'none':
       break;

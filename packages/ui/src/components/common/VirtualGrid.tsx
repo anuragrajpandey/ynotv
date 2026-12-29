@@ -19,7 +19,7 @@ export interface VirtualGridProps<T> {
   className?: string;
   style?: React.CSSProperties;
   onRangeChange?: (range: { startIndex: number; endIndex: number }) => void;
-  /** Name this grid listens to on the ynotv:spatial-scroll-to-index window
+  /** Name this grid listens to on the elitestocks:spatial-scroll-to-index window
    *  event (default 'vod-grid'). Spatial navigation dispatches with this
    *  surface when it needs the virtualizer to mount a data index beyond the
    *  rendered window, so each virtualized grid scrolls its own scroller. */
@@ -131,8 +131,8 @@ export interface VirtualGridProps<T> {
       rowVirtualizer.scrollToIndex(rowIndex, { align: 'center' });
     };
 
-    window.addEventListener('ynotv:spatial-scroll-to-index', handleSpatialIndexRequest);
-    return () => window.removeEventListener('ynotv:spatial-scroll-to-index', handleSpatialIndexRequest);
+    window.addEventListener('elitestocks:spatial-scroll-to-index', handleSpatialIndexRequest);
+    return () => window.removeEventListener('elitestocks:spatial-scroll-to-index', handleSpatialIndexRequest);
   }, [surfaceName, cols, rowVirtualizer]);
 
   // Notify range changes when virtual items update. Guard against reporting

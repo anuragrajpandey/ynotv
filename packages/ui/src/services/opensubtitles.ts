@@ -107,7 +107,7 @@ async function apiFetch(
   const headers: Record<string, string> = {
     'Accept': 'application/json',
     'Api-Key': apiKey,
-    'User-Agent': 'YnoTV v1.0.0',
+    'User-Agent': 'EliteStocks TV v1.0.0',
   };
 
   if (options.token) {

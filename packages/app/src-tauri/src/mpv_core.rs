@@ -1,4 +1,4 @@
-//! Unified libmpv player core for ynotv
+//! Unified libmpv player core for elitestocks
 //! Supporting in-process playback on macOS (via AppKit OpenGL) and Windows (via HWND wid / D3D11)
 
 use std::collections::{HashMap, VecDeque};
@@ -148,7 +148,7 @@ fn apply_common_options(
         let _ = init.set_property(k, v);
     };
 
-    set("audio-client-name", "ynotv");
+    set("audio-client-name", "elitestocks");
     set("terminal", "no");
     set("keep-open", "yes");
     set("idle", "yes");
@@ -179,7 +179,7 @@ fn apply_common_options(
         set("force-window", "immediate");
         set("gpu-api", "d3d11");
         set("vo", "gpu-next");
-        set("title", "YNOTV_MPV_MAIN");
+        set("title", "ELITESTOCKS_MPV_MAIN");
 
         if let Some(hwnd) = embed_hwnd {
             init.set_property("wid", hwnd)
@@ -219,7 +219,7 @@ fn apply_common_options(
         set("force-window", "immediate");
         set("gpu-api", "d3d11");
         set("vo", "gpu-next");
-        set("title", "YNOTV_MPV_MAIN");
+        set("title", "ELITESTOCKS_MPV_MAIN");
         if let Some(hwnd) = embed_hwnd {
             let _ = init.set_property("wid", hwnd);
         }
@@ -269,7 +269,7 @@ pub async fn init_mpv_with_params<R: Runtime>(
 
     let mpv = Mpv::with_initializer(move |init| {
         if let Err(e) = apply_common_options(&init, &custom_params_clone, embed_hwnd) {
-            log::error!("[ynotv::mpv_core] pre-init error: {}", e);
+            log::error!("[elitestocks::mpv_core] pre-init error: {}", e);
             if let Ok(mut g) = init_err_cap.lock() {
                 *g = Some(e);
             }
@@ -303,13 +303,13 @@ pub async fn init_mpv_with_params<R: Runtime>(
             let _ = tx.send(res);
         });
         match rx.recv_timeout(Duration::from_millis(3000)) {
-            Ok(Ok(())) => log::info!("[ynotv::mpv_core] macOS render installed OK"),
+            Ok(Ok(())) => log::info!("[elitestocks::mpv_core] macOS render installed OK"),
             Ok(Err(e)) => {
-                log::error!("[ynotv::mpv_core] macOS render install failed: {}", e);
+                log::error!("[elitestocks::mpv_core] macOS render install failed: {}", e);
                 return Err(format!("mac render install: {}", e));
             }
             Err(e) => {
-                log::error!("[ynotv::mpv_core] macOS render install timeout: {:?}", e);
+                log::error!("[elitestocks::mpv_core] macOS render install timeout: {:?}", e);
                 return Err("mac render install timeout".into());
             }
         }
@@ -341,7 +341,7 @@ pub async fn init_mpv_with_params<R: Runtime>(
 
     let _ = app.emit("mpv-ready", true);
 
-    log::info!("[ynotv::mpv_core] libmpv initialized successfully");
+    log::info!("[elitestocks::mpv_core] libmpv initialized successfully");
     Ok(())
 }
 
@@ -543,7 +543,7 @@ pub async fn load_file<R: Runtime>(app: &AppHandle<R>, url: String) -> Result<()
     let mpv = match mpv {
         Some(m) => m,
         None => {
-            log::info!("[ynotv::mpv_core] MPV not initialized on load_file, auto-initializing with stored settings...");
+            log::info!("[elitestocks::mpv_core] MPV not initialized on load_file, auto-initializing with stored settings...");
             let params = crate::get_mpv_params_from_store(app).await;
             let safe_params = crate::sanitize_mpv_args(params);
             init_mpv_with_params(app.clone(), safe_params).await?;
@@ -939,7 +939,7 @@ pub async fn set_geometry<R: Runtime>(
         };
 
         if target_hwnd.is_none() {
-            if let Some(found) = crate::mpv_windows::find_mpv_hwnd_by_title(parent_hwnd.0 as isize, "YNOTV_MPV_MAIN") {
+            if let Some(found) = crate::mpv_windows::find_mpv_hwnd_by_title(parent_hwnd.0 as isize, "ELITESTOCKS_MPV_MAIN") {
                 *state.main_hwnd.lock().unwrap() = found;
                 target_hwnd = Some(HWND(found as _));
             }

@@ -53,7 +53,7 @@ export const ScanModeModal = memo(function ScanModeModal({
               padding: '16px',
               borderRadius: '14px',
               background: 'var(--surface-color, rgba(40,40,40,0.5))',
-              border: '1px solid var(--accent-primary, #00d4ff)',
+              border: '1px solid var(--accent-primary, #ff8c00)',
               cursor: 'pointer',
               textAlign: 'left',
             }}

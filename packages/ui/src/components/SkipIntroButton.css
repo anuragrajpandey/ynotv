@@ -24,8 +24,8 @@
 }
 
 .skip-intro-btn:hover {
-  background: color-mix(in srgb, var(--accent-primary, #00d4ff) 20%, var(--surface-color, rgba(20, 20, 30, 0.6)));
-  border-color: color-mix(in srgb, var(--accent-primary, #00d4ff) 50%, transparent);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, var(--surface-color, rgba(20, 20, 30, 0.6)));
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 50%, transparent);
 }
 
 .skip-intro-btn.hiding {
@@ -38,7 +38,7 @@
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .skip-intro-btn__text {

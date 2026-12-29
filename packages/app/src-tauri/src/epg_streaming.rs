@@ -2850,21 +2850,21 @@ fn emit_progress<R: tauri::Runtime>(
 }
 
 /// Debug-only EPG timing log (`<app_data>/epg_timings.jsonl`).
-/// OFF by default — enable by setting the `YNOTV_EPG_TIMING` environment
+/// OFF by default — enable by setting the `ELITESTOCKS_EPG_TIMING` environment
 /// variable when launching the app (any value). Kept around because it is the
 /// instrument used to compare sync performance across builds/runs; flipping
 /// the env var back on requires no rebuild.
 static EPG_TIMING_ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
 
 fn epg_timing_enabled() -> bool {
-    *EPG_TIMING_ENABLED.get_or_init(|| std::env::var("YNOTV_EPG_TIMING").is_ok())
+    *EPG_TIMING_ENABLED.get_or_init(|| std::env::var("ELITESTOCKS_EPG_TIMING").is_ok())
 }
 
 /// Append one machine-readable timing record per source parse to
 /// `<app_data>/epg_timings.jsonl` (one JSON object per line, best-effort).
 /// Lets users compare EPG sync performance across builds/runs (e.g. before
 /// and after a parser change) by diffing the two most recent runs.
-/// No-op unless the `YNOTV_EPG_TIMING` env var is set.
+/// No-op unless the `ELITESTOCKS_EPG_TIMING` env var is set.
 fn append_epg_timing_record<R: tauri::Runtime>(
     app_handle: &tauri::AppHandle<R>,
     source_id: &str,

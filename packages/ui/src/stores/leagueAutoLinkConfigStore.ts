@@ -26,7 +26,7 @@ export const DEFAULT_AUTOLINK_CONFIG: LeagueAutoLinkConfig = {
 // keeps reads synchronous.
 const STORAGE_KEY = 'sports_autolink_configs_v1';
 // Legacy localStorage key, migrated into prefs on first load.
-const LEGACY_STORAGE_KEY = 'ynotv_sports_autolink_configs_v1';
+const LEGACY_STORAGE_KEY = 'elitestocks_sports_autolink_configs_v1';
 
 interface LeagueAutoLinkConfigState {
   configs: Record<string, LeagueAutoLinkConfig>;

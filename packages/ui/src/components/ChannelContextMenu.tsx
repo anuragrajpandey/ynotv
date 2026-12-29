@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useLayoutEffect, type CSSProperties } from
 import { createPortal } from 'react-dom';
 import { scheduleRecording, detectScheduleConflicts, type DvrSchedule, db, updateChannelAlias, getDvrSettings } from '../db';
 import type { StoredChannel } from '../db';
-import { StalkerClient } from '@ynotv/local-adapter';
+import { StalkerClient } from '@elitestockstv/local-adapter';
 import { useModal } from './Modal';
 import { addChannelsToGroup } from '../services/custom-groups';
 import { addChannelToFailoverGroup, createFailoverGroup } from '../services/failover-groups';
@@ -745,7 +745,7 @@ export function ChannelContextMenu({
                                     flex: 1,
                                     padding: '5px 8px',
                                     borderRadius: '4px',
-                                    border: '1px solid var(--accent-primary, #00d4ff)',
+                                    border: '1px solid var(--accent-primary, #ff8c00)',
                                     background: 'rgba(0,0,0,0.3)',
                                     color: 'var(--text-primary, #fff)',
                                     fontSize: '0.85rem',
@@ -759,7 +759,7 @@ export function ChannelContextMenu({
                                     padding: '5px 10px',
                                     borderRadius: '4px',
                                     border: 'none',
-                                    background: 'var(--accent-primary, #00d4ff)',
+                                    background: 'var(--accent-primary, #ff8c00)',
                                     color: '#000',
                                     fontWeight: 600,
                                     fontSize: '0.8rem',

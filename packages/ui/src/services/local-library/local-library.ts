@@ -25,8 +25,8 @@ function toAssetUrl(urlOrPath: string | null | undefined): string | undefined {
   }
 }
 
-const KEY = 'ynotv.library.local.v1'; // legacy app_kv/localStorage blob (migration source only)
-const FOLDERS_KEY = 'ynotv.library.local.folders.v1';
+const KEY = 'elitestocks.library.local.v1'; // legacy app_kv/localStorage blob (migration source only)
+const FOLDERS_KEY = 'elitestocks.library.local.folders.v1';
 const subs = new Set<() => void>();
 
 // Storage history: the library originally lived in localStorage as one JSON

@@ -1936,7 +1936,7 @@ export function ChannelPanel({
       
       document.documentElement.style.setProperty('--transparent-guide-height', `${newPct}%`);
       
-      window.dispatchEvent(new CustomEvent('ynotv:transparent-guide-height-changed', {
+      window.dispatchEvent(new CustomEvent('elitestocks:transparent-guide-height-changed', {
         detail: { height: newPct }
       }));
     };
@@ -1964,7 +1964,7 @@ export function ChannelPanel({
     e.stopPropagation();
     
     document.documentElement.style.setProperty('--transparent-guide-height', '40%');
-    window.dispatchEvent(new CustomEvent('ynotv:transparent-guide-height-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:transparent-guide-height-changed', {
       detail: { height: 40 }
     }));
     
@@ -2279,12 +2279,12 @@ export function ChannelPanel({
       virtuosoRef.current?.scrollToIndex({ index: detail.index!, align: 'center', behavior: 'auto' });
     };
 
-    window.addEventListener('ynotv:spatial-scroll-to-index', handleSpatialIndexRequest);
-    return () => window.removeEventListener('ynotv:spatial-scroll-to-index', handleSpatialIndexRequest);
+    window.addEventListener('elitestocks:spatial-scroll-to-index', handleSpatialIndexRequest);
+    return () => window.removeEventListener('elitestocks:spatial-scroll-to-index', handleSpatialIndexRequest);
   }, []);
 
   // Controller buttons can be mapped to "EPG < 1 hour"/"EPG > 1 hour". Those fire
-  // a ynotv:gamepad-epg-shift event; apply the delta to the current offset here,
+  // a elitestocks:gamepad-epg-shift event; apply the delta to the current offset here,
   // clamped to the same [-12, 12] bounds the EpgShiftModal enforces. No-op outside
   // the guide (this component isn't mounted elsewhere).
   useEffect(() => {
@@ -2299,8 +2299,8 @@ export function ChannelPanel({
         handleEpgShiftChange(next);
       }
     };
-    window.addEventListener('ynotv:gamepad-epg-shift', handleEpgShift);
-    return () => window.removeEventListener('ynotv:gamepad-epg-shift', handleEpgShift);
+    window.addEventListener('elitestocks:gamepad-epg-shift', handleEpgShift);
+    return () => window.removeEventListener('elitestocks:gamepad-epg-shift', handleEpgShift);
   }, [currentEpgOffset, handleEpgShiftChange]);
 
   // When the view layout changes (time-grid ↔ 3-column), the VirtualList

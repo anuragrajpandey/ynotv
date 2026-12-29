@@ -210,7 +210,7 @@ export function StremTab({
               onChange={(e) => onStremioCacheFetchTimeoutChange(Number(e.target.value))}
               style={{
                 width: '120px',
-                accentColor: '#00d4ff',
+                accentColor: '#ff8c00',
               }}
             />
           </div>
@@ -294,7 +294,7 @@ export function StremTab({
               onChange={(e) => onStremioBadgeSizeChange(Number(e.target.value))}
               style={{
                 flex: 1,
-                accentColor: '#00d4ff',
+                accentColor: '#ff8c00',
                 cursor: 'pointer',
                 height: '6px',
                 borderRadius: '3px',
@@ -379,7 +379,7 @@ export function StremTab({
             style={{
               background: 'var(--surface-glow)',
               border: '1px solid var(--accent-glow)',
-              color: '#00d4ff',
+              color: '#ff8c00',
               borderRadius: '6px',
               padding: '7px 16px',
               fontSize: '0.8rem',

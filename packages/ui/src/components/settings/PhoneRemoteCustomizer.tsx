@@ -200,7 +200,7 @@ export function PhoneRemoteCustomizer({ isOpen, onClose }: PhoneRemoteCustomizer
               <div className={`prc-phone-screen skin-${currentSkin}`}>
                 {/* Header */}
                 <div className="prc-screen-header">
-                  <span className="prc-screen-logo">YNOTV</span>
+                  <span className="prc-screen-logo">EliteStocks TV</span>
                   <span className="prc-screen-status">● Live</span>
                 </div>
 

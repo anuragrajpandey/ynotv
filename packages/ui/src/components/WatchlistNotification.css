@@ -64,7 +64,7 @@
 .watchlist-notification-title {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -131,12 +131,12 @@
 }
 
 .watchlist-notification-btn.switch {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   color: #000;
 }
 
 .watchlist-notification-btn.switch:hover {
-  background: var(--accent-secondary, #0099cc);
+  background: var(--accent-secondary, #cc7000);
   transform: translateY(-1px);
 }
 
@@ -164,7 +164,7 @@
 
 .watchlist-notification-progress-bar {
   height: 100%;
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   animation: progress 10s linear forwards;
 }
 

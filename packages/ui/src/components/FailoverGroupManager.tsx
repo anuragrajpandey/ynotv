@@ -654,7 +654,7 @@ export function FailoverGroupManager({ groupId, groupName, onClose }: FailoverGr
                             <button
                                 onClick={handleMoveChannelHere}
                                 style={{
-                                    background: 'var(--accent-primary, #00d4ff)',
+                                    background: 'var(--accent-primary, #ff8c00)',
                                     color: '#000',
                                     border: 'none',
                                     borderRadius: '6px',
@@ -784,7 +784,7 @@ export function FailoverGroupManager({ groupId, groupName, onClose }: FailoverGr
                                     <div style={{
                                         fontSize: '0.82rem',
                                         fontWeight: 600,
-                                        color: 'var(--accent-primary, #00d4ff)',
+                                        color: 'var(--accent-primary, #ff8c00)',
                                         marginBottom: '8px',
                                         display: 'flex',
                                         alignItems: 'center',
@@ -840,7 +840,7 @@ export function FailoverGroupManager({ groupId, groupName, onClose }: FailoverGr
                                                                 padding: '4px 10px',
                                                                 borderRadius: '4px',
                                                                 border: 'none',
-                                                                background: 'var(--accent-primary, #00d4ff)',
+                                                                background: 'var(--accent-primary, #ff8c00)',
                                                                 color: '#000',
                                                                 fontWeight: 600,
                                                                 fontSize: '0.75rem',

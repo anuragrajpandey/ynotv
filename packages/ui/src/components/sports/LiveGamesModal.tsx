@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import type { StoredChannel } from '../../db';
 import { useSportsPolling } from '../../hooks/useSportsPolling';
 import { useSportsSettingsStore } from '../../stores/sportsSettingsStore';

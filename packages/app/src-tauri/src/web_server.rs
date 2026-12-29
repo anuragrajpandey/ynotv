@@ -481,7 +481,7 @@ async fn serve_remote_html() -> impl IntoResponse {
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#07090e">
-  <title>YNOTV Remote & Companion</title>
+  <title>EliteStocks TV Remote & Companion</title>
   <style>
     * {
       box-sizing: border-box;
@@ -2538,7 +2538,7 @@ async fn serve_remote_html() -> impl IntoResponse {
           <rect x="2" y="7" width="20" height="15" rx="3"></rect>
           <polyline points="17 2 12 7 7 2"></polyline>
         </svg>
-        <span class="logo">YNOTV</span>
+        <span class="logo">EliteStocks TV</span>
         <span class="logo-badge">Remote</span>
       </div>
       <div class="header-right" style="display:flex; align-items:center; gap:6px;">
@@ -3194,12 +3194,12 @@ async fn serve_remote_html() -> impl IntoResponse {
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
       </svg>
-      <h1 class="pair-title" id="pair-title">Pair with YNOTV</h1>
+      <h1 class="pair-title" id="pair-title">Pair with EliteStocks TV</h1>
       <p class="pair-desc" id="pair-desc">Scan the QR code on your computer to connect this phone remote companion.</p>
       <div class="pair-steps">
         <div class="pair-step-item">
           <span class="pair-step-num">1</span>
-          <span>Open <strong>YNOTV</strong> on your computer</span>
+          <span>Open <strong>EliteStocks TV</strong> on your computer</span>
         </div>
         <div class="pair-step-item">
           <span class="pair-step-num">2</span>

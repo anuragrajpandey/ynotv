@@ -297,7 +297,7 @@ export function TraktCatalogsModal({ type, onClose }: TraktCatalogsModalProps) {
                       style={{
                         padding: '10px 0',
                         opacity: isDragging ? 0.6 : 1,
-                        borderTop: isDragOver ? '3px solid #00d4ff' : '1px solid var(--surface-border)',
+                        borderTop: isDragOver ? '3px solid #ff8c00' : '1px solid var(--surface-border)',
                         background: isDragging ? 'var(--surface-glow)' : 'transparent',
                         transform: isDragging ? 'scale(1.01)' : 'none',
                         transition: 'opacity 0.15s, transform 0.15s',

@@ -213,7 +213,7 @@ export function stopWindowSync() {
 }
 
 let isCasting = false;
-let castMetadata = { title: "YNotV Stream", subtitle: "" };
+let castMetadata = { title: "EliteStocks TV Stream", subtitle: "" };
 // Prevents concurrent cast_load_media calls from racing each other (INVALID_MEDIA_SESSION_ID)
 let castLoadInFlight = false;
 let castLoadSeq = 0;
@@ -320,7 +320,7 @@ export const Bridge = {
             args.push(`--demuxer-max-back-bytes=${timeshiftCacheBytes}`);
         }
         try {
-            const savedVol = localStorage.getItem('ynotv_volume');
+            const savedVol = localStorage.getItem('elitestocks_volume');
             if (savedVol !== null) {
                 const parsed = parseInt(savedVol, 10);
                 if (!isNaN(parsed) && parsed >= 0 && parsed <= 100) {
@@ -487,7 +487,7 @@ export const Bridge = {
 
     async setVolume(volume: number) {
         try {
-            localStorage.setItem('ynotv_volume', String(volume));
+            localStorage.setItem('elitestocks_volume', String(volume));
             if ((window as any).storage?.updateSettings) {
                 (window as any).storage.updateSettings({ savedVolume: volume }).catch(() => {});
             }
@@ -857,7 +857,7 @@ export const Bridge = {
     async setProperty(name: string, value: any) {
         if (name === 'volume' && typeof value === 'number') {
             try {
-                localStorage.setItem('ynotv_volume', String(value));
+                localStorage.setItem('elitestocks_volume', String(value));
                 if ((window as any).storage?.updateSettings) {
                     (window as any).storage.updateSettings({ savedVolume: value }).catch(() => {});
                 }
@@ -1250,13 +1250,13 @@ export async function initPolyfills() {
         getLogPath: async () => {
             try {
                 const logDir = await appLogDir();
-                // Log files are named with timestamp pattern: ynotv_YYYY-MM-DD.log
+                // Log files are named with timestamp pattern: elitestocks_YYYY-MM-DD.log
                 const today = new Date().toISOString().split('T')[0];
-                const logPath = await join(logDir, `ynotv_${today}.log`);
+                const logPath = await join(logDir, `elitestocks_${today}.log`);
                 return { data: logPath };
             } catch (e) {
                 console.warn('Failed to get log dir:', e);
-                return { data: 'logs\\ynotv.log' };
+                return { data: 'logs\\elitestocks.log' };
             }
         },
         openLogFolder: async () => {

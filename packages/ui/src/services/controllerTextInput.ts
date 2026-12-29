@@ -20,12 +20,12 @@ export function broadcastToRemote(data: Record<string, any>): void {
  * opposed to a physical controller). Set by useGamepad before dispatching.
  */
 export function isRemoteNavSource(): boolean {
-  return (window as any).__ynotvLastNavSource === 'remote';
+  return (window as any).__elitestocksLastNavSource === 'remote';
 }
 
 /** Set the source of the last spatial-nav action ('remote' | 'controller'). */
 export function setNavSource(source: 'remote' | 'controller'): void {
-  (window as any).__ynotvLastNavSource = source;
+  (window as any).__elitestocksLastNavSource = source;
 }
 
 export interface TextField {

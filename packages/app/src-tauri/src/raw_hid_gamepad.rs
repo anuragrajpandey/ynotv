@@ -10,7 +10,7 @@
 //! The report layouts for DualSense and DualShock 4 are public and stable
 //! (the same ones hid-playstation / DS4Windows / DualSenseX parse), so we
 //! decode them without any Chromium in the loop and emit the exact same
-//! `ynotv://gamepad` payloads as the gilrs backend — the frontend listener,
+//! `elitestocks://gamepad` payloads as the gilrs backend — the frontend listener,
 //! mapping, dedupe and focus gates apply unchanged.
 //!
 //! Device lifecycle: a scanner thread re-lists HID devices every few seconds
@@ -41,13 +41,13 @@ fn open_paths() -> &'static Mutex<HashSet<String>> {
 
 static DEBUG: OnceLock<bool> = OnceLock::new();
 
-/// Opt-in diagnostics via `YNOTV_HID_DEBUG=1`. When enabled, every raw report
+/// Opt-in diagnostics via `ELITESTOCKS_HID_DEBUG=1`. When enabled, every raw report
 /// (hex), the decoded state, and every emitted event is logged at info level
 /// so phantom input can be traced to its exact byte-level source. Checked
 /// once, so set the variable before the app starts.
 pub fn debug_enabled() -> bool {
     *DEBUG.get_or_init(|| {
-        std::env::var("YNOTV_HID_DEBUG")
+        std::env::var("ELITESTOCKS_HID_DEBUG")
             .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
             .unwrap_or(false)
     })
@@ -408,7 +408,7 @@ pub fn start(app_handle: &AppHandle) {
 
     let handle = app_handle.clone();
     thread::Builder::new()
-        .name("ynotv-hid-gamepad".to_string())
+        .name("elitestocks-hid-gamepad".to_string())
         .spawn(move || {
             let mut api = match HidApi::new() {
                 Ok(a) => a,
@@ -514,7 +514,7 @@ pub fn start(app_handle: &AppHandle) {
                             crate::gamepad::broadcast_status(&handle);
                             let h = handle.clone();
                             thread::Builder::new()
-                                .name(format!("ynotv-hid-reader-{}", id))
+                                .name(format!("elitestocks-hid-reader-{}", id))
                                 .spawn(move || run_reader(h, device, path, name, profile, id))
                                 .expect("failed to spawn HID reader thread");
                         }
@@ -527,7 +527,7 @@ pub fn start(app_handle: &AppHandle) {
             }
             info!("[raw-hid] Listener stopped.");
         })
-        .expect("failed to spawn ynotv-hid-gamepad thread");
+        .expect("failed to spawn elitestocks-hid-gamepad thread");
 }
 
 pub fn shutdown() {
@@ -695,7 +695,7 @@ fn run_reader(
                                 );
                             }
                             let _ = app.emit(
-                                "ynotv://gamepad",
+                                "elitestocks://gamepad",
                                 GamepadPayload {
                                     action: (*action).to_string(),
                                     button: (*label).to_string(),
@@ -743,7 +743,7 @@ fn run_reader(
                     prev_dir = None;
                 }
 
-                // Right analog stick → smooth page scrolling (ynotv://gamepad-stick),
+                // Right analog stick → smooth page scrolling (elitestocks://gamepad-stick),
                 // from the calibrated raw bytes. This backend drives claimed pads
                 // (the browser poller only scrolls pads the native side hasn't
                 // claimed), so the right stick has to be emitted here.
@@ -785,7 +785,7 @@ fn emit_stick_dir(app: &AppHandle, action: &str, gamepad_id: usize, name: &str) 
         );
     }
     let _ = app.emit(
-        "ynotv://gamepad",
+        "elitestocks://gamepad",
         GamepadPayload {
             action: action.to_string(),
             button: "LeftStick".to_string(),

@@ -125,7 +125,7 @@ export function RecoveryScreen({ health, onContinue }: RecoveryScreenProps) {
       fontSize: '13px',
       fontWeight: 600,
       cursor: 'pointer',
-      background: '#00d4ff',
+      background: '#ff8c00',
       color: '#06131a',
     } as const,
     buttonSecondary: {
@@ -147,7 +147,7 @@ export function RecoveryScreen({ health, onContinue }: RecoveryScreenProps) {
   return (
     <div style={styles.wrapper}>
       <div style={styles.card}>
-        <div style={{ fontSize: '22px', fontWeight: 600, letterSpacing: '1px', color: '#00d4ff' }}>EliteStocks TV</div>
+        <div style={{ fontSize: '22px', fontWeight: 600, letterSpacing: '1px', color: '#ff8c00' }}>EliteStocks TV</div>
         <div style={styles.title}>Database recovery</div>
         <div style={styles.subtitle}>
           The app detected a problem with its database that can prevent it from starting normally.
@@ -166,7 +166,7 @@ export function RecoveryScreen({ health, onContinue }: RecoveryScreenProps) {
             The database is not responding{health.error ? `: ${health.error}` : ''}. Rebuild and export
             may not work until the app is restarted. Exporting your settings file is still the safest
             first step; if needed, close the app and delete{' '}
-            <code>%APPDATA%\com.ynotv.app\ynotv.db</code> (plus <code>ynotv.db-wal</code>) manually,
+            <code>%APPDATA%\com.elitestockstv.app\elitestocks.db</code> (plus <code>elitestocks.db-wal</code>) manually,
             then relaunch.
           </div>
         )}

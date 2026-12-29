@@ -19,7 +19,7 @@ interface NuvioAddonStore {
   clearStore: () => void;
 }
 
-const STORAGE_KEY = 'ynotv-nuvio-addons';
+const STORAGE_KEY = 'elitestocks-nuvio-addons';
 
 function deriveEnabled(addons: InstalledAddon[]) {
   return addons.filter(a => a.enabled !== false);

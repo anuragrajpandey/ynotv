@@ -138,7 +138,7 @@ function WindowSizeSettings({ width, height, onChange }: { width: number; height
         <button
           className="sync-btn"
           onClick={handleApply}
-          style={{ padding: '0.5rem 1.5rem', background: '#00d4ff', color: 'black', fontWeight: 600 }}
+          style={{ padding: '0.5rem 1.5rem', background: '#ff8c00', color: 'black', fontWeight: 600 }}
         >
           {status === 'saved' ? i18n.t('settings:ui.saved') : i18n.t('settings:ui.apply')}
         </button>
@@ -442,7 +442,7 @@ export function UITab({ settings, onSettingsChange }: UITabProps) {
                     onClick={handleApplyScale}
                     style={{
                       padding: '0.4rem 1.25rem',
-                      background: '#00d4ff',
+                      background: '#ff8c00',
                       color: 'black',
                       fontWeight: 600,
                       fontSize: '0.85rem',
@@ -606,7 +606,7 @@ export function UITab({ settings, onSettingsChange }: UITabProps) {
                     />
                     
                     {appCustomFontName && (
-                      <span style={{ fontSize: '0.75rem', color: 'var(--accent-primary, #00d4ff)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '240px' }} title={appCustomFontName}>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--accent-primary, #ff8c00)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '240px' }} title={appCustomFontName}>
                         {appCustomFontName}
                       </span>
                     )}
@@ -859,7 +859,7 @@ export function UITab({ settings, onSettingsChange }: UITabProps) {
                         flex: 1,
                         padding: '6px 10px',
                         fontSize: '0.85rem',
-                        background: (settings.channelInfoOverlayLogoShape ?? 'square') === 'square' ? 'var(--accent-primary, #00d4ff)' : 'var(--surface-color)',
+                        background: (settings.channelInfoOverlayLogoShape ?? 'square') === 'square' ? 'var(--accent-primary, #ff8c00)' : 'var(--surface-color)',
                         color: (settings.channelInfoOverlayLogoShape ?? 'square') === 'square' ? '#000' : 'var(--text-primary)',
                         fontWeight: (settings.channelInfoOverlayLogoShape ?? 'square') === 'square' ? 600 : 400,
                         border: '1px solid var(--surface-border)',
@@ -876,7 +876,7 @@ export function UITab({ settings, onSettingsChange }: UITabProps) {
                         flex: 1,
                         padding: '6px 10px',
                         fontSize: '0.85rem',
-                        background: (settings.channelInfoOverlayLogoShape ?? 'square') === 'horizontal' ? 'var(--accent-primary, #00d4ff)' : 'var(--surface-color)',
+                        background: (settings.channelInfoOverlayLogoShape ?? 'square') === 'horizontal' ? 'var(--accent-primary, #ff8c00)' : 'var(--surface-color)',
                         color: (settings.channelInfoOverlayLogoShape ?? 'square') === 'horizontal' ? '#000' : 'var(--text-primary)',
                         fontWeight: (settings.channelInfoOverlayLogoShape ?? 'square') === 'horizontal' ? 600 : 400,
                         border: '1px solid var(--surface-border)',

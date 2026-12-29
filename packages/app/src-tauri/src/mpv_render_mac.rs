@@ -78,7 +78,7 @@ pub fn install(mpv_ctx: NonNull<mpv_handle>, ns_window_ptr: i64, edr: bool) -> R
             .take()
     };
     if let Some(stale) = stale {
-        log::info!("[ynotv::mpv_mac] replacing stale embed on the main thread");
+        log::info!("[elitestocks::mpv_mac] replacing stale embed on the main thread");
         teardown_embed(stale);
     }
 
@@ -90,7 +90,7 @@ pub fn install(mpv_ctx: NonNull<mpv_handle>, ns_window_ptr: i64, edr: bool) -> R
             .ok_or_else(|| "NSWindow has no contentView".to_string())?;
         let bounds = content_view.bounds();
         log::info!(
-            "[ynotv::mpv_mac] contentView bounds: {}x{}",
+            "[elitestocks::mpv_mac] contentView bounds: {}x{}",
             bounds.size.width, bounds.size.height
         );
 
@@ -227,14 +227,14 @@ pub fn install(mpv_ctx: NonNull<mpv_handle>, ns_window_ptr: i64, edr: bool) -> R
             render: Mutex::new(render),
         });
 
-        log::info!("[ynotv::mpv_mac] installed native OpenGL embed successfully");
+        log::info!("[elitestocks::mpv_mac] installed native OpenGL embed successfully");
     }
     Ok(())
 }
 
 pub fn set_hdr_active(active: bool, _bt2020: bool) {
     if MainThreadMarker::new().is_none() {
-        log::warn!("[ynotv::mpv_mac] ignored HDR update off the main thread");
+        log::warn!("[elitestocks::mpv_mac] ignored HDR update off the main thread");
         return;
     }
     let Ok(guard) = slot().lock() else {
@@ -341,7 +341,7 @@ pub fn render_now() -> Result<(), String> {
         let packed = ((w as u64) << 32) | (h as u32 as u64);
         if LAST_SURFACE.swap(packed, Ordering::Relaxed) != packed {
             log::info!(
-                "[ynotv::mpv_mac] render surface {}x{} px (bounds {}x{} pt)",
+                "[elitestocks::mpv_mac] render surface {}x{} px (bounds {}x{} pt)",
                 w, h, bounds.size.width as i32, bounds.size.height as i32
             );
         }
@@ -370,7 +370,7 @@ pub fn uninstall() -> Result<(), String> {
         return Ok(());
     };
     teardown_embed(embed);
-    log::info!("[ynotv::mpv_mac] uninstalled");
+    log::info!("[elitestocks::mpv_mac] uninstalled");
     Ok(())
 }
 

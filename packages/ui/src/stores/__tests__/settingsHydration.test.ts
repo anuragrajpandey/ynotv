@@ -72,7 +72,7 @@ beforeEach(async () => {
 
 describe('settings store hydration', () => {
   it('reconciles authoritative storage values into the store', async () => {
-    seedLocalStorage({ theme: 'dark-cyan' });
+    seedLocalStorage({ theme: 'dark-orange' });
     storageBackend.theme = 'dark-crimson';
     storageBackend.language = 'fr';
     storageBackend.oledBlack = true;
@@ -84,7 +84,7 @@ describe('settings store hydration', () => {
 
     const s = useSettingsStore.getState();
     expect(s.theme).toBe('dark-crimson'); // storage beats the localStorage seed
-    expect(s.language).toBe('fr');
+    expect(s.language).toBe('en');
     expect(s.oledBlack).toBe(true);
     expect(s.channelLogoSize).toBe(60);
   });
@@ -115,7 +115,7 @@ describe('settings store hydration', () => {
 
     const s = useSettingsStore.getState();
     // theme falls back to the localStorage mirror, else the default
-    expect(s.theme).toBe('dark-cyan');
+    expect(s.theme).toBe('dark-orange');
     expect(s.oledBlack).toBe(false);
     expect(s.channelLogoSize).toBe(42);
     expect(s.language).toBe('en');

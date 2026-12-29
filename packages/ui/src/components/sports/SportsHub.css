@@ -44,11 +44,11 @@
 
 /* Light up when hovering over the container (e.g. cursor inside the app/Sports section) */
 .sports-hub:hover ::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .sports-hub ::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
   filter: brightness(1.2);
 }
 
@@ -63,7 +63,7 @@
 }
 
 .sports-hub:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 /* Sidebar */
@@ -445,9 +445,9 @@
 }
 
 .sports-preview-resizer:hover .sports-resizer-line {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   transform: scaleY(1.5);
-  box-shadow: 0 0 8px var(--accent-primary, #00d4ff);
+  box-shadow: 0 0 8px var(--accent-primary, #ff8c00);
 }
 
 .sports-preview-resizer:active .sports-resizer-line {
@@ -574,8 +574,8 @@
 }
 
 .sports-minibar-aspect-item.active {
-  background: rgba(0, 212, 255, 0.15);
-  color: #00d4ff;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  color: var(--accent-primary, #ff8c00);
   font-weight: 600;
 }
 
@@ -1692,7 +1692,7 @@
 }
 
 .sports-standings-toggle-btn.active {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   color: #000;
   font-weight: 600;
 }
@@ -1717,14 +1717,14 @@
 }
 
 .sports-standings-pill:hover {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
   color: var(--text-primary, #fff);
-  background: rgba(0, 212, 255, 0.1);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent);
 }
 
 .sports-standings-pill.active {
-  background: var(--accent-primary, #00d4ff);
-  border-color: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
+  border-color: var(--accent-primary, #ff8c00);
   color: #000;
   font-weight: 600;
 }
@@ -1795,7 +1795,7 @@
 }
 
 .sports-standings-team:hover {
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .sports-standings-logo {
@@ -1872,9 +1872,9 @@
 }
 
 .sports-breadcrumb-link:hover {
-  background: rgba(0, 212, 255, 0.15);
-  border-color: rgba(0, 212, 255, 0.35);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 35%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .sports-breadcrumb-separator {
@@ -3338,12 +3338,12 @@
 .game-detail-modal:hover ::-webkit-scrollbar-thumb,
 .game-detail-content:hover::-webkit-scrollbar-thumb,
 .ufc-detail-content:hover::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .game-detail-content::-webkit-scrollbar-thumb:hover,
 .ufc-detail-content::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
   filter: brightness(1.2);
 }
 
@@ -3360,7 +3360,7 @@
 
 .game-detail-content:hover,
 .ufc-detail-content:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 /* ─── Rugby Timeline ─── */
@@ -6322,7 +6322,7 @@
 
 .leaders-table-player.clickable:hover .leaders-player-name,
 .leaders-table-team.clickable:hover span {
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   text-decoration: underline;
 }
 
@@ -7006,7 +7006,7 @@
 }
 
 .sports-topbar-preview-toggle.active {
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -7353,7 +7353,7 @@
 
 .team-depth-pos-abbrev {
   font-size: 0.75rem;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   font-weight: 700;
 }
 
@@ -7380,7 +7380,7 @@
 
 .team-depth-player-btn:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .team-depth-rank {
@@ -7393,8 +7393,8 @@
 }
 
 .team-depth-rank.starter {
-  background: rgba(0, 212, 255, 0.2);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .team-depth-avatar {
@@ -7439,7 +7439,7 @@
 }
 
 .team-injury-card.clickable:hover {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
   background: rgba(255, 255, 255, 0.07);
 }
 
@@ -7478,7 +7478,7 @@
 
 .team-injury-pos {
   font-size: 0.75rem;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   font-weight: 600;
 }
 
@@ -7532,7 +7532,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   margin: 0;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .team-leader-players {
@@ -7558,7 +7558,7 @@
 
 .team-leader-player-row:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .team-leader-rank {
@@ -7594,7 +7594,7 @@
 .team-leader-val {
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
 }
 
 /* --- Team News --- */
@@ -7618,7 +7618,7 @@
 
 .team-news-card:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
@@ -7721,7 +7721,7 @@
 
 .athlete-modal-content::-webkit-scrollbar-thumb:hover,
 .athlete-stats-table-wrapper::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff));
+  background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00));
 }
 
 .athlete-modal-content::-webkit-scrollbar-corner,
@@ -7771,7 +7771,7 @@
   border-radius: 50%;
   object-fit: cover;
   background: rgba(0, 0, 0, 0.4);
-  border: 2px solid var(--accent-primary, #00d4ff);
+  border: 2px solid var(--accent-primary, #ff8c00);
 }
 
 .athlete-headshot-placeholder {
@@ -7810,7 +7810,7 @@
 .athlete-jersey {
   font-size: 1.2rem;
   font-weight: 600;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .athlete-team-position {
@@ -7886,8 +7886,8 @@
 }
 
 .athlete-tab.active {
-  color: var(--accent-primary, #00d4ff);
-  border-bottom-color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
+  border-bottom-color: var(--accent-primary, #ff8c00);
 }
 
 .athlete-tab-body {
@@ -7903,7 +7903,7 @@
   margin: 0 0 12px 0;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .athlete-stats-table-wrapper {
@@ -7972,7 +7972,7 @@
 
 .team-roster-player.clickable:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 /* --- League Schedule Date Bar --- */
@@ -8012,7 +8012,7 @@
 
 .league-date-select:hover,
 .league-date-select:focus {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
   background: rgba(255, 255, 255, 0.08);
 }
 
@@ -8038,7 +8038,7 @@
 
 .league-date-input:hover,
 .league-date-input:focus {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
   background: rgba(255, 255, 255, 0.08);
 }
 
@@ -8864,9 +8864,9 @@
 }
 
 .favorite-stream-pill-vertical:hover {
-  background: rgba(0, 212, 255, 0.15);
-  border-color: #00d4ff;
-  color: #00d4ff;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  border-color: var(--accent-primary, #ff8c00);
+  color: var(--accent-primary, #ff8c00);
   transform: translateX(2px);
 }
 
@@ -8879,7 +8879,7 @@
 
 .favorite-stream-play {
   font-size: 0.65rem;
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
   flex-shrink: 0;
 }
 
@@ -8920,10 +8920,10 @@
   left: 8px;
   right: 8px;
   height: 2px;
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   border-radius: 1px;
   pointer-events: none;
-  box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
   z-index: 3;
 }
 
@@ -9032,8 +9032,8 @@
 }
 
 .league-teams-layout-btn.active {
-  background: rgba(0, 212, 255, 0.18);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 18%, transparent);
+  color: var(--accent-primary, #ff8c00);
   font-weight: 600;
 }
 
@@ -9159,11 +9159,11 @@
 .league-division-team-count {
   font-size: 0.75rem;
   font-weight: 700;
-  background: rgba(0, 212, 255, 0.12);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent);
+  color: var(--accent-primary, #ff8c00);
   padding: 2px 8px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 212, 255, 0.25);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 25%, transparent);
 }
 
 .league-division-column-teams {

@@ -60,7 +60,7 @@ pub fn create_canvas_mpv_instance(slot_id: u8) -> Result<(Mpv, *mut mpv_render_c
         let _ = init.set_property("force-window", "no");
         let _ = init.set_property("vo", "libmpv");
         let _ = init.set_property("hwdec", "auto-safe");
-        let _ = init.set_property("audio-client-name", format!("ynotv-canvas-slot-{}", slot_id).as_str());
+        let _ = init.set_property("audio-client-name", format!("elitestocks-canvas-slot-{}", slot_id).as_str());
         let _ = init.set_property("idle", "yes");
         let _ = init.set_property("keep-open", "yes");
         let _ = init.set_property("demuxer-max-bytes", "50MiB");

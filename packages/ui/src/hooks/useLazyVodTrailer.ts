@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import type { StoredMovie, StoredSeries } from '../db';
 import { fetchVodProviderTrailerInfo } from '../db/sync';
 import { cleanTitleForSearch } from '../utils/cleanTitle';
-import type { Source } from '@ynotv/core';
+import type { Source } from '@elitestockstv/core';
 import { useSettingsStore } from '../stores/settingsStore';
 import {
   getTmdb,

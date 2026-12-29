@@ -15,7 +15,7 @@ use tauri::{AppHandle, Emitter, Manager, Runtime};
 use tauri_plugin_shell::ShellExt;
 use tauri_plugin_shell::process::{CommandChild, CommandEvent};
 
-const IPC_SOCKET: &str = "/tmp/ynotv-mpv.sock";
+const IPC_SOCKET: &str = "/tmp/elitestocks-mpv.sock";
 
 pub struct MpvState {
     pub process: Mutex<Option<CommandChild>>,

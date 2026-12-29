@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { invoke } from '@tauri-apps/api/core';
-import type { SportsEvent, SportsTeam, SportsLeague, SportsTabId } from '@ynotv/core';
+import type { SportsEvent, SportsTeam, SportsLeague, SportsTabId } from '@elitestockstv/core';
 import { Bridge, type AspectRatioMode, getAspectRatioLabel } from '../../services/tauri-bridge';
 import {
   getLeaguesBySport,

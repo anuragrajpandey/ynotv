@@ -64,8 +64,8 @@
 .stremio-service-back-btn:hover {
   background: var(--surface-hover, rgba(255, 255, 255, 0.1));
   color: var(--text-primary, #fff);
-  border-color: var(--accent-primary, #00d4ff);
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.15);
+  border-color: var(--accent-primary, #ff8c00);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
 }
 
 .stremio-service-logo-wrap {
@@ -288,8 +288,8 @@
 }
 
 .stremio-rank-card-container:hover .stremio-rank-number {
-  -webkit-text-stroke: 2.2px var(--accent-primary, #00d4ff);
-  text-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+  -webkit-text-stroke: 2.2px var(--accent-primary, #ff8c00);
+  text-shadow: 0 0 15px color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
 }
 
 .stremio-rank-poster-wrap {
@@ -308,8 +308,8 @@
 
 .stremio-rank-card-container:hover .stremio-rank-poster-wrap {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 16px 32px rgba(0, 212, 255, 0.22);
-  border-color: rgba(0, 212, 255, 0.35);
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--accent-primary, #ff8c00) 22%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 35%, transparent);
 }
 
 .stremio-rank-poster {

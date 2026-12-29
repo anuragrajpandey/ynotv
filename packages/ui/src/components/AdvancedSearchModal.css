@@ -75,7 +75,7 @@
 }
 
 .advanced-search-title svg {
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .advanced-search-close-btn {
@@ -139,7 +139,7 @@
 .action-link {
   background: none;
   border: none;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   cursor: pointer;
   font-size: 12px;
   font-weight: 500;
@@ -170,8 +170,8 @@
 }
 
 .advanced-search-input-wrap:focus-within {
-  border-color: var(--sm-search-input-focus-border, var(--accent-primary, #00d4ff));
-  box-shadow: var(--sm-search-input-focus-shadow, 0 0 0 2px rgba(0, 212, 255, 0.15));
+  border-color: var(--sm-search-input-focus-border, var(--accent-primary, #ff8c00));
+  box-shadow: var(--sm-search-input-focus-shadow, 0 0 0 2px color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent));
   background: var(--sm-search-input-focus-bg, rgba(255, 255, 255, 0.08));
 }
 
@@ -246,9 +246,9 @@
 }
 
 .scope-btn.active {
-  background: var(--sm-ep-filter-active-bg, rgba(0, 212, 255, 0.15));
-  border-color: var(--sm-ep-filter-active-border, rgba(0, 212, 255, 0.4));
-  color: var(--sm-ep-filter-active-color, var(--accent-primary, #00d4ff));
+  background: var(--sm-ep-filter-active-bg, rgba(255, 140, 0, 0.15));
+  border-color: var(--sm-ep-filter-active-border, rgba(255, 140, 0, 0.4));
+  color: var(--sm-ep-filter-active-color, var(--accent-primary, #ff8c00));
 }
 
 .scope-btn svg {
@@ -309,13 +309,13 @@
 }
 
 .filter-checkbox.checked {
-  background: var(--accent-primary, #00d4ff);
-  border-color: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .filter-checkbox.indeterminate {
-  background: var(--sm-as-checkbox-indet-bg, rgba(0, 212, 255, 0.4));
-  border-color: var(--sm-as-checkbox-indet-border, rgba(0, 212, 255, 0.6));
+  background: var(--sm-as-checkbox-indet-bg, rgba(255, 140, 0, 0.4));
+  border-color: var(--sm-as-checkbox-indet-border, rgba(255, 140, 0, 0.6));
 }
 
 .filter-source-name {
@@ -366,20 +366,20 @@
   padding: 5px 8px;
   border-radius: 5px;
   cursor: pointer;
-  background: rgba(0, 212, 255, 0.03);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 3%, transparent);
   transition: background 0.15s ease;
   user-select: none;
 }
 
 .filter-folder-header:hover {
-  background: rgba(0, 212, 255, 0.08);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent);
 }
 
 .filter-folder-name {
   flex: 1;
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -426,7 +426,7 @@
   width: 16px;
   height: 16px;
   border: 2px solid rgba(255, 255, 255, 0.15);
-  border-top-color: var(--accent-primary, #00d4ff);
+  border-top-color: var(--accent-primary, #ff8c00);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   border-color: var(--sm-as-spinner-border, rgba(255, 255, 255, 0.15));
@@ -459,7 +459,7 @@
 }
 
 .advanced-search-modal .toggle-switch.on {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
 }
 
 .advanced-search-modal .toggle-knob {
@@ -509,16 +509,16 @@
 }
 
 .advanced-search-btn.primary {
-  background: var(--sm-save-bg, var(--accent-primary, #00d4ff));
+  background: var(--sm-save-bg, var(--accent-primary, #ff8c00));
   color: var(--sm-save-color, #000);
   border: var(--sm-save-border, none);
   box-shadow: var(--sm-save-shadow, none);
 }
 
 .advanced-search-btn.primary:hover:not(.disabled) {
-  box-shadow: var(--sm-save-hover-shadow, 0 0 16px rgba(0, 212, 255, 0.4));
+  box-shadow: var(--sm-save-hover-shadow, 0 0 16px color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent));
   transform: var(--sm-save-hover-transform, translateY(-1px));
-  background: var(--sm-save-hover-bg, var(--accent-primary, #00d4ff));
+  background: var(--sm-save-hover-bg, var(--accent-primary, #ff8c00));
 }
 
 .advanced-search-btn.primary.disabled {

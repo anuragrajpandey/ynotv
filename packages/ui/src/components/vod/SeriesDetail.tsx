@@ -387,7 +387,7 @@ export function SeriesDetail({ series: seriesProp, onClose, onPlayEpisode, apiKe
         if (onCastClick) {
           onCastClick(personId);
         } else {
-          window.dispatchEvent(new CustomEvent('ynotv:navigate-to-person', {
+          window.dispatchEvent(new CustomEvent('elitestocks:navigate-to-person', {
             detail: { personId }
           }));
         }
@@ -531,7 +531,7 @@ export function SeriesDetail({ series: seriesProp, onClose, onPlayEpisode, apiKe
       return;
     }
     const modeToUse = targetMode || trailerPlayerMode;
-    window.dispatchEvent(new CustomEvent('ynotv:play-url', {
+    window.dispatchEvent(new CustomEvent('elitestocks:play-url', {
       detail: {
         url: effectiveTrailerUrl,
         title: `${series.title || series.name} ${i18n.t('vod:trailerSuffix')}`,

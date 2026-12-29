@@ -725,7 +725,7 @@
 }
 
 .prc-done-btn {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   color: #04101c;
   border: none;
   padding: 8px 20px;

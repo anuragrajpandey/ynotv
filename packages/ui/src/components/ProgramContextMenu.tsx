@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { scheduleRecording, detectScheduleConflicts, addToWatchlist, db, type DvrSchedule, getDvrSettings } from '../db';
 import type { StoredProgram, WatchlistOptions } from '../db';
-import { StalkerClient } from '@ynotv/local-adapter';
+import { StalkerClient } from '@elitestockstv/local-adapter';
 import { useModal } from './Modal';
 import { WatchlistOptionsModal } from './WatchlistOptionsModal';
 import { TVMazeSearchModal } from './TVMazeSearchModal';
@@ -372,7 +372,7 @@ export function ProgramContextMenu({
 
             let rawStreamId = (channel as any).xtream_stream_id;
             if (!rawStreamId) {
-                const { extractXtreamStreamId } = await import('@ynotv/local-adapter');
+                const { extractXtreamStreamId } = await import('@elitestockstv/local-adapter');
                 rawStreamId = extractXtreamStreamId(channel.direct_url) || channel.stream_id.replace(`${channel.source_id}_`, '');
             }
 

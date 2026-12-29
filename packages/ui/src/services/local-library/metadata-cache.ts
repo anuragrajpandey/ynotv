@@ -28,8 +28,8 @@ export interface CachedSeasonEpisode {
 const memoryCastCache = new Map<string, CachedCastMember[]>();
 const memorySeasonCache = new Map<string, CachedSeasonEpisode[]>();
 
-const CAST_STORAGE_PREFIX = 'ynotv.local.cache.cast.';
-const SEASON_STORAGE_PREFIX = 'ynotv.local.cache.season.';
+const CAST_STORAGE_PREFIX = 'elitestocks.local.cache.cast.';
+const SEASON_STORAGE_PREFIX = 'elitestocks.local.cache.season.';
 
 /**
  * Fetch and cache cast members for a movie or TV show.

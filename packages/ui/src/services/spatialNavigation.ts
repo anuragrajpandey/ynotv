@@ -1,5 +1,5 @@
 /**
- * Spatial Navigation engine for YNOTV.
+ * Spatial Navigation engine for EliteStocks TV.
  * Handles 2D directional navigation across TV channels, EPG program timeline,
  * movie/series cards, category strips, settings menus, and dialogs.
  */
@@ -963,7 +963,7 @@ export function moveSpatialFocus(dir: SpatialDir): boolean {
       }
       if (targetIndex >= 0) {
         window.dispatchEvent(
-          new CustomEvent('ynotv:spatial-scroll-to-index', { detail: { surface: 'vod-grid', index: targetIndex } })
+          new CustomEvent('elitestocks:spatial-scroll-to-index', { detail: { surface: 'vod-grid', index: targetIndex } })
         );
         // Poll with rAF until the grid's virtualizer mounts the target row.
         focusVirtualTargetByPolling(`.media-card[data-index="${targetIndex}"]`, gridRoot);
@@ -993,7 +993,7 @@ export function moveSpatialFocus(dir: SpatialDir): boolean {
       }
       if (targetIndex >= 0) {
         window.dispatchEvent(
-          new CustomEvent('ynotv:spatial-scroll-to-index', { detail: { surface: 'channel-list', index: targetIndex } })
+          new CustomEvent('elitestocks:spatial-scroll-to-index', { detail: { surface: 'channel-list', index: targetIndex } })
         );
         // Poll with rAF until Virtuoso mounts the target row.
         focusVirtualTargetByPolling(`.guide-channel-info[data-index="${targetIndex}"]`, channelRoot);
@@ -1260,7 +1260,7 @@ export function dispatchSpatialNav(action: SpatialDir | 'select' | 'back'): bool
   // Any remote/controller press — directional moves, select, or back — is user
   // activity: emit the same signal a mouse move sends, so the auto-hiding
   // titlebar and hero overlay appear and the auto-hide timer resets.
-  window.dispatchEvent(new CustomEvent('ynotv:spatial-activity'));
+  window.dispatchEvent(new CustomEvent('elitestocks:spatial-activity'));
 
   if (action === 'up' || action === 'down' || action === 'left' || action === 'right') {
     return moveSpatialFocus(action);
@@ -1419,7 +1419,7 @@ export function dispatchSpatialNav(action: SpatialDir | 'select' | 'back'): bool
     }
 
     // 2. Dispatch custom back navigation event for App.tsx router (Safe: Never closes window)
-    window.dispatchEvent(new CustomEvent('ynotv:navigate-view', { detail: { view: 'back' } }));
+    window.dispatchEvent(new CustomEvent('elitestocks:navigate-view', { detail: { view: 'back' } }));
     return true;
   }
 

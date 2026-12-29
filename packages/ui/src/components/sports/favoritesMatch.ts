@@ -1,4 +1,4 @@
-import type { SportsEvent, SportsTeam } from '@ynotv/core';
+import type { SportsEvent, SportsTeam } from '@elitestockstv/core';
 
 /**
  * True when an event involves the favorite team. ESPN team IDs are only

@@ -68,6 +68,14 @@ export function AboutTab() {
             </button>
           </div>
 
+          {/* AGPL-3.0 notices: keep these with any redistribution. */}
+          <div className="about-section" style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+            <p style={{ margin: '0 0 8px 0' }}>{i18n.t('settings:about.licenseNotice')}</p>
+            <button className="sync-btn" onClick={() => openLink('https://github.com/anuragrajpandey/ynotv')} style={{ maxWidth: '200px' }}>
+              {i18n.t('settings:about.sourceCode')}
+            </button>
+          </div>
+
           <div className="about-section" style={{ marginTop: '24px', borderTop: '1px solid var(--surface-border)', paddingTop: '24px' }}>
             <h4 style={{ margin: '0 0 12px 0', fontSize: '1rem' }}>{i18n.t('settings:about.updatesTitle')}</h4>
             <p style={{ margin: '0 0 16px 0', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>

@@ -154,7 +154,7 @@ export function StremioPage({
   }, [stremioGoBack]);
 
   const handlePlayStream = useCallback((stream: StremioStream, meta: StremioMeta, episodeVideo?: StremioVideo) => {
-    window.dispatchEvent(new CustomEvent('ynotv:stremio-play', {
+    window.dispatchEvent(new CustomEvent('elitestocks:stremio-play', {
       detail: { stream, meta, season: selectedSeason, episodeVideo },
     }));
   }, [selectedSeason]);

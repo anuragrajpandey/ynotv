@@ -30,7 +30,7 @@
 }
 
 .multiview-cell-active:hover {
-    outline: 2px solid rgba(0, 212, 255, 0.4);
+    outline: 2px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
     outline-offset: -2px;
 }
 
@@ -290,8 +290,8 @@
 }
 
 .multiview-cell-aspect-item.active {
-    background: rgba(0, 212, 255, 0.18);
-    color: #00d4ff;
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 18%, transparent);
+    color: var(--accent-primary, #ff8c00);
     font-weight: 600;
 }
 

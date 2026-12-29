@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDate } from '../../utils/dateTime';
-import type { SportsEvent, SportsTeam } from '@ynotv/core';
+import type { SportsEvent, SportsTeam } from '@elitestockstv/core';
 import type { StoredChannel } from '../../db';
 import {
   fetchJson,

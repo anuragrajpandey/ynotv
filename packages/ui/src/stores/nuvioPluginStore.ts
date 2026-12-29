@@ -304,7 +304,7 @@ export const useNuvioPluginStore = create<NuvioPluginState>()(
       },
     }),
     {
-      name: 'ynotv-nuvio-plugins',
+      name: 'elitestocks-nuvio-plugins',
     }
   )
 );

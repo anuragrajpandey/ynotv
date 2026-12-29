@@ -303,12 +303,12 @@
 
 .sdm-runtime {
   padding: 6px 14px;
-  background: rgba(0, 212, 255, 0.1);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
 }
 
 .sdm-genres {

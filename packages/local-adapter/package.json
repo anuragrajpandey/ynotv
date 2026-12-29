@@ -1,5 +1,5 @@
 {
-  "name": "@ynotv/local-adapter",
+  "name": "@elitestockstv/local-adapter",
   "version": "1.0.0",
   "private": true,
   "main": "./src/index.ts",
@@ -11,7 +11,7 @@
   "dependencies": {
     "@tauri-apps/plugin-http": "^2.5.7",
     "@types/crypto-js": "^4.2.2",
-    "@ynotv/core": "workspace:*",
+    "@elitestockstv/core": "workspace:*",
     "crypto-js": "^4.2.0",
     "dexie": "^4.0.0"
   },

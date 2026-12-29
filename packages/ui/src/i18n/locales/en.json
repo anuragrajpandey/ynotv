@@ -362,7 +362,7 @@
     "epgMaxRetriesExceeded": "Max retries exceeded for database operation",
     "epgDownloadInterrupted": "Download interrupted",
     "epgParseFailed": "Failed to parse EPG",
-    "watchingYnotv": "Watching EliteStocks TV",
+    "watchingApp": "Watching EliteStocks TV",
     "programsCount_few": "{{count}} programs",
     "programsCount_many": "{{count}} programs",
     "programsCount_two": "{{count}} programs",
@@ -391,7 +391,7 @@
       "nuvio": "Nuvio",
       "series": "Series",
       "sports": "Sports",
-      "stremio": "Strem",
+      "stremio": "Stremio",
       "liveTv": "Live TV",
       "stremioAddons": "Stremio Addons",
       "settings": "Settings"
@@ -406,27 +406,27 @@
     "discardChanges": "Discard Changes",
     "tabs": {
       "about": "About",
-      "cache": "Cache",
-      "debug": "Debug",
+      "cache": "Storage & Cache",
+      "debug": "Diagnostics",
       "discord": "Discord Rich Presence",
-      "export-import": "Export / Import",
-      "livetv": "LiveTV",
-      "metadata": "Metadata",
-      "navigation": "Navigation",
-      "nuvio": "Nuvio",
-      "optimization": "Optimization",
+      "export-import": "Backup & Restore",
+      "livetv": "Live TV",
+      "metadata": "Movie & Show Info",
+      "navigation": "Navigation Bar",
+      "nuvio": "Nuvio Account",
+      "optimization": "Performance",
       "playback": "Playback",
-      "proxy": "Proxy",
-      "scrobbling": "Trakt",
+      "proxy": "Network Proxy",
+      "scrobbling": "Trakt Sync",
       "security": "Security",
-      "shortcuts": "Shortcuts",
-      "simkl": "Simkl",
-      "sources": "Sources",
+      "shortcuts": "Keyboard Shortcuts",
+      "simkl": "Simkl Sync",
+      "sources": "Playlists & Sources",
       "startup": "Startup",
-      "strem": "Strem",
+      "strem": "Stremio Add-ons",
       "subtitles": "Subtitles & Audio",
-      "theme": "Theme",
-      "ui": "UI"
+      "theme": "Theme & Colors",
+      "ui": "Interface"
     },
     "title": "Settings",
     "ui": {
@@ -625,7 +625,7 @@
         "dvr": "DVR Dashboard",
         "sports": "Sports",
         "calendar": "Calendar",
-        "stremio": "Strem",
+        "stremio": "Stremio",
         "nuvio": "Nuvio"
       }
     },
@@ -1520,7 +1520,9 @@
       "restartMessage": "For hardware acceleration settings to take effect in the application engine, the app needs to restart.",
       "restartQuestion": "Would you like to restart now?",
       "saveOnly": "No, Save Only",
-      "restartNow": "Yes, Restart Now"
+      "restartNow": "Yes, Restart Now",
+      "lowEndTitle": "Low-end PC mode",
+      "lowEndHint": "Turns off blur, shadows and animations that cost the most on older or budget computers. Turned on automatically for PCs with 4 or fewer CPU threads, or 4 GB of memory or less."
     },
     "cache": {
       "title": "Cache Time Shift",
@@ -1680,7 +1682,9 @@
       "updatesTitle": "Updates",
       "updatesDescription": "Check for new versions of EliteStocks TV. Updates include bug fixes, performance improvements, and new features.",
       "checkForUpdates": "Check for Updates",
-      "changelog": "Changelog"
+      "changelog": "Changelog",
+      "licenseNotice": "EliteStocks TV is free software under the GNU AGPL v3, with no warranty. It is a modified version of ynoTV by tbeezy, which builds on sbtlTV.",
+      "sourceCode": "Source code and licence"
     },
     "tmdb": {
       "title": "TMDB Integration",
@@ -2209,6 +2213,47 @@
       "restoreFailed": "Restoring {{name}} failed: {{detail}}",
       "clearTableFailed": "Failed to clear table \"{{table}}\": {{detail}}",
       "restoreCustomGroupsFailed": "Restoring Custom Groups failed: {{detail}}"
+    },
+    "login": {
+      "title": "Sign in",
+      "xtreamSub": "Use the Xtream Codes login from your TV service.",
+      "m3uSub": "Add an M3U playlist by link or file.",
+      "server": "Server URL",
+      "username": "Username",
+      "password": "Password",
+      "show": "Show",
+      "hide": "Hide",
+      "playlistUrl": "Playlist URL",
+      "orFile": "Or choose a playlist file",
+      "playlistName": "Playlist name (optional)",
+      "epgUrl": "TV guide URL (optional)",
+      "submit": "Sign in",
+      "connecting": "Connecting…",
+      "useM3u": "Use an M3U playlist instead",
+      "useXtream": "Use Xtream Codes instead",
+      "skip": "Skip for now",
+      "headline": "Your TV, on your PC",
+      "intro": "Sign in with the login you already use on your TV or phone.",
+      "liveTitle": "Live TV",
+      "liveText": "With programme guide",
+      "vodTitle": "Movies and series",
+      "vodText": "Resume where you stopped",
+      "screenTitle": "Any screen",
+      "screenText": "Cast to your TV or use your phone as a remote",
+      "insecure": "This address is not encrypted. On public Wi-Fi, use an https address if your provider has one.",
+      "errAddress": "Enter a web address that starts with http or https.",
+      "errXtreamFields": "Enter the server URL, username and password.",
+      "errPlaylist": "Enter a playlist URL or choose a file.",
+      "errEmptyFile": "No channels were found in that file.",
+      "errSignIn": "Could not sign in. Check your details and try again."
+    },
+    "groups": {
+      "library": "Watching",
+      "appearance": "Look and feel",
+      "system": "Performance and data",
+      "controls": "Controls",
+      "accounts": "Connected accounts",
+      "help": "Help"
     }
   },
   "time": {
@@ -4346,7 +4391,7 @@
     "close": "Close"
   },
   "discord": {
-    "browsingYnotv": "Browsing EliteStocks TV",
+    "browsingApp": "Browsing EliteStocks TV",
     "browsingLiveTv": "Browsing Live TV",
     "browsingMovies": "Browsing Movies",
     "browsingSeries": "Browsing Series",

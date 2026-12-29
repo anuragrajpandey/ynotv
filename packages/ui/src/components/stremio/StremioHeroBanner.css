@@ -250,16 +250,16 @@
 }
 
 .stremio-hero-btn-watch:hover {
-  background: var(--shb-watch-hover-bg, var(--accent-primary, #00d4ff));
+  background: var(--shb-watch-hover-bg, var(--accent-primary, #ff8c00));
   border-color: var(--shb-watch-hover-border, transparent);
   color: var(--shb-watch-hover-color, #ffffff);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.35), 0 0 30px rgba(0, 212, 255, 0.15);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-primary, #ff8c00) 35%, transparent), 0 0 30px color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
 }
 
 .stremio-hero-btn-watch:active {
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(0, 212, 255, 0.2);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
 }
 
 .btn-icon {
@@ -349,8 +349,8 @@
 .stremio-hero-indicator-dot.active {
   width: 22px;
   border-radius: 4px;
-  background: var(--accent-primary, #00d4ff);
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+  background: var(--accent-primary, #ff8c00);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
 }
 
 /* ─── Loading Skeleton Styles ────────────────────────────── */
@@ -501,14 +501,14 @@
 }
 
 .stremio-hero-btn-watchlist.in-watchlist {
-  background: var(--shb-watchlist-active-bg, rgba(0, 212, 255, 0.1));
-  color: var(--shb-watchlist-active-color, var(--accent-primary, #00d4ff));
-  border-color: var(--shb-watchlist-active-border, rgba(0, 212, 255, 0.3));
+  background: var(--shb-watchlist-active-bg, rgba(255, 140, 0, 0.1));
+  color: var(--shb-watchlist-active-color, var(--accent-primary, #ff8c00));
+  border-color: var(--shb-watchlist-active-border, rgba(255, 140, 0, 0.3));
 }
 
 .stremio-hero-btn-watchlist.in-watchlist:hover {
-  background: var(--shb-watchlist-active-hover-bg, rgba(0, 212, 255, 0.15));
-  border-color: var(--shb-watchlist-active-hover-border, rgba(0, 212, 255, 0.5));
+  background: var(--shb-watchlist-active-hover-bg, rgba(255, 140, 0, 0.15));
+  border-color: var(--shb-watchlist-active-hover-border, rgba(255, 140, 0, 0.5));
 }
 
 .stremio-hero-btn-watchlist:active {

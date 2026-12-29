@@ -138,14 +138,14 @@ export function LogosTab({
       await clearLogoCache();
       await loadStats();
       try {
-        localStorage.removeItem('ynotv.logo-contentbox.v1');
+        localStorage.removeItem('elitestocks.logo-contentbox.v1');
       } catch (e) {
         // Ignore localStorage clear errors
       }
       // The luminance verdict cache is separate from the disk logo cache —
       // clear it too so tiles re-sample with the freshly downloaded logos.
       resetLogoVerdictCache();
-      window.dispatchEvent(new CustomEvent('ynotv:logo-verdict-cache-reset'));
+      window.dispatchEvent(new CustomEvent('elitestocks:logo-verdict-cache-reset'));
     } finally {
       setIsClearing(false);
     }
@@ -158,7 +158,7 @@ export function LogosTab({
       resetLogoVerdictCache();
       // Re-seed + re-sample the logos currently on screen so the fix is
       // visible immediately without a reload.
-      window.dispatchEvent(new CustomEvent('ynotv:logo-verdict-cache-reset'));
+      window.dispatchEvent(new CustomEvent('elitestocks:logo-verdict-cache-reset'));
     } finally {
       setIsResettingLuminance(false);
     }
@@ -193,7 +193,7 @@ export function LogosTab({
                 <span className="timeshift-toggle-label" style={{ display: 'block' }}>{i18n.t('settings:livetv.logos.logoSize')}</span>
                 <span className="timeshift-toggle-sub">{i18n.t('settings:livetv.logos.logoSizeSub')}</span>
               </div>
-              <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--accent-color, #00d4ff)', minWidth: '3.5rem', textAlign: 'right' }}>
+              <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--accent-color, #ff8c00)', minWidth: '3.5rem', textAlign: 'right' }}>
                 {channelLogoSize}px
               </span>
             </div>

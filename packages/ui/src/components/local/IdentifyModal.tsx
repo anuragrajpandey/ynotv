@@ -298,7 +298,7 @@ export const IdentifyModal = memo(function IdentifyModal({
                         </span>
                       )}
                       {c.rating && c.rating > 0 && (
-                        <span style={{ fontSize: '11px', color: 'var(--accent-primary, #00d4ff)', fontWeight: 600 }}>
+                        <span style={{ fontSize: '11px', color: 'var(--accent-primary, #ff8c00)', fontWeight: 600 }}>
                           ★ {c.rating.toFixed(1)}
                         </span>
                       )}

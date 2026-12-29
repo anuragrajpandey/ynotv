@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useEpgClockFormat } from '../../stores/uiStore';
 import { useTranslation } from 'react-i18next';
 import { formatTime, formatDate } from '../../utils/dateTime';
-import type { SportsEvent, SportsLeague, SportsTeam } from '@ynotv/core';
+import type { SportsEvent, SportsLeague, SportsTeam } from '@elitestockstv/core';
 import {
   getAvailableLeagues,
   getLeagueEvents,

@@ -229,7 +229,7 @@ class ScrobblerService {
       headers: {
         'trakt-api-version': '2',
         'trakt-api-key': clientId,
-        'User-Agent': 'ynotv/1.0',
+        'User-Agent': 'elitestocks/1.0',
       },
       body: { client_id: clientId },
     });
@@ -250,7 +250,7 @@ class ScrobblerService {
       headers: {
         'trakt-api-version': '2',
         'trakt-api-key': clientId,
-        'User-Agent': 'ynotv/1.0',
+        'User-Agent': 'elitestocks/1.0',
       },
       body: {
         code: deviceCode,
@@ -322,7 +322,7 @@ class ScrobblerService {
         headers: {
           'trakt-api-version': '2',
           'trakt-api-key': clientId,
-          'User-Agent': 'ynotv/1.0',
+          'User-Agent': 'elitestocks/1.0',
         },
         body: {
           grant_type: 'refresh_token',
@@ -365,7 +365,7 @@ class ScrobblerService {
       'Authorization': `Bearer ${settings.traktAccessToken}`,
       'trakt-api-version': '2',
       'trakt-api-key': clientId,
-      'User-Agent': 'ynotv/1.0',
+      'User-Agent': 'elitestocks/1.0',
       ...options.headers,
     };
 
@@ -414,11 +414,11 @@ class ScrobblerService {
   async generateSimklPinCode(): Promise<SimklPinResponse> {
     const clientId = buildCredentials.simklClientId || DEFAULT_SIMKL_CLIENT_ID;
     logInfo('Requesting Simkl PIN code...');
-    const url = `${SIMKL_API_URL}/oauth/pin?client_id=${encodeURIComponent(clientId)}&app-name=ynotv&app-version=1.0`;
+    const url = `${SIMKL_API_URL}/oauth/pin?client_id=${encodeURIComponent(clientId)}&app-name=elitestocks&app-version=1.0`;
     const response = await makeRequest(url, {
       method: 'GET',
       headers: {
-        'User-Agent': 'ynotv/1.0',
+        'User-Agent': 'elitestocks/1.0',
       },
     });
 
@@ -436,11 +436,11 @@ class ScrobblerService {
   async pollSimklPin(userCode: string): Promise<{ success: boolean; accessToken?: string; error?: string }> {
     const clientId = buildCredentials.simklClientId || DEFAULT_SIMKL_CLIENT_ID;
     try {
-      const url = `${SIMKL_API_URL}/oauth/pin/${encodeURIComponent(userCode)}?client_id=${encodeURIComponent(clientId)}&app-name=ynotv&app-version=1.0`;
+      const url = `${SIMKL_API_URL}/oauth/pin/${encodeURIComponent(userCode)}?client_id=${encodeURIComponent(clientId)}&app-name=elitestocks&app-version=1.0`;
       const response = await makeRequest(url, {
         method: 'GET',
         headers: {
-          'User-Agent': 'ynotv/1.0',
+          'User-Agent': 'elitestocks/1.0',
         },
       });
 
@@ -668,10 +668,10 @@ class ScrobblerService {
     const headers = {
       'Authorization': `Bearer ${settings.simklAccessToken}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'ynotv/1.0',
+      'User-Agent': 'elitestocks/1.0',
     };
 
-    const url = `${SIMKL_API_URL}/scrobble/${action}?client_id=${encodeURIComponent(clientId)}&app-name=ynotv&app-version=1.0`;
+    const url = `${SIMKL_API_URL}/scrobble/${action}?client_id=${encodeURIComponent(clientId)}&app-name=elitestocks&app-version=1.0`;
     logInfo(`Sending Simkl Scrobble (${action}) request...`, media.title);
 
     let response: any = null;

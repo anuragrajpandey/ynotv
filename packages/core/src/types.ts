@@ -1,5 +1,5 @@
 /**
- * Core data types for ynoTV
+ * Core data types for EliteStocks TV
  * Types based on Xtream Codes API standard
  */
 

@@ -59,7 +59,7 @@
 }
 
 .playlist-list-content:hover {
-    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .playlist-list-content::-webkit-scrollbar {
@@ -82,7 +82,7 @@
 }
 
 .playlist-list-content::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff)) !important;
+    background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00)) !important;
 }
 
 /* ── Toolbar ── */
@@ -110,8 +110,8 @@
 
 .pll-create-btn:hover {
     background: rgba(255, 255, 255, 0.08);
-    border-color: var(--accent-primary, #00d4ff);
-    color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .pll-create-row {
@@ -124,7 +124,7 @@
     flex: 1;
     padding: var(--modal-input-padding, 8px 12px);
     border-radius: var(--modal-input-radius, 7px);
-    border: 1px solid var(--modal-input-border-color, var(--accent-primary, #00d4ff));
+    border: 1px solid var(--modal-input-border-color, var(--accent-primary, #ff8c00));
     background: var(--modal-input-bg, rgba(0, 0, 0, 0.3));
     color: var(--modal-input-color, var(--text-primary, #fff));
     font-size: 0.9rem;
@@ -135,7 +135,7 @@
 
 .pll-create-input:focus {
     background: var(--modal-input-focus-bg, var(--modal-input-bg, rgba(0, 0, 0, 0.3)));
-    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #00d4ff));
+    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #ff8c00));
     box-shadow: var(--modal-input-focus-shadow, none);
     outline: none;
 }
@@ -153,7 +153,7 @@
 }
 
 .pll-create-ok {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
 }
 
@@ -194,10 +194,10 @@
     left: 8px;
     right: 8px;
     height: 2px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border-radius: 1px;
     pointer-events: none;
-    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
 }
 
 .pll-item.drop-above::before {
@@ -210,7 +210,7 @@
 
 .pll-item.dragging {
     opacity: 0.4;
-    border: 1px dashed var(--accent-primary, #00d4ff);
+    border: 1px dashed var(--accent-primary, #ff8c00);
 }
 
 .pll-item-main {
@@ -285,7 +285,7 @@
     flex: 1;
     padding: var(--modal-input-padding, 6px 10px);
     border-radius: var(--modal-input-radius, 6px);
-    border: 1px solid var(--modal-input-border-color, var(--accent-primary, #00d4ff));
+    border: 1px solid var(--modal-input-border-color, var(--accent-primary, #ff8c00));
     background: var(--modal-input-bg, rgba(0, 0, 0, 0.3));
     color: var(--modal-input-color, var(--text-primary, #fff));
     font-size: 0.9rem;
@@ -296,7 +296,7 @@
 
 .pll-edit-input:focus {
     background: var(--modal-input-focus-bg, var(--modal-input-bg, rgba(0, 0, 0, 0.3)));
-    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #00d4ff));
+    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #ff8c00));
     box-shadow: var(--modal-input-focus-shadow, none);
     outline: none;
 }
@@ -304,7 +304,7 @@
 .pll-edit-ok {
     padding: 6px 12px;
     border-radius: 6px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
     border: none;
     cursor: pointer;

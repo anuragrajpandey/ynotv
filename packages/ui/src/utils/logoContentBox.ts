@@ -30,8 +30,8 @@ export interface LogoDims {
   h: number;
 }
 
-const STORAGE_KEY = 'ynotv.logo-contentbox.v1';
-const DIMS_STORAGE_KEY = 'ynotv.logo-dims.v1';
+const STORAGE_KEY = 'elitestocks.logo-contentbox.v1';
+const DIMS_STORAGE_KEY = 'elitestocks.logo-dims.v1';
 const MAX_PERSISTED = 10000;
 const MAX_CONCURRENT_FETCHES = 8;
 const MAX_ANALYSIS_DIM = 160;

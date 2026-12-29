@@ -65,7 +65,7 @@
   padding: 10px 16px 4px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -102,10 +102,10 @@
 
 /* D-pad highlight (spatial nav) */
 .mvtp-target.tv-focused {
-  background: rgba(0, 212, 255, 0.16);
-  border-color: rgba(0, 212, 255, 0.55);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 55%, transparent);
   color: #fff;
-  outline: 2px solid rgba(0, 212, 255, 0.35);
+  outline: 2px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 35%, transparent);
   outline-offset: -1px;
 }
 
@@ -116,8 +116,8 @@
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  background: rgba(0, 212, 255, 0.18);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 18%, transparent);
+  color: var(--accent-primary, #ff8c00);
   font-size: 0.85rem;
   font-weight: 800;
   flex-shrink: 0;

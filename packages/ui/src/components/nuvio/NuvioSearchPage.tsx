@@ -647,7 +647,7 @@ export function NuvioSearchPage({
           {/* Discover Results Grid */}
           {discoverLoading && discoverItems.length === 0 ? (
             <div className="nuvio-search-loading">
-              <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid rgba(0,212,255,0.1)', borderTopColor: '#00d4ff', animation: 'spin 1s linear infinite' }} />
+              <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid rgba(0,212,255,0.1)', borderTopColor: '#ff8c00', animation: 'spin 1s linear infinite' }} />
               <span>{t('loadingDiscover')}</span>
             </div>
           ) : discoverItems.length > 0 ? (
@@ -681,7 +681,7 @@ export function NuvioSearchPage({
               <div ref={discoverSentinelRef} style={{ height: '1px' }} />
               {discoverLoading && (
                 <div className="nuvio-search-loading" style={{ padding: '16px 0' }}>
-                  <div className="spinner" style={{ width: '20px', height: '20px', borderRadius: '50%', border: '2px solid rgba(0,212,255,0.1)', borderTopColor: '#00d4ff', animation: 'spin 1s linear infinite' }} />
+                  <div className="spinner" style={{ width: '20px', height: '20px', borderRadius: '50%', border: '2px solid rgba(0,212,255,0.1)', borderTopColor: '#ff8c00', animation: 'spin 1s linear infinite' }} />
                 </div>
               )}
             </>
@@ -735,7 +735,7 @@ export function NuvioSearchPage({
 
           {searchDetailLoading && searchDetailItems.length === 0 ? (
             <div className="nuvio-search-loading">
-              <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid rgba(0,212,255,0.1)', borderTopColor: '#00d4ff', animation: 'spin 1s linear infinite' }} />
+              <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid rgba(0,212,255,0.1)', borderTopColor: '#ff8c00', animation: 'spin 1s linear infinite' }} />
               <span>{t('searching')}</span>
             </div>
           ) : searchDetailItems.length > 0 ? (
@@ -769,7 +769,7 @@ export function NuvioSearchPage({
               <div ref={searchDetailSentinelRef} style={{ height: '1px' }} />
               {searchDetailLoading && (
                 <div className="nuvio-search-loading" style={{ padding: '16px 0' }}>
-                  <div className="spinner" style={{ width: '20px', height: '20px', borderRadius: '50%', border: '2px solid rgba(0,212,255,0.1)', borderTopColor: '#00d4ff', animation: 'spin 1s linear infinite' }} />
+                  <div className="spinner" style={{ width: '20px', height: '20px', borderRadius: '50%', border: '2px solid rgba(0,212,255,0.1)', borderTopColor: '#ff8c00', animation: 'spin 1s linear infinite' }} />
                 </div>
               )}
             </>
@@ -784,7 +784,7 @@ export function NuvioSearchPage({
         <div className="nuvio-search-results">
           {searchLoading && searchResults.length === 0 ? (
             <div className="nuvio-search-loading">
-              <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid rgba(0,212,255,0.1)', borderTopColor: '#00d4ff', animation: 'spin 1s linear infinite' }} />
+              <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid rgba(0,212,255,0.1)', borderTopColor: '#ff8c00', animation: 'spin 1s linear infinite' }} />
               <span>{t('searching')}</span>
             </div>
           ) : searchResults.length > 0 ? (

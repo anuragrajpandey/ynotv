@@ -55,8 +55,8 @@
 }
 
 .failover-header-badge {
-    background: rgba(0, 212, 255, 0.15);
-    color: var(--accent-primary, #00d4ff);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+    color: var(--accent-primary, #ff8c00);
     font-size: 0.75rem;
     font-weight: 600;
     padding: 2px 8px;
@@ -102,7 +102,7 @@
 }
 
 .fgl-search-input:focus {
-    border-color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
 }
 
 .fgl-create-btn {
@@ -123,8 +123,8 @@
 
 .fgl-create-btn:hover {
     background: rgba(255, 255, 255, 0.08);
-    border-color: var(--accent-primary, #00d4ff);
-    color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .fgl-create-row {
@@ -134,7 +134,7 @@
     background: rgba(255, 255, 255, 0.03);
     padding: 8px 12px;
     border-radius: 8px;
-    border: 1px solid rgba(0, 212, 255, 0.3);
+    border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
 }
 
 .fgl-create-input {
@@ -152,7 +152,7 @@
     padding: 7px 14px;
     border-radius: 6px;
     border: none;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
     font-weight: 600;
     font-size: 0.82rem;
@@ -190,7 +190,7 @@
 }
 
 .fgl-card.is-expanded {
-    border-color: rgba(0, 212, 255, 0.3);
+    border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
     background: rgba(255, 255, 255, 0.035);
 }
 
@@ -219,7 +219,7 @@
 
 .fgl-chevron.expanded {
     transform: rotate(90deg);
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .fgl-card-name {
@@ -241,8 +241,8 @@
 }
 
 .fgl-card-badge.has-streams {
-    background: rgba(0, 212, 255, 0.12);
-    color: var(--accent-primary, #00d4ff);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .fgl-card-actions {
@@ -254,9 +254,9 @@
 .fgl-manage-btn {
     padding: 5px 11px;
     border-radius: 6px;
-    border: 1px solid rgba(0, 212, 255, 0.3);
-    background: rgba(0, 212, 255, 0.08);
-    color: var(--accent-primary, #00d4ff);
+    border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent);
+    color: var(--accent-primary, #ff8c00);
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
@@ -264,7 +264,7 @@
 }
 
 .fgl-manage-btn:hover {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
 }
 
@@ -344,8 +344,8 @@
 }
 
 .fgl-priority-badge.primary {
-    background: rgba(0, 212, 255, 0.2);
-    color: var(--accent-primary, #00d4ff);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .fgl-member-logo {

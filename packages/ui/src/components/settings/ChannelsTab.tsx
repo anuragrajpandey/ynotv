@@ -5,7 +5,7 @@ import { useCategoriesBySource } from '../../hooks/useChannels';
 import { db, type CustomGroup } from '../../db';
 import { DefaultCategoryModal, defaultCategoryDisplayLabel, DEFAULT_CATEGORY_LAST } from './DefaultCategoryModal';
 import { useEffect, useMemo, useState } from 'react';
-import type { Source } from '@ynotv/core';
+import type { Source } from '@elitestockstv/core';
 import './PlaybackTab.css'; // Reuse existing tab styles for toggle
 import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';

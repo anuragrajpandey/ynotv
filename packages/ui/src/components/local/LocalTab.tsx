@@ -170,7 +170,7 @@ export function LocalTab({
       onPlayVod(playInfo);
     } else {
       // Dispatch global playback event
-      window.dispatchEvent(new CustomEvent('ynotv:stremio-play', { detail: playInfo }));
+      window.dispatchEvent(new CustomEvent('elitestocks:stremio-play', { detail: playInfo }));
     }
   }, [onPlayVod]);
 
@@ -729,7 +729,7 @@ export function LocalTab({
               <span>{scanProgress.current} / {scanProgress.total}</span>
             </div>
             <div style={{ height: '4px', background: 'rgba(255,255,255,0.1)', borderRadius: '2px', overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${(scanProgress.current / scanProgress.total) * 100}%`, background: 'var(--accent-primary, #00d4ff)', transition: 'width 0.2s' }} />
+              <div style={{ height: '100%', width: `${(scanProgress.current / scanProgress.total) * 100}%`, background: 'var(--accent-primary, #ff8c00)', transition: 'width 0.2s' }} />
             </div>
           </div>
         </div>

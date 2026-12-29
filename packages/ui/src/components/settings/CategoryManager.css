@@ -121,7 +121,7 @@
 }
 
 .category-list:hover {
-    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .category-list::-webkit-scrollbar {
@@ -138,7 +138,7 @@
 }
 
 .category-list::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-thumb-hover-bg, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+    background: var(--scrollbar-thumb-hover-bg, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 
@@ -178,10 +178,10 @@
     left: 8px;
     right: 8px;
     height: 2px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border-radius: 1px;
     pointer-events: none;
-    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
 }
 
 .category-manager-overlay .category-item.drop-above::before {
@@ -194,8 +194,8 @@
 
 .category-manager-overlay .category-item.dragging {
     opacity: var(--sm-item-drag-opacity, 0.6);
-    background: var(--sm-item-drag-bg, var(--surface-glow, rgba(0, 212, 255, 0.15)));
-    border-color: var(--sm-item-drag-border, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+    background: var(--sm-item-drag-bg, var(--surface-glow, rgba(255, 140, 0, 0.15)));
+    border-color: var(--sm-item-drag-border, var(--accent-primary, rgba(255, 140, 0, 0.5)));
     transform: scale(1.01);
     box-shadow: var(--sm-item-drag-shadow, var(--glass-shadow, 0 4px 16px rgba(0, 0, 0, 0.4)));
     cursor: grabbing;
@@ -203,8 +203,8 @@
 }
 
 .category-manager-overlay .category-item.drag-over {
-    border-top: var(--sm-item-dragover-border-top, 3px solid var(--accent-primary, #00d4ff));
-    background: var(--sm-item-dragover-bg, var(--surface-glow, rgba(0, 212, 255, 0.08)));
+    border-top: var(--sm-item-dragover-border-top, 3px solid var(--accent-primary, #ff8c00));
+    background: var(--sm-item-dragover-bg, var(--surface-glow, rgba(255, 140, 0, 0.08)));
 }
 
 .category-checkbox {
@@ -220,7 +220,7 @@
 .category-checkbox input[type="checkbox"] {
     width: 16px;
     height: 16px;
-    accent-color: var(--accent-primary, #00d4ff);
+    accent-color: var(--accent-primary, #ff8c00);
     cursor: pointer;
 }
 
@@ -265,9 +265,9 @@
 }
 
 .manage-channels-btn {
-    background: var(--sm-manage-bg, var(--surface-glow, rgba(0, 212, 255, 0.1)));
-    border: var(--sm-manage-border, 1px solid var(--accent-primary, rgba(0, 212, 255, 0.3)));
-    color: var(--sm-manage-color, var(--accent-primary, #00d4ff));
+    background: var(--sm-manage-bg, var(--surface-glow, rgba(255, 140, 0, 0.1)));
+    border: var(--sm-manage-border, 1px solid var(--accent-primary, rgba(255, 140, 0, 0.3)));
+    color: var(--sm-manage-color, var(--accent-primary, #ff8c00));
     padding: var(--sm-manage-padding, 6px 12px);
     border-radius: var(--sm-manage-radius, 6px);
     cursor: pointer;
@@ -279,8 +279,8 @@
 }
 
 .manage-channels-btn:hover {
-    background: var(--sm-manage-hover-bg, var(--surface-hover, rgba(0, 212, 255, 0.2)));
-    border-color: var(--sm-manage-hover-border, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+    background: var(--sm-manage-hover-bg, var(--surface-hover, rgba(255, 140, 0, 0.2)));
+    border-color: var(--sm-manage-hover-border, var(--accent-primary, rgba(255, 140, 0, 0.5)));
     transform: var(--sm-manage-hover-transform, none);
 }
 
@@ -320,15 +320,15 @@
 }
 
 .save-btn {
-    border: 1px solid var(--accent-primary, rgba(0, 212, 255, 0.4));
-    background: var(--surface-glow, rgba(0, 212, 255, 0.15));
-    color: var(--accent-primary, #00d4ff);
+    border: 1px solid var(--accent-primary, rgba(255, 140, 0, 0.4));
+    background: var(--surface-glow, rgba(255, 140, 0, 0.15));
+    color: var(--accent-primary, #ff8c00);
     font-weight: 600;
 }
 
 .save-btn:hover:not(:disabled) {
-    background: var(--surface-hover, rgba(0, 212, 255, 0.25));
-    border-color: var(--accent-primary, rgba(0, 212, 255, 0.6));
+    background: var(--surface-hover, rgba(255, 140, 0, 0.25));
+    border-color: var(--accent-primary, rgba(255, 140, 0, 0.6));
 }
 
 .save-btn:disabled {
@@ -365,7 +365,7 @@
 }
 
 .category-search input:focus {
-    border-color: var(--sm-input-focus-border, var(--accent-primary, #00d4ff));
+    border-color: var(--sm-input-focus-border, var(--accent-primary, #ff8c00));
     background: var(--sm-input-focus-bg, var(--bg-tertiary, rgba(40, 40, 40, 0.9)));
     box-shadow: var(--sm-input-focus-shadow, none);
 }
@@ -375,9 +375,9 @@
 }
 
 .category-manager-overlay .category-item.selected-for-move {
-    background: var(--sm-item-move-bg, var(--surface-glow, rgba(0, 212, 255, 0.12))) !important;
-    border-color: var(--sm-item-move-border, var(--accent-primary, #00d4ff)) !important;
-    box-shadow: var(--sm-item-move-shadow, 0 0 10px rgba(0, 212, 255, 0.15));
+    background: var(--sm-item-move-bg, var(--surface-glow, rgba(255, 140, 0, 0.12))) !important;
+    border-color: var(--sm-item-move-border, var(--accent-primary, #ff8c00)) !important;
+    box-shadow: var(--sm-item-move-shadow, 0 0 10px color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent));
 }
 
 .category-manager-overlay .category-item.selection-mode-item {
@@ -386,7 +386,7 @@
 
 .category-manager-overlay .category-item.selection-mode-item:hover {
     background: var(--surface-hover, rgba(255, 255, 255, 0.08));
-    border-color: var(--accent-primary, rgba(0, 212, 255, 0.4));
+    border-color: var(--accent-primary, rgba(255, 140, 0, 0.4));
 }
 
 .cancel-select-btn {
@@ -405,7 +405,7 @@
 .cm-folder-select {
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   border-radius: 4px;
   padding: 3px 6px;
   font-size: 0.78rem;
@@ -416,7 +416,7 @@
 }
 
 .cm-folder-select:hover {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .cm-folder-select option {
@@ -430,9 +430,9 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 4px;
-  border: 1px solid var(--accent-primary, rgba(0, 212, 255, 0.4));
-  background: rgba(0, 212, 255, 0.1);
-  color: var(--accent-primary, #00d4ff);
+  border: 1px solid var(--accent-primary, rgba(255, 140, 0, 0.4));
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent);
+  color: var(--accent-primary, #ff8c00);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 600;
@@ -440,13 +440,13 @@
 }
 
 .cm-move-folder-btn:hover {
-  background: rgba(0, 212, 255, 0.2);
-  border-color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .cm-folder-card {
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  background: rgba(0, 212, 255, 0.02);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 2%, transparent);
   border-radius: 8px;
   margin-bottom: 12px;
   overflow: hidden;
@@ -455,15 +455,15 @@
 
 .cm-folder-card.dragging {
   opacity: 0.5;
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .cm-folder-card.drop-above {
-  box-shadow: 0 -2px 0 0 var(--accent-primary, #00d4ff);
+  box-shadow: 0 -2px 0 0 var(--accent-primary, #ff8c00);
 }
 
 .cm-folder-card.drop-below {
-  box-shadow: 0 2px 0 0 var(--accent-primary, #00d4ff);
+  box-shadow: 0 2px 0 0 var(--accent-primary, #ff8c00);
 }
 
 .cm-folder-card-header {
@@ -471,8 +471,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background: var(--surface-hover, rgba(0, 212, 255, 0.06));
-  border-bottom: var(--glass-border, 1px solid rgba(0, 212, 255, 0.12));
+  background: var(--surface-hover, rgba(255, 140, 0, 0.06));
+  border-bottom: var(--glass-border, 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent));
 }
 
 .cm-folder-header-left {
@@ -500,8 +500,8 @@
 }
 
 .cm-folder-expand-btn:hover {
-  background: var(--accent-primary-transparent, rgba(0, 212, 255, 0.15));
-  color: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary-transparent, rgba(255, 140, 0, 0.15));
+  color: var(--accent-primary, #ff8c00);
 }
 
 .cm-folder-header-actions {
@@ -569,7 +569,7 @@
 
 .cm-folder-modal {
   background: var(--surface-color, #181820);
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
   border-radius: 12px;
   width: 100%;
   max-width: 460px;
@@ -624,9 +624,9 @@
 }
 
 .cm-folder-option-btn:hover {
-  background: rgba(0, 212, 255, 0.12);
-  border-color: rgba(0, 212, 255, 0.4);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .cm-folder-option-btn.root {
@@ -639,8 +639,8 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  background: rgba(0, 212, 255, 0.05);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
   border-radius: 8px;
   margin-top: 6px;
 }
@@ -649,7 +649,7 @@
   width: 100%;
   padding: 8px 12px;
   background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
   border-radius: 6px;
   color: #fff;
   font-size: 0.88rem;
@@ -657,7 +657,7 @@
 }
 
 .cm-folder-create-input:focus {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 /* ─── Theme-matched Scrollbars for Bulk Edit Categories in Folder ───────── */
@@ -691,7 +691,7 @@
 .cm-bulk-scroll-list::-webkit-scrollbar-thumb:hover,
 .cm-bulk-col::-webkit-scrollbar-thumb:hover,
 .cm-bulk-modal *::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.6)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.6)));
 }
 
 .cm-bulk-inside-item {

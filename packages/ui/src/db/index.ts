@@ -1,7 +1,7 @@
 import { SqliteDatabase, SqliteTable, dbEvents } from './sqlite-adapter';
 import Database from '@tauri-apps/plugin-sql';
 import { invoke } from '@tauri-apps/api/core';
-import type { Channel, Category, Movie, Series, Episode } from '@ynotv/core';
+import type { Channel, Category, Movie, Series, Episode } from '@elitestockstv/core';
 
 // Debug logging helper - logs to console only when the global debug flag is
 // enabled (matches the pattern in db/sync.ts). Hot paths like episode watch
@@ -446,7 +446,7 @@ export interface LocalEntryRow {
   reviewSkipped: boolean | null;
 }
 
-class YnotvDatabase extends SqliteDatabase {
+class EliteStocksDatabase extends SqliteDatabase {
   channels: SqliteTable<StoredChannel, string>;
   categories: SqliteTable<StoredCategory, string>;
   sourcesMeta: SqliteTable<SourceMeta, string>;
@@ -484,7 +484,7 @@ class YnotvDatabase extends SqliteDatabase {
 
 
   constructor() {
-    super('ynotv');
+    super('elitestocks');
 
     // Initialize tables with Primary Keys
     // Note: The promise is handled internally by the Table wrapper
@@ -1732,7 +1732,7 @@ class YnotvDatabase extends SqliteDatabase {
   }
 }
 
-export const db = new YnotvDatabase();
+export const db = new EliteStocksDatabase();
 
 /**
  * One-time backfill of channel_categories for existing databases (new syncs

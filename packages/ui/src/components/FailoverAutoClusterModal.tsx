@@ -646,7 +646,7 @@ export function FailoverAutoClusterModal({
                       className={`fac-btn-secondary ${feedMode === 'merge_neutral_east' ? 'active' : ''}`}
                       style={{
                         background: feedMode === 'merge_neutral_east' ? 'rgba(0, 212, 255, 0.2)' : undefined,
-                        borderColor: feedMode === 'merge_neutral_east' ? 'var(--accent-primary, #00d4ff)' : undefined,
+                        borderColor: feedMode === 'merge_neutral_east' ? 'var(--accent-primary, #ff8c00)' : undefined,
                         color: feedMode === 'merge_neutral_east' ? '#fff' : undefined,
                         fontSize: '0.8rem',
                         padding: '6px 12px',
@@ -665,7 +665,7 @@ export function FailoverAutoClusterModal({
                       className={`fac-btn-secondary ${feedMode === 'combine_all' ? 'active' : ''}`}
                       style={{
                         background: feedMode === 'combine_all' ? 'rgba(0, 212, 255, 0.2)' : undefined,
-                        borderColor: feedMode === 'combine_all' ? 'var(--accent-primary, #00d4ff)' : undefined,
+                        borderColor: feedMode === 'combine_all' ? 'var(--accent-primary, #ff8c00)' : undefined,
                         color: feedMode === 'combine_all' ? '#fff' : undefined,
                         fontSize: '0.8rem',
                         padding: '6px 12px',
@@ -684,7 +684,7 @@ export function FailoverAutoClusterModal({
                       className={`fac-btn-secondary ${feedMode === 'strict_separate' ? 'active' : ''}`}
                       style={{
                         background: feedMode === 'strict_separate' ? 'rgba(0, 212, 255, 0.2)' : undefined,
-                        borderColor: feedMode === 'strict_separate' ? 'var(--accent-primary, #00d4ff)' : undefined,
+                        borderColor: feedMode === 'strict_separate' ? 'var(--accent-primary, #ff8c00)' : undefined,
                         color: feedMode === 'strict_separate' ? '#fff' : undefined,
                         fontSize: '0.8rem',
                         padding: '6px 12px',
@@ -737,7 +737,7 @@ export function FailoverAutoClusterModal({
                       className={`fac-btn-secondary ${countryMode === 'same_only' ? 'active' : ''}`}
                       style={{
                         background: countryMode === 'same_only' ? 'rgba(0, 212, 255, 0.2)' : undefined,
-                        borderColor: countryMode === 'same_only' ? 'var(--accent-primary, #00d4ff)' : undefined,
+                        borderColor: countryMode === 'same_only' ? 'var(--accent-primary, #ff8c00)' : undefined,
                         color: countryMode === 'same_only' ? '#fff' : undefined,
                       }}
                       onClick={() => setCountryMode('same_only')}
@@ -748,7 +748,7 @@ export function FailoverAutoClusterModal({
                       className={`fac-btn-secondary ${countryMode === 'acceptable_set' ? 'active' : ''}`}
                       style={{
                         background: countryMode === 'acceptable_set' ? 'rgba(0, 212, 255, 0.2)' : undefined,
-                        borderColor: countryMode === 'acceptable_set' ? 'var(--accent-primary, #00d4ff)' : undefined,
+                        borderColor: countryMode === 'acceptable_set' ? 'var(--accent-primary, #ff8c00)' : undefined,
                         color: countryMode === 'acceptable_set' ? '#fff' : undefined,
                       }}
                       onClick={() => setCountryMode('acceptable_set')}

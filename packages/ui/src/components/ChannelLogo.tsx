@@ -121,8 +121,8 @@ export const ChannelLogo = memo(function ChannelLogo({
           .catch(() => {});
       }
     };
-    window.addEventListener('ynotv:logo-verdict-cache-reset', handleVerdictReset);
-    return () => window.removeEventListener('ynotv:logo-verdict-cache-reset', handleVerdictReset);
+    window.addEventListener('elitestocks:logo-verdict-cache-reset', handleVerdictReset);
+    return () => window.removeEventListener('elitestocks:logo-verdict-cache-reset', handleVerdictReset);
   }, [src, background, defaultBackground, logoLightBackgroundDetection, logoDefaultBackground]);
 
   // Resolve the content box and bump a load tick so trim is recomputed from the

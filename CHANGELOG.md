@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Sign-in screen** - Shown at launch until a playlist is added. Xtream Codes first, M3U link or file as the alternative. Can be skipped.
+- **Low-end PC mode** - One switch in `Settings → Performance`, enabled automatically on weak hardware.
+
+### Changed
+
+- Dark Orange is the default theme.
+- Settings are grouped, have clearer names and support arrow-key navigation.
+- Settings, DVR, TV Calendar, Stremio and Nuvio load on first use for a faster start.
+- New app identifier `com.elitestockstv.app`; existing data is moved automatically.
+
 ## v2.5.2
 
 ### Added

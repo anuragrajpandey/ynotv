@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          pnpm --filter @ynotv/ui add react-virtuoso@latest
+          pnpm --filter @elitestockstv/ui add react-virtuoso@latest
           node <<'NODE'
           const fs = require('fs');
           const path = 'packages/ui/package.json';
@@ -39,7 +39,7 @@ jobs:
           const script = data.scripts?.build || '';
           const expected = 'node ../../scripts/check-globals.mjs && node ../../scripts/audit-tokens.mjs && node ../../scripts/check-css.mjs src && tsc && vite build';
           const replacement = 'node ../../scripts/check-globals.mjs && node ../../scripts/audit-tokens.mjs && node ../../scripts/check-css.mjs src && vite build';
-          if (script !== expected) throw new Error(`Unexpected @ynotv/ui build script: ${script}`);
+          if (script !== expected) throw new Error(`Unexpected @elitestockstv/ui build script: ${script}`);
           data.scripts.build = replacement;
           fs.writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
           console.log('CI UI build prepared: Vite bundle enabled, TypeScript gate skipped.');

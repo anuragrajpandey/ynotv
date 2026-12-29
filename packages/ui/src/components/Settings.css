@@ -109,7 +109,7 @@
 
 .settings-language-select:focus-visible {
   outline: none;
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .close-btn {
@@ -151,8 +151,8 @@
 }
 
 .settings-search-input-wrapper:focus-within {
-  border-color: var(--stg-search-focus-border, var(--accent-primary, #00d4ff));
-  background: var(--stg-search-focus-bg, var(--surface-glow, rgba(0, 212, 255, 0.08)));
+  border-color: var(--stg-search-focus-border, var(--accent-primary, #ff8c00));
+  background: var(--stg-search-focus-bg, var(--surface-glow, rgba(255, 140, 0, 0.08)));
   box-shadow: var(--stg-search-focus-shadow, none);
 }
 
@@ -248,7 +248,7 @@
 
 .settings-search-item-section {
   font-size: 0.72rem;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   margin-top: 2px;
   opacity: 0.7;
 }
@@ -265,7 +265,7 @@
 }
 
 .settings-search-highlight {
-  background: var(--accent-glow, rgba(0, 212, 255, 0.25));
+  background: var(--accent-glow, rgba(255, 140, 0, 0.25));
   color: inherit;
   border-radius: 2px;
   padding: 0 1px;
@@ -318,8 +318,8 @@
   font-weight: 500;
   padding: 3px 8px;
   border-radius: 4px;
-  background: var(--surface-glow, rgba(0, 212, 255, 0.15));
-  color: var(--accent-primary, #00d4ff);
+  background: var(--surface-glow, rgba(255, 140, 0, 0.15));
+  color: var(--accent-primary, #ff8c00);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -330,9 +330,9 @@
 }
 
 .sync-btn {
-  background: linear-gradient(135deg, var(--surface-glow, rgba(0, 212, 255, 0.2)), var(--accent-glow, rgba(0, 212, 255, 0.1)));
-  color: var(--accent-primary, #00d4ff);
-  border: 1px solid var(--accent-glow, rgba(0, 212, 255, 0.4));
+  background: linear-gradient(135deg, var(--surface-glow, rgba(255, 140, 0, 0.2)), var(--accent-glow, rgba(255, 140, 0, 0.1)));
+  color: var(--accent-primary, #ff8c00);
+  border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.4));
   padding: 6px 12px;
   border-radius: 4px;
   font-size: 0.8rem;
@@ -342,9 +342,9 @@
 }
 
 .sync-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--accent-glow, rgba(0, 212, 255, 0.3)), var(--surface-glow, rgba(0, 212, 255, 0.15)));
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.6));
-  color: var(--accent-primary, #00d4ff);
+  background: linear-gradient(135deg, var(--accent-glow, rgba(255, 140, 0, 0.3)), var(--surface-glow, rgba(255, 140, 0, 0.15)));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.6));
+  color: var(--accent-primary, #ff8c00);
 }
 
 .sync-btn:disabled {
@@ -364,9 +364,9 @@
 }
 
 .add-btn {
-  background: var(--surface-glow, rgba(0, 212, 255, 0.15));
-  color: var(--accent-primary, #00d4ff);
-  border: 1px solid var(--accent-glow, rgba(0, 212, 255, 0.4));
+  background: var(--surface-glow, rgba(255, 140, 0, 0.15));
+  color: var(--accent-primary, #ff8c00);
+  border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.4));
   padding: 6px 12px;
   border-radius: 4px;
   font-size: 0.8rem;
@@ -376,8 +376,8 @@
 }
 
 .add-btn:hover {
-  background: var(--surface-hover, rgba(0, 212, 255, 0.25));
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.6));
+  background: var(--surface-hover, rgba(255, 140, 0, 0.25));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.6));
 }
 
 /* Sync Status */
@@ -615,11 +615,11 @@
 }
 
 .source-form:hover::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb-hover-bg, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-thumb-hover-bg, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .source-form::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover-bg, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-thumb-hover-bg, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .source-form h3 {
@@ -672,10 +672,10 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: var(--sm-input-focus-border, var(--accent-primary, rgba(0, 212, 255, 0.5)));
-  background: var(--sm-input-focus-bg, var(--surface-glow, rgba(0, 212, 255, 0.03)));
-  box-shadow: var(--sm-input-focus-shadow, 0 0 0 1px var(--accent-primary, rgba(0, 212, 255, 0.5)),
-    0 0 10px var(--accent-glow, rgba(0, 212, 255, 0.3)));
+  border-color: var(--sm-input-focus-border, var(--accent-primary, rgba(255, 140, 0, 0.5)));
+  background: var(--sm-input-focus-bg, var(--surface-glow, rgba(255, 140, 0, 0.03)));
+  box-shadow: var(--sm-input-focus-shadow, 0 0 0 1px var(--accent-primary, rgba(255, 140, 0, 0.5)),
+    0 0 10px var(--accent-glow, rgba(255, 140, 0, 0.3)));
 }
 
 .form-group input::placeholder {
@@ -698,8 +698,8 @@
 
 .tmdb-language-select:focus {
   outline: none;
-  border-color: var(--sm-input-focus-border, var(--accent-primary, rgba(0, 212, 255, 0.5)));
-  box-shadow: var(--sm-input-focus-shadow, 0 0 0 1px var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  border-color: var(--sm-input-focus-border, var(--accent-primary, rgba(255, 140, 0, 0.5)));
+  box-shadow: var(--sm-input-focus-shadow, 0 0 0 1px var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 /* Type Selector */
@@ -731,9 +731,9 @@
 
 .type-selector button.active {
   border: var(--type-sel-active-border, var(--glass-border, 1px solid rgba(255, 255, 255, 0.1)));
-  border-color: var(--type-sel-active-border-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
-  background: var(--type-sel-active-bg, var(--surface-glow, rgba(0, 212, 255, 0.1)));
-  color: var(--type-sel-active-color, var(--accent-primary, #00d4ff));
+  border-color: var(--type-sel-active-border-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
+  background: var(--type-sel-active-bg, var(--surface-glow, rgba(255, 140, 0, 0.1)));
+  color: var(--type-sel-active-color, var(--accent-primary, #ff8c00));
   box-shadow: var(--type-sel-active-shadow, none);
   font-weight: var(--type-sel-active-weight, 500);
 }
@@ -783,10 +783,10 @@
 .save-btn {
   flex: 1;
   padding: 10px;
-  border: 1px solid var(--accent-primary, rgba(0, 212, 255, 0.4));
+  border: 1px solid var(--accent-primary, rgba(255, 140, 0, 0.4));
   border-radius: 4px;
-  background: var(--surface-glow, rgba(0, 212, 255, 0.15));
-  color: var(--accent-primary, #00d4ff);
+  background: var(--surface-glow, rgba(255, 140, 0, 0.15));
+  color: var(--accent-primary, #ff8c00);
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 600;
@@ -794,8 +794,8 @@
 }
 
 .save-btn:hover:not(:disabled) {
-  background: var(--surface-hover, rgba(0, 212, 255, 0.25));
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.6));
+  background: var(--surface-hover, rgba(255, 140, 0, 0.25));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.6));
 }
 
 /* TMDB Section */
@@ -866,7 +866,7 @@
 }
 
 .form-hint a {
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   text-decoration: none;
 }
 
@@ -876,7 +876,7 @@
 
 /* TMDB link in description */
 .section-description .tmdb-link {
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   text-decoration: none;
 }
 
@@ -917,8 +917,8 @@
 }
 
 .settings-tab.active {
-  color: var(--accent-primary, #00d4ff);
-  border-bottom-color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
+  border-bottom-color: var(--accent-primary, #ff8c00);
   text-shadow: var(--stg-tab-active-text-shadow, none);
 }
 
@@ -945,7 +945,7 @@
 }
 
 .settings-tab-panel::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .settings-tab-content {
@@ -959,7 +959,7 @@
 }
 
 .settings-tab-content:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .settings-tab-content::-webkit-scrollbar {
@@ -976,7 +976,7 @@
 }
 
 .settings-tab-content::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 @keyframes fadeIn {
@@ -1012,7 +1012,7 @@
 }
 
 .genre-grid-container:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .genre-grid-container::-webkit-scrollbar {
@@ -1029,7 +1029,7 @@
 }
 
 .genre-grid-container::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .genre-grid {
@@ -1058,7 +1058,7 @@
 .genre-checkbox input[type='checkbox'] {
   width: 16px;
   height: 16px;
-  accent-color: var(--accent-primary, #00d4ff);
+  accent-color: var(--accent-primary, #ff8c00);
   cursor: pointer;
 }
 
@@ -1175,7 +1175,7 @@
 
 .refresh-settings select:focus {
   outline: none;
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.5));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.5));
 }
 
 .refresh-settings select option {
@@ -1194,7 +1194,7 @@
 }
 
 .settings-disclaimer a {
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   text-decoration: none;
 }
 
@@ -1224,7 +1224,7 @@
 .checkbox-label input[type="checkbox"] {
   width: 16px;
   height: 16px;
-  accent-color: var(--accent-primary, #00d4ff);
+  accent-color: var(--accent-primary, #ff8c00);
   cursor: pointer;
 }
 
@@ -1311,9 +1311,9 @@
 }
 
 .import-btn:hover {
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.4));
-  background: var(--surface-glow, rgba(0, 212, 255, 0.05));
-  color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.4));
+  background: var(--surface-glow, rgba(255, 140, 0, 0.05));
+  color: var(--accent-primary, #ff8c00);
 }
 
 /* Import Summary */
@@ -1321,8 +1321,8 @@
   display: flex;
   gap: 16px;
   padding: 12px;
-  background: var(--surface-glow, rgba(0, 212, 255, 0.08));
-  border: 1px solid var(--accent-glow, rgba(0, 212, 255, 0.2));
+  background: var(--surface-glow, rgba(255, 140, 0, 0.08));
+  border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.2));
   border-radius: 4px;
   font-size: 0.85rem;
   color: var(--text-secondary, rgba(255, 255, 255, 0.8));
@@ -1381,7 +1381,7 @@
 .source-toggle input[type='checkbox'] {
   width: 16px;
   height: 16px;
-  accent-color: var(--accent-primary, #00d4ff);
+  accent-color: var(--accent-primary, #ff8c00);
   cursor: pointer;
 }
 
@@ -1470,8 +1470,8 @@
   letter-spacing: var(--src-type-letter-spacing, 0.05em) !important;
   padding: var(--src-type-padding, 3px 8px) !important;
   border-radius: var(--src-type-radius, 3px) !important;
-  background: var(--src-type-bg, var(--surface-glow, rgba(0, 212, 255, 0.15))) !important;
-  color: var(--src-type-color, var(--accent-primary, #00d4ff)) !important;
+  background: var(--src-type-bg, var(--surface-glow, rgba(255, 140, 0, 0.15))) !important;
+  color: var(--src-type-color, var(--accent-primary, #ff8c00)) !important;
   border: var(--src-type-border, none) !important;
   backdrop-filter: var(--src-type-blur, none) !important;
   -webkit-backdrop-filter: var(--src-type-blur, none) !important;
@@ -1500,7 +1500,7 @@
 .source-toggle input[type="checkbox"] {
   width: 14px !important;
   height: 14px !important;
-  accent-color: var(--accent-primary, #00d4ff) !important;
+  accent-color: var(--accent-primary, #ff8c00) !important;
   cursor: pointer !important;
   flex-shrink: 0 !important;
 }
@@ -1527,7 +1527,7 @@
   align-items: center !important;
   gap: 4px !important;
   font-size: 0.7rem !important;
-  color: var(--accent-primary, #00d4ff) !important;
+  color: var(--accent-primary, #ff8c00) !important;
   font-weight: 600 !important;
 }
 
@@ -1737,10 +1737,10 @@
 
 .shortcut-btn.listening {
   /* Match .type-selector button.active / input:focus style */
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.5));
-  background: var(--surface-glow, rgba(0, 212, 255, 0.1));
-  color: var(--accent-primary, #00d4ff);
-  box-shadow: 0 0 0 2px var(--accent-glow, rgba(0, 212, 255, 0.1));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.5));
+  background: var(--surface-glow, rgba(255, 140, 0, 0.1));
+  color: var(--accent-primary, #ff8c00);
+  box-shadow: 0 0 0 2px var(--accent-glow, rgba(255, 140, 0, 0.1));
 }
 
 .shortcuts-scroll-container {
@@ -1754,7 +1754,7 @@
 }
 
 .shortcuts-scroll-container:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .shortcuts-scroll-container::-webkit-scrollbar {
@@ -1767,7 +1767,7 @@
 }
 
 .shortcuts-scroll-container::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .shortcuts-scroll-container::-webkit-scrollbar-track {
@@ -1789,7 +1789,7 @@
 }
 
 .settings-content select:focus {
-  border-color: var(--sel-focus-border, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  border-color: var(--sel-focus-border, var(--accent-primary, rgba(255, 140, 0, 0.5)));
   background: var(--sel-focus-bg, var(--bg-tertiary, rgba(40, 40, 40, 0.9)));
 }
 

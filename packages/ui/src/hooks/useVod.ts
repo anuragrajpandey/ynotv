@@ -4,7 +4,7 @@ import { dbEvents } from '../db/sqlite-adapter';
 import { useLiveQuery } from './useSqliteLiveQuery';
 import { db, type StoredMovie, type StoredSeries, type StoredEpisode, type VodCategory, type VodWatchHistory, type EpisodeWatchHistory, getRecentlyWatchedByType } from '../db';
 import { syncSeriesEpisodes, syncAllVod, type VodSyncResult } from '../db/sync';
-import type { Source } from '@ynotv/core';
+import type { Source } from '@elitestockstv/core';
 import { useEnabledSources } from './useChannels';
 import { getTmdbImageUrl, TMDB_POSTER_SIZES } from '../services/tmdb';
 import { getSearchVariants, matchesSearch } from '../utils/searchNormalization';

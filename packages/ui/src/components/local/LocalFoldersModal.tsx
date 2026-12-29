@@ -160,7 +160,7 @@ export const LocalFoldersModal = memo(function LocalFoldersModal({
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
-                      <div style={{ color: 'var(--accent-primary, #00d4ff)', flexShrink: 0 }}>
+                      <div style={{ color: 'var(--accent-primary, #ff8c00)', flexShrink: 0 }}>
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                         </svg>
@@ -191,8 +191,8 @@ export const LocalFoldersModal = memo(function LocalFoldersModal({
                               fontWeight: 700,
                               textTransform: 'uppercase',
                               letterSpacing: '0.4px',
-                              color: 'var(--accent-primary, #00d4ff)',
-                              border: '1px solid var(--accent-primary, #00d4ff)',
+                              color: 'var(--accent-primary, #ff8c00)',
+                              border: '1px solid var(--accent-primary, #ff8c00)',
                             }}
                           >
                             {typeLabel(folder.type)}

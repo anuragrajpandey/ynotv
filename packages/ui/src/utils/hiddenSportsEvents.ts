@@ -1,4 +1,4 @@
-const HIDDEN_EVENTS_KEY = 'ynotv_hidden_sports_events';
+const HIDDEN_EVENTS_KEY = 'elitestocks_hidden_sports_events';
 
 /** Get list of hidden event IDs */
 export function getHiddenEventIds(): string[] {

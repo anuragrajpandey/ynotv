@@ -154,7 +154,7 @@ export function ControllersTab() {
   // while the remote is still disabled. The localStorage flag is written as soon
   // as the prompt is shown, so it never nags again regardless of the choice.
   useEffect(() => {
-    const KEY = 'ynotv:phoneRemotePromptSeen';
+    const KEY = 'elitestocks:phoneRemotePromptSeen';
     try {
       if (localStorage.getItem(KEY)) return;
       localStorage.setItem(KEY, '1');
@@ -173,7 +173,7 @@ export function ControllersTab() {
   useEffect(() => {
     if (!remoteControlEnabled) return;
     try {
-      if (localStorage.getItem('ynotv:phoneRemoteStepsDismissed')) return;
+      if (localStorage.getItem('elitestocks:phoneRemoteStepsDismissed')) return;
       setShowRemoteSteps(true);
     } catch {}
   }, [remoteControlEnabled]);
@@ -181,7 +181,7 @@ export function ControllersTab() {
   const dismissRemoteSteps = () => {
     setShowRemoteSteps(false);
     try {
-      localStorage.setItem('ynotv:phoneRemoteStepsDismissed', '1');
+      localStorage.setItem('elitestocks:phoneRemoteStepsDismissed', '1');
     } catch {}
   };
 

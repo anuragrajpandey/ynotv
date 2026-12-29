@@ -118,7 +118,7 @@ export function TmdbTab({
     onApiKeyValidChange(isValid);
 
     if (isValid) {
-      // Store setter persists and dispatches `ynotv:tmdb-key-changed`.
+      // Store setter persists and dispatches `elitestocks:tmdb-key-changed`.
       useSettingsStore.getState().setTmdbApiKey(tmdbApiKey);
     }
 
@@ -370,8 +370,8 @@ export function TmdbTab({
                           width: '16px',
                           height: '16px',
                           borderRadius: '4px',
-                          border: isEnabled ? '1px solid #00d4ff' : '1px solid var(--surface-border)',
-                          background: isEnabled ? '#00d4ff' : 'transparent',
+                          border: isEnabled ? '1px solid #ff8c00' : '1px solid var(--surface-border)',
+                          background: isEnabled ? '#ff8c00' : 'transparent',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',

@@ -752,7 +752,7 @@
 
 .cpm-modal:hover .cpm-table-scroll,
 .cpm-modal:hover .cpm-popover-list {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .cpm-table-scroll::-webkit-scrollbar,
@@ -774,12 +774,12 @@
 
 .cpm-modal:hover .cpm-table-scroll::-webkit-scrollbar-thumb,
 .cpm-modal:hover .cpm-popover-list::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.4)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.4)));
 }
 
 .cpm-table-scroll::-webkit-scrollbar-thumb:hover,
 .cpm-popover-list::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff)) !important;
+  background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00)) !important;
 }
 
 .cpm-table-scroll {

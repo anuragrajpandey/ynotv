@@ -1,4 +1,4 @@
-import { Source } from '@ynotv/core';
+import { Source } from '@elitestockstv/core';
 import { AppSettings } from './app';
 
 declare global {

@@ -56,7 +56,7 @@ export async function pushNuvioPlaybackProgress(
   if (!token || !profile) return;
   try {
     await pushNuvioWatchProgress(token, profile.profile_index, [entry]);
-    window.dispatchEvent(new CustomEvent('ynotv:nuvio-sync-required'));
+    window.dispatchEvent(new CustomEvent('elitestocks:nuvio-sync-required'));
   } catch (e) {
     logWarn('[NuvioProgress] Failed to sync progress:', e);
   }
@@ -644,8 +644,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
         logInfo(`[Playback] Show loading screen option ${detail.showLoadingScreen ? 'enabled' : 'disabled'}`);
       }
     };
-    window.addEventListener('ynotv:retry-settings-changed', handler);
-    return () => window.removeEventListener('ynotv:retry-settings-changed', handler);
+    window.addEventListener('elitestocks:retry-settings-changed', handler);
+    return () => window.removeEventListener('elitestocks:retry-settings-changed', handler);
   }, []);
 
   useEffect(() => {
@@ -664,8 +664,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
         logInfo(`[Catchup] Continue playing updated to ${detail.catchupContinuePlaying}`);
       }
     };
-    window.addEventListener('ynotv:catchup-settings-changed', handler);
-    return () => window.removeEventListener('ynotv:catchup-settings-changed', handler);
+    window.addEventListener('elitestocks:catchup-settings-changed', handler);
+    return () => window.removeEventListener('elitestocks:catchup-settings-changed', handler);
   }, []);
 
 
@@ -1156,8 +1156,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
       setPlaying(false);
       setLoadingState('idle');
     };
-    window.addEventListener('ynotv:intentional-stop', handler);
-    return () => window.removeEventListener('ynotv:intentional-stop', handler);
+    window.addEventListener('elitestocks:intentional-stop', handler);
+    return () => window.removeEventListener('elitestocks:intentional-stop', handler);
   }, [clearRetryTimers, clearWatchdog]);
 
   // When the popout closes, clear the intentional-stop flag so that the main
@@ -1167,8 +1167,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
       logInfo('[Playback] Popout closed — clearing intentional-stop flag, resuming stream-death handling');
       intentionallyStoppedRef.current = false;
     };
-    window.addEventListener('ynotv:popout-closed', handler);
-    return () => window.removeEventListener('ynotv:popout-closed', handler);
+    window.addEventListener('elitestocks:popout-closed', handler);
+    return () => window.removeEventListener('elitestocks:popout-closed', handler);
   }, []);
 
   /**
@@ -2264,7 +2264,7 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
     // Fallback: try extracting from direct_url if xtream_stream_id is not set
     let rawStreamId = (channel as any).xtream_stream_id;
     if (!rawStreamId) {
-      const { extractXtreamStreamId } = await import('@ynotv/local-adapter');
+      const { extractXtreamStreamId } = await import('@elitestockstv/local-adapter');
       rawStreamId = extractXtreamStreamId(channel.direct_url) || channel.stream_id.replace(`${channel.source_id}_`, '');
     }
 

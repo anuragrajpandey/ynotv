@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import type { Source } from '@ynotv/core';
+import type { Source } from '@elitestockstv/core';
 import { useEpgView, useSetEpgView, useSetEpgVisibleHours, useSetEpgClockFormat, useSetEpgShowDate, useUIStore, useIncludeAllChannelsToPlaylist, useSetIncludeAllChannelsToPlaylist, useEpgThreeColumn, useSetEpgThreeColumn } from '../stores/uiStore';
 import { SettingsSidebar, SETTINGS_TAB_LABEL_KEYS, type SettingsTabId } from './settings/SettingsSidebar';
 import { searchSettings, type SettingsSearchResult } from './settings/SettingsSearchIndex';
@@ -849,9 +849,9 @@ export function Settings({
         }
       }
     };
-    window.addEventListener('ynotv:category-settings-changed', handleCategorySettingsChange);
+    window.addEventListener('elitestocks:category-settings-changed', handleCategorySettingsChange);
     return () => {
-      window.removeEventListener('ynotv:category-settings-changed', handleCategorySettingsChange);
+      window.removeEventListener('elitestocks:category-settings-changed', handleCategorySettingsChange);
     };
   }, []);
 
@@ -877,9 +877,9 @@ export function Settings({
         }
       }
     };
-    window.addEventListener('ynotv:vod-navigation-settings-changed', handleVodNavSettingsChange);
+    window.addEventListener('elitestocks:vod-navigation-settings-changed', handleVodNavSettingsChange);
     return () => {
-      window.removeEventListener('ynotv:vod-navigation-settings-changed', handleVodNavSettingsChange);
+      window.removeEventListener('elitestocks:vod-navigation-settings-changed', handleVodNavSettingsChange);
     };
   }, []);
 
@@ -891,9 +891,9 @@ export function Settings({
         setTransparentGuideHeight(customEvent.detail.height);
       }
     };
-    window.addEventListener('ynotv:transparent-guide-height-changed', handleTransparentGuideHeightChangeCustom);
+    window.addEventListener('elitestocks:transparent-guide-height-changed', handleTransparentGuideHeightChangeCustom);
     return () => {
-      window.removeEventListener('ynotv:transparent-guide-height-changed', handleTransparentGuideHeightChangeCustom);
+      window.removeEventListener('elitestocks:transparent-guide-height-changed', handleTransparentGuideHeightChangeCustom);
     };
   }, []);
 
@@ -1482,7 +1482,7 @@ export function Settings({
   };
 
   // The retry toggles go through the zustand store's setRetrySettings so the
-  // store, the persisted settings, and the legacy ynotv:retry-settings-changed
+  // store, the persisted settings, and the legacy elitestocks:retry-settings-changed
   // event all agree. Previously these wrote to the DB + dispatched the event
   // from local React state only — the store never saw the change, so at boot
   // (before async hydration) usePlayback read the store's seed defaults and a
@@ -1533,7 +1533,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ vodAutoPlayNextEpisode: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { vodAutoPlayNextEpisode: enabled }
     }));
     if (onVodAutoPlayNextEpisodeChange) {
@@ -1546,7 +1546,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ vodShowSourceBadge: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { vodShowSourceBadge: enabled }
     }));
     if (onVodShowSourceBadgeChange) {
@@ -1559,7 +1559,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ blurUnwatchedEpisodes: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { blurUnwatchedEpisodes: enabled }
     }));
     if (onBlurUnwatchedEpisodesChange) {
@@ -1572,7 +1572,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ useScrollwheelSeek: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { useScrollwheelSeek: enabled }
     }));
     if (onUseScrollwheelSeekChange) {
@@ -1585,7 +1585,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ useScrollwheelSeekInvert: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { useScrollwheelSeekInvert: enabled }
     }));
     if (onUseScrollwheelSeekInvertChange) {
@@ -1598,7 +1598,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ failoverGroupShowSource: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:livetv-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:livetv-settings-changed', {
       detail: { failoverGroupShowSource: enabled }
     }));
     if (onFailoverGroupShowSourceChange) {
@@ -2369,7 +2369,7 @@ export function Settings({
     if (window.storage) {
       window.storage.debouncedUpdateSettings({ skipIntroTimerSeconds: seconds });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:skip-intro-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:skip-intro-settings-changed', {
       detail: { skipIntroTimerSeconds: seconds }
     }));
   };
@@ -2379,7 +2379,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ skipIntroAutoSkip: auto });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:skip-intro-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:skip-intro-settings-changed', {
       detail: { skipIntroAutoSkip: auto }
     }));
   };
@@ -2652,7 +2652,7 @@ export function Settings({
   };
 
   // Streaming-catalog setters persist through the store and dispatch
-  // `ynotv:streaming-catalogs-changed` for any remaining listeners.
+  // `elitestocks:streaming-catalogs-changed` for any remaining listeners.
   const handleStreamingCatalogsEnabledChange = (enabled: boolean) => {
     setStreamingCatalogsEnabled(enabled);
   };
@@ -2882,7 +2882,7 @@ export function Settings({
       case 'theme':
         return (
           <ThemeTab
-            theme={theme || 'dark-cyan'}
+            theme={theme || 'dark-orange'}
             onThemeChange={onThemeChange || (() => { })}
             customThemeConfig={customThemeConfig}
             onCustomThemeConfigChange={onCustomThemeConfigChange || (() => { })}

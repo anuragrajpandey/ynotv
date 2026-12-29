@@ -23,6 +23,12 @@ importers:
 
   packages/app:
     dependencies:
+      '@elitestockstv/core':
+        specifier: workspace:*
+        version: link:../core
+      '@elitestockstv/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@tauri-apps/api':
         specifier: ^2.1.1
         version: 2.10.1
@@ -44,12 +50,6 @@ importers:
       '@tauri-apps/plugin-store':
         specifier: ^2.2.0
         version: 2.4.2
-      '@ynotv/core':
-        specifier: workspace:*
-        version: link:../core
-      '@ynotv/ui':
-        specifier: workspace:*
-        version: link:../ui
       react:
         specifier: ^19.1.0
         version: 19.2.4
@@ -84,15 +84,15 @@ importers:
 
   packages/local-adapter:
     dependencies:
+      '@elitestockstv/core':
+        specifier: workspace:*
+        version: link:../core
       '@tauri-apps/plugin-http':
         specifier: ^2.5.7
         version: 2.5.7
       '@types/crypto-js':
         specifier: ^4.2.2
         version: 4.2.2
-      '@ynotv/core':
-        specifier: workspace:*
-        version: link:../core
       crypto-js:
         specifier: ^4.2.0
         version: 4.2.0
@@ -118,6 +118,12 @@ importers:
       '@dnd-kit/utilities':
         specifier: ^3.2.2
         version: 3.2.2(react@19.2.4)
+      '@elitestockstv/core':
+        specifier: workspace:*
+        version: link:../core
+      '@elitestockstv/local-adapter':
+        specifier: workspace:*
+        version: link:../local-adapter
       '@tanstack/react-virtual':
         specifier: ^3.14.10
         version: 3.14.10(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -160,12 +166,6 @@ importers:
       '@types/qrcode':
         specifier: ^1.5.6
         version: 1.5.6
-      '@ynotv/core':
-        specifier: workspace:*
-        version: link:../core
-      '@ynotv/local-adapter':
-        specifier: workspace:*
-        version: link:../local-adapter
       crypto-js:
         specifier: ^4.2.0
         version: 4.2.0

@@ -453,7 +453,7 @@ export function AudioVisualizer({
   const displayCategory = getCleanCategoryText();
 
   return (
-    <div className={`ynotv-audio-visualizer ${compact ? 'compact-visualizer' : ''} mode-${mode} ${className}`}>
+    <div className={`elitestocks-audio-visualizer ${compact ? 'compact-visualizer' : ''} mode-${mode} ${className}`}>
       {/* Background ambient glow */}
       {mode !== 'off' && <div className="visualizer-backdrop-glow" />}
 

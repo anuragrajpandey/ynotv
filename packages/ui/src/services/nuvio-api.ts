@@ -5,14 +5,14 @@ export const NUVIO_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoi
 
 export function getEffectiveNuvioUrl(): string {
   if (typeof window !== 'undefined') {
-    return localStorage.getItem('ynotv_nuvio_url') || NUVIO_SUPABASE_URL;
+    return localStorage.getItem('elitestocks_nuvio_url') || NUVIO_SUPABASE_URL;
   }
   return NUVIO_SUPABASE_URL;
 }
 
 export function getEffectiveNuvioKey(): string {
   if (typeof window !== 'undefined') {
-    return localStorage.getItem('ynotv_nuvio_key') || NUVIO_ANON_KEY;
+    return localStorage.getItem('elitestocks_nuvio_key') || NUVIO_ANON_KEY;
   }
   return NUVIO_ANON_KEY;
 }
@@ -20,14 +20,14 @@ export function getEffectiveNuvioKey(): string {
 export function setNuvioCustomConfig(url: string | null, key: string | null) {
   if (typeof window !== 'undefined') {
     if (url) {
-      localStorage.setItem('ynotv_nuvio_url', url);
+      localStorage.setItem('elitestocks_nuvio_url', url);
     } else {
-      localStorage.removeItem('ynotv_nuvio_url');
+      localStorage.removeItem('elitestocks_nuvio_url');
     }
     if (key) {
-      localStorage.setItem('ynotv_nuvio_key', key);
+      localStorage.setItem('elitestocks_nuvio_key', key);
     } else {
-      localStorage.removeItem('ynotv_nuvio_key');
+      localStorage.removeItem('elitestocks_nuvio_key');
     }
   }
 }

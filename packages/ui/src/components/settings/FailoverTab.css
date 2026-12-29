@@ -34,7 +34,7 @@
 
 .failover-display-source-label input[type="checkbox"] {
   cursor: pointer;
-  accent-color: var(--accent-primary, #00d4ff);
+  accent-color: var(--accent-primary, #ff8c00);
 }
 
 /* Create row */

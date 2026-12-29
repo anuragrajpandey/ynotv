@@ -228,8 +228,8 @@ export function useSkipIntro(options: UseSkipIntroOptions) {
         settingsRef.current.skipIntroAutoSkip = detail.skipIntroAutoSkip;
       }
     };
-    window.addEventListener('ynotv:skip-intro-settings-changed', handler);
-    return () => window.removeEventListener('ynotv:skip-intro-settings-changed', handler);
+    window.addEventListener('elitestocks:skip-intro-settings-changed', handler);
+    return () => window.removeEventListener('elitestocks:skip-intro-settings-changed', handler);
   }, []);
 
   useEffect(() => {
