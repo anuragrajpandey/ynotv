@@ -1881,25 +1881,6 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
   // Recently Viewed Context Menu additions
   const [recentContextMenu, setRecentContextMenu] = useState<{ x: number, y: number } | null>(null);
 
-  // Generic Sidebar Item Context Menu additions
-  const [genericSidebarContextMenu, setGenericSidebarContextMenu] = useState<{ x: number, y: number, type: 'all' | 'watchlist', title: string } | null>(null);
-
-  const handleSidebarItemHide = async (type: 'all' | 'watchlist' | 'favorites' | 'recent') => {
-    // Write through the store setter (persists + dispatches the legacy event
-    // so Settings.tsx's local-state listener stays in sync).
-    const patch: Partial<CategorySettings> = {};
-    if (type === 'all') {
-      patch.showAllChannels = false;
-    } else if (type === 'watchlist') {
-      patch.showWatchlist = false;
-    } else if (type === 'favorites') {
-      patch.showFavorites = false;
-    } else {
-      patch.showRecentlyViewed = false;
-    }
-    useSettingsStore.getState().setCategorySettings(patch);
-  };
-
   // Category Context Menu additions
   const [categoryContextMenu, setCategoryContextMenu] = useState<{ x: number, y: number, categoryId: string, categoryName: string, sourceId: string, sourceName: string } | null>(null);
   const [logoEditorCategory, setLogoEditorCategory] = useState<{ categoryId: string, categoryName: string, sourceId: string } | null>(null);
@@ -2831,10 +2812,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
           <button
             className={`category-item category-list-bar ${selectedCategoryId === null ? 'selected' : ''}`}
             onClick={() => onSelectCategory(null)}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              setGenericSidebarContextMenu({ x: e.clientX, y: e.clientY, type: 'all', title: t('allChannels') });
-            }}
+            onContextMenu={(e) => e.preventDefault()}
           >
             <div className="category-item-left">
               <span className="category-icon all-channels-icon">
@@ -2863,10 +2841,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
           <WatchlistButton
             selectedCategoryId={selectedCategoryId}
             onSelectCategory={onSelectCategory}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              setGenericSidebarContextMenu({ x: e.clientX, y: e.clientY, type: 'watchlist', title: 'Watchlist' });
-            }}
+            onContextMenu={(e) => e.preventDefault()}
           />
         )}
 
@@ -3410,7 +3385,6 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
           position={{ x: favoritesContextMenu.x, y: favoritesContextMenu.y }}
           onClose={() => setFavoritesContextMenu(null)}
           onManageFavorites={() => setManagingFavorites(true)}
-          onHide={() => handleSidebarItemHide('favorites')}
         />
       )}
 
@@ -3431,19 +3405,9 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
               }
             );
           }}
-          onHide={() => handleSidebarItemHide('recent')}
         />
       )}
 
-      {/* Generic Sidebar Context Menu */}
-      {genericSidebarContextMenu && (
-        <SidebarItemContextMenu
-          position={{ x: genericSidebarContextMenu.x, y: genericSidebarContextMenu.y }}
-          title={genericSidebarContextMenu.title}
-          onClose={() => setGenericSidebarContextMenu(null)}
-          onHide={() => handleSidebarItemHide(genericSidebarContextMenu.type)}
-        />
-      )}
 
       {/* Favorite Manager Modal */}
       {managingFavorites && (

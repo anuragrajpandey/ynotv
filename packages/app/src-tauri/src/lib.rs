@@ -324,19 +324,6 @@ use cast::{
 
 mod discord_rp;
 mod local_lib;
-mod gamepad;
-mod raw_hid_gamepad;
-mod web_server;
-
-#[tauri::command]
-fn get_connected_gamepads() -> Vec<gamepad::GamepadInfo> {
-    gamepad::get_connected_gamepads()
-}
-
-#[tauri::command]
-fn gamepad_debug_enabled() -> bool {
-    gamepad::debug_enabled() || raw_hid_gamepad::debug_enabled()
-}
 
 // Bulk insert structures
 #[derive(Debug, Deserialize)]
@@ -637,6 +624,18 @@ pub(crate) async fn get_mpv_params_from_store<R: Runtime>(app: &AppHandle<R>) ->
             for arg in profile_args {
                 debug!("[MPV] Quality profile '{}': injecting --{}", mpv_quality, arg);
                 args.push(format!("--{}", arg));
+            }
+
+            // Low-end PC mode (Settings -> Performance) sets both of these.
+            // Lighter video scaling and a smaller buffer; anything the user
+            // puts in mpvParams below still wins.
+            let low_end = ["flatChrome", "epgReduceGpuLayers"]
+                .iter()
+                .all(|key| get_value(key).and_then(|v| v.as_bool()) == Some(true));
+            if low_end && mpv_quality == "balanced" {
+                args.push("--profile=fast".to_string());
+                args.push("--demuxer-max-bytes=64MiB".to_string());
+                args.push("--demuxer-max-back-bytes=16MiB".to_string());
             }
 
             // 1. Load user-defined MPV params (Settings -> Playback -> MPV params)
@@ -4904,6 +4903,23 @@ fn restore_window_state(app: &tauri::AppHandle) {
     }
 }
 
+/// On the very first launch (no saved window state yet) open a centred window
+/// that leaves the desktop visible around it, instead of filling the screen.
+/// Later launches use whatever size the user chose.
+fn size_first_launch_window(app: &tauri::AppHandle) {
+    if window_state_path(app).map_or(true, |path| path.exists()) {
+        return;
+    }
+    let Some(window) = app.get_webview_window("main") else { return };
+    let Ok(Some(monitor)) = window.current_monitor() else { return };
+    let size = monitor.size();
+    let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
+        width: (size.width as f64 * 0.85) as u32,
+        height: (size.height as f64 * 0.90) as u32,
+    }));
+    let _ = window.center();
+}
+
 /// Restore only window position (not size) - used when UI controls the startup size
 fn restore_window_position(app: &tauri::AppHandle) {
     if let Some(path) = window_state_path(app) {
@@ -5134,6 +5150,7 @@ pub fn run() {
             // Restore saved window position only (not size - size is controlled by UI settings)
             // Position is restored so the window opens in the same place it was closed
             restore_window_position(app.handle());
+            size_first_launch_window(app.handle());
 
             // Apply SOCKS5 proxy settings if configured
             apply_proxy_settings(app.handle());
@@ -5269,30 +5286,6 @@ pub fn run() {
             let discord_handle = app.handle().clone();
             std::thread::spawn(move || discord_rp::run_loop(discord_handle));
 
-            // Start native gamepad / controller background engines
-            gamepad::start(&app.handle());
-            // Raw HID reader for DirectInput-only Sony pads (raw DualSense /
-            // DualShock over BT or USB) that XInput and the browser API miss.
-            raw_hid_gamepad::start(&app.handle());
-
-            // Start Phone Remote web server — only when the user has the
-            // feature enabled. The frontend writes remoteControlEnabled to the
-            // settings store; honor it here so a disabled remote doesn't
-            // silently bind an open port on every launch.
-            let remote_enabled = read_store_setting(&app.handle(), "remoteControlEnabled")
-                .and_then(|v| v.as_bool())
-                .unwrap_or(false);
-            if remote_enabled {
-                let remote_handle = app.handle().clone();
-                tauri::async_runtime::spawn(async move {
-                    if let Err(e) = web_server::web_serve_start(remote_handle, Some(web_server::DEFAULT_REMOTE_PORT)).await {
-                        log::error!("[remote-server] Failed to start Phone Remote server at launch: {}", e);
-                    }
-                });
-            } else {
-                log::info!("[remote-server] Phone Remote disabled in settings; not starting server");
-            }
-
             // Note: Window size is applied by the frontend after settings are loaded
             // to ensure the user-defined startupWidth/startupHeight from Settings -> UI is respected
             // (window position was already restored at the top of setup)
@@ -5318,8 +5311,6 @@ pub fn run() {
                         let _ = window.hide();
                         return;
                     }
-                    gamepad::shutdown();
-                    raw_hid_gamepad::shutdown();
                     discord_rp::shutdown(&window.app_handle());
                     save_window_state(&window.app_handle());
                     // Flush the WAL so the next launch doesn't have to recover a
@@ -5518,15 +5509,7 @@ pub fn run() {
             // Database health / recovery
             db_health,
             // Local folder scanner
-            local_lib::scan_local_folder,
-            // Gamepad commands
-            get_connected_gamepads,
-            gamepad_debug_enabled,
-            // Phone Remote Server commands
-            web_server::web_serve_status,
-            web_server::web_serve_start,
-            web_server::web_serve_stop,
-            web_server::remote_ws_broadcast
+            local_lib::scan_local_folder
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

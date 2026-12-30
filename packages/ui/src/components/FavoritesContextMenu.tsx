@@ -8,14 +8,12 @@ interface FavoritesContextMenuProps {
     position: { x: number; y: number };
     onClose: () => void;
     onManageFavorites: () => void;
-    onHide?: () => void;
 }
 
 export function FavoritesContextMenu({
     position,
     onClose,
     onManageFavorites,
-    onHide,
 }: FavoritesContextMenuProps) {
     useTranslation();
     const menuRef = useRef<HTMLDivElement>(null);
@@ -89,11 +87,6 @@ export function FavoritesContextMenu({
             <div className="context-menu-item" onClick={() => { onManageFavorites(); onClose(); }}>
                 ⭐ {i18n.t('contextMenu.manageFavorites')}
             </div>
-            {onHide && (
-                <div className="context-menu-item" onClick={() => { onHide(); onClose(); }}>
-                    🚫 {i18n.t('contextMenu.hideCategory')}
-                </div>
-            )}
         </div>,
         document.body
     );

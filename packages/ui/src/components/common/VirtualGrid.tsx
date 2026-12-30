@@ -118,23 +118,6 @@ export interface VirtualGridProps<T> {
     [cols, rowVirtualizer]
   );
 
-  // Remote/gamepad spatial navigation: when the spatial engine asks this grid
-  // to mount a specific data index (surface event), scroll it into the render
-  // window. Centralized here so consumers no longer need their own listeners.
-  const surfaceName = surface ?? 'vod-grid';
-  useEffect(() => {
-    const handleSpatialIndexRequest = (event: Event) => {
-      const detail = (event as CustomEvent<{ surface?: string; index?: number }>).detail;
-      if (detail?.surface !== surfaceName || !Number.isInteger(detail.index) || detail.index! < 0) return;
-      if (cols <= 0) return;
-      const rowIndex = Math.floor(detail.index! / cols);
-      rowVirtualizer.scrollToIndex(rowIndex, { align: 'center' });
-    };
-
-    window.addEventListener('elitestocks:spatial-scroll-to-index', handleSpatialIndexRequest);
-    return () => window.removeEventListener('elitestocks:spatial-scroll-to-index', handleSpatialIndexRequest);
-  }, [surfaceName, cols, rowVirtualizer]);
-
   // Notify range changes when virtual items update. Guard against reporting
   // the same range repeatedly: getVirtualItems() can hand back a fresh array
   // reference on every render, and consumers call setState in onRangeChange,

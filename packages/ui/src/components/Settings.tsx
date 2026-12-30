@@ -7,12 +7,10 @@ import { SourcesTab } from './settings/SourcesTab';
 import { SecurityTab } from './settings/SecurityTab';
 import { DebugTab } from './settings/DebugTab';
 import { ShortcutsTab } from './settings/ShortcutsTab';
-import { ControllersTab } from './settings/ControllersTab';
 import { ImportExportTab } from './settings/ImportExportTab';
 import { UITab } from './settings/UITab';
 import { ThemeTab } from './settings/ThemeTab';
 import { OptimizationTab } from './settings/OptimizationTab';
-import { StartupTab, type SavedLayoutState } from './settings/StartupTab';
 import { NavigationTab } from './settings/NavigationTab';
 import { PlaybackTab } from './settings/PlaybackTab';
 import { CacheTab } from './settings/CacheTab';
@@ -493,10 +491,6 @@ export function Settings({
   const [sourceFontSize, setSourceFontSize] = useState(12);
 
   // Startup settings state
-  const [rememberLastChannels, setRememberLastChannels] = useState(false);
-  const [reopenLastOnStartup, setReopenLastOnStartup] = useState(false);
-  const [savedLayoutState, setSavedLayoutState] = useState<SavedLayoutState | null>(null);
-  const [startupView, setStartupView] = useState<'none' | 'guide' | 'movies' | 'series' | 'dvr' | 'sports' | 'calendar' | 'stremio' | 'nuvio'>('none');
   const navHiddenTabs = useUIStore((s) => s.navHiddenTabs);
   const navHiddenTabsStore = useUIStore((s) => s.setNavHiddenTabs);
   const epgHiddenButtons = useUIStore((s) => s.epgHiddenButtons);
@@ -970,10 +964,6 @@ export function Settings({
         startupHeight?: number;
         dontSaveWindowSizeOnClose?: boolean;
         minimizeToTray?: boolean;
-        rememberLastChannels?: boolean;
-        reopenLastOnStartup?: boolean;
-        savedLayoutState?: SavedLayoutState;
-        startupView?: 'none' | 'guide' | 'movies' | 'series' | 'dvr' | 'sports' | 'calendar' | 'stremio' | 'nuvio';
         mpvParams?: string;
         mpvHwdecEnabled?: boolean;
         timeshiftEnabled?: boolean;
@@ -1202,10 +1192,6 @@ export function Settings({
       // (settings store), which already applied them at boot/hydration.
 
       // Load startup settings
-      setRememberLastChannels(settings.rememberLastChannels ?? false);
-      setReopenLastOnStartup(settings.reopenLastOnStartup ?? false);
-      setSavedLayoutState(settings.savedLayoutState ?? null);
-      setStartupView(settings.startupView ?? 'none');
       navHiddenTabsStore(settings.navHiddenTabs ?? []);
       epgHiddenButtonsStore(settings.epgHiddenButtons ?? []);
 
@@ -2572,48 +2558,6 @@ export function Settings({
     useSettingsStore.getState().setAllowLanSources(enabled);
   };
 
-  const handleRememberLastChannelsChange = async (value: boolean) => {
-    setRememberLastChannels(value);
-
-    // Automatically turn off Reopen when Remember is turned off
-    let updatePayload: any = { rememberLastChannels: value };
-    if (!value) {
-      setReopenLastOnStartup(false);
-      updatePayload.reopenLastOnStartup = false;
-    }
-
-    if (window.storage) {
-      await window.storage.updateSettings(updatePayload);
-    }
-  };
-
-  const handleReopenLastOnStartupChange = async (value: boolean) => {
-    setReopenLastOnStartup(value);
-    if (window.storage) {
-      await window.storage.updateSettings({ reopenLastOnStartup: value });
-    }
-  };
-
-  const handleNavHiddenTabsChange = async (tabs: string[]) => {
-    navHiddenTabsStore(tabs);
-    if (window.storage) {
-      await window.storage.updateSettings({ navHiddenTabs: tabs });
-    }
-  };
-
-  const handleEpgHiddenButtonsChange = async (buttons: string[]) => {
-    epgHiddenButtonsStore(buttons);
-    if (window.storage) {
-      await window.storage.updateSettings({ epgHiddenButtons: buttons });
-    }
-  };
-
-  const handleStartupViewChange = async (value: 'none' | 'guide' | 'movies' | 'series' | 'dvr' | 'sports' | 'calendar' | 'stremio' | 'nuvio') => {
-    setStartupView(value);
-    if (window.storage) {
-      await window.storage.updateSettings({ startupView: value });
-    }
-  };
 
   const handleIncludeSourceInSearchChange = async (value: boolean) => {
     setIncludeSourceInSearch(value);
@@ -2659,6 +2603,20 @@ export function Settings({
 
   const handleStreamingNuvioCatalogsEnabledChange = (enabled: boolean) => {
     setStreamingNuvioCatalogsEnabled(enabled);
+  };
+
+  const handleNavHiddenTabsChange = async (value: string[]) => {
+    navHiddenTabsStore(value);
+    if (window.storage) {
+      await window.storage.updateSettings({ navHiddenTabs: value });
+    }
+  };
+
+  const handleEpgHiddenButtonsChange = async (value: string[]) => {
+    epgHiddenButtonsStore(value);
+    if (window.storage) {
+      await window.storage.updateSettings({ epgHiddenButtons: value });
+    }
   };
 
   const handleEnabledStreamingServicesChange = (services: string[]) => {
@@ -2889,18 +2847,6 @@ export function Settings({
             oledBlack={oledBlack}
             setOledBlack={setOledBlack}
             modernUiEnabled={uiSettings.modernUiEnabled}
-          />
-        );
-      case 'startup':
-        return (
-          <StartupTab
-            rememberLastChannels={rememberLastChannels}
-            reopenLastOnStartup={reopenLastOnStartup}
-            savedLayoutState={savedLayoutState}
-            startupView={startupView}
-            onRememberLastChannelsChange={handleRememberLastChannelsChange}
-            onReopenLastOnStartupChange={handleReopenLastOnStartupChange}
-            onStartupViewChange={handleStartupViewChange}
           />
         );
       case 'playback':
@@ -3155,8 +3101,6 @@ export function Settings({
         return <ScrobblingTab />;
       case 'simkl':
         return <SimklTab />;
-      case 'controllers':
-        return <ControllersTab />;
       default:
         return null;
     }

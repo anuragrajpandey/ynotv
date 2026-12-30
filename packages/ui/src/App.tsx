@@ -20,6 +20,7 @@ import { getCachedSettings } from './services/settings-cache';
 import { startAutoBackupScheduler, stopAutoBackupScheduler } from './services/autoBackup';
 import { pruneLogoCache } from './services/logoCache';
 import './lazyStyles';
+import './styles/polish.css';
 import { LoginScreen } from './components/LoginScreen/LoginScreen';
 import type { SettingsTabId } from './components/settings/SettingsSidebar';
 import { useModal } from './components/Modal';
@@ -30,8 +31,6 @@ import { ChannelInfoOverlay } from './components/ChannelInfoOverlay';
 import { TrackSelectionModal } from './components/TrackSelectionModal';
 import { SubtitleControlModal } from './components/SubtitleControlModal';
 import { StalkerSubtitleModal } from './components/StalkerSubtitleModal';
-import { ControllerSearchModal } from './components/ControllerSearchModal';
-import { getTextField } from './services/controllerTextInput';
 import { CategoryStrip } from './components/CategoryStrip';
 import { ChannelPanel } from './components/ChannelPanel';
 import { MoviesPage } from './components/MoviesPage';
@@ -56,7 +55,6 @@ import { DownloadIndicator } from './components/DownloadIndicator';
 import { Logo } from './components/Logo';
 import { useSelectedCategory, useChannelSearch, useProgramSearch, useChannels, useCategories, useCurrentProgram, useSourceNameMap, parseCategoryIds } from './hooks/useChannels';
 import { epgTimeMs } from './utils/epgTime';
-import { usePhoneRemoteCompanion } from './hooks/usePhoneRemoteCompanion';
 import { getPrimaryChannelForGroup } from './services/failover-groups';
 import { useSportsSettingsStore } from './stores/sportsSettingsStore';
 import { useSportsPolling, isSportsCacheFresh } from './hooks/useSportsPolling';
@@ -120,8 +118,6 @@ import { useTimeshift } from './hooks/useTimeshift';
 import { useDvrEvents } from './hooks/useDvrEvents';
 import { useDvrUrlResolver } from './hooks/useDvrUrlResolver';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
-import { useGamepad, useKeyboardAsController } from './hooks/useGamepad';
-import { focusFirstInteractive, applyTvFocus, tryRestoreFocus, hasFocusMemory, focusViewOnOpen } from './services/spatialNavigation';
 import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
 import { UpdateModal } from './components/UpdateModal';
 import { registerUpdateModal } from './services/updater';
@@ -282,13 +278,10 @@ function App() {
   // ==========================================================================
   // Settings & Configuration (slice selectors on the settings store)
   // ==========================================================================
-  const rememberLastChannels = useSettingsStore((s) => s.rememberLastChannels);
-  const reopenLastOnStartup = useSettingsStore((s) => s.reopenLastOnStartup);
   const stremioBadgeSize = useSettingsStore((s) => s.stremioBadgeSize);
   const setStremioBadgeSize = useSettingsStore((s) => s.setStremioBadgeSize);
   const nuvioBadgeSize = useSettingsStore((s) => s.nuvioBadgeSize);
   const setNuvioBadgeSize = useSettingsStore((s) => s.setNuvioBadgeSize);
-  const savedLayoutState = useSettingsStore((s) => s.savedLayoutState);
   const layoutSettingsLoaded = useSettingsStore((s) => s.layoutSettingsLoaded);
   const timeshiftEnabled = useSettingsStore((s) => s.timeshiftEnabled);
   const timeshiftCacheBytes = useSettingsStore((s) => s.timeshiftCacheBytes);
@@ -350,7 +343,6 @@ function App() {
   const setPopoutAlwaysOnTop = useSettingsStore((s) => s.setPopoutAlwaysOnTop);
   const settingsNavHiddenTabs = useSettingsStore((s) => s.navHiddenTabs);
   const settingsEpgHiddenButtons = useSettingsStore((s) => s.epgHiddenButtons);
-  const startupView = useSettingsStore((s) => s.startupView);
   const castEnabled = useSettingsStore((s) => s.castEnabled);
   const setCastEnabled = useSettingsStore((s) => s.setCastEnabled);
   const castRewriteTs = useSettingsStore((s) => s.castRewriteTs);
@@ -813,11 +805,6 @@ function App() {
   // Multiview / Layout Persistence (needs mpvReady from useMpvListeners)
   // ==========================================================================
   const multiview = useLayoutPersistence({
-    enabled: rememberLastChannels,
-    reopenLastOnStartup,
-    initialSavedState: savedLayoutState,
-    settingsLoaded: layoutSettingsLoaded,
-    mpvReady: mpvReady,
     onLoadMainChannel: (channelName, channelUrl, sourceName) => {
       // Update currentChannel when swap or restore happens - need to find the channel in db
       // This is async so we can't block, but we should update the UI
@@ -884,9 +871,6 @@ function App() {
   // Playback (needs callbacks from useLayoutPersistence)
   // ==========================================================================
   const playback = usePlayback({
-    rememberLastChannels,
-    reopenLastOnStartup,
-    savedLayoutState,
     mpvReadyState: mpvReady,
     syncMpvGeometry,
     notifyMainLoaded,
@@ -1601,91 +1585,6 @@ function useTmdbPresencePoster(
 
   usePlaybackPresence(playbackPresenceState);
 
-  // Virtual Phone Remote Second-Screen Companion Integration.
-  // Sports polling is scoped to active remote sessions: while a phone is connected
-  // we poll scores on a modest interval; the moment the last phone disconnects the
-  // poll stops. Between sessions the shared sports cache (populated by the Sports
-  // view/overlay) is served as-is, with a one-shot refresh when a phone asks and
-  // the cache is stale.
-  const phoneRemoteLiveLeagues = useSportsSettingsStore((s) => s.liveLeagues);
-  const companionCategories = useCategories();
-
-  // The channel the phone remote should highlight as "now viewing". With
-  // failoverKeepView this is the channel the user picked (the failover primary
-  // may be what's actually streaming). Computed here (before the companion hook)
-  // because the hook needs it in its options; the desktop grid uses the stricter
-  // guideHighlightChannel memo below with the current-category membership check.
-  const failoverKeepViewSetting = useSettingsStore((s) => s.failoverKeepView);
-  const remoteViewChannel = (failoverKeepViewSetting && failoverNavAnchor) ? failoverNavAnchor : currentChannel;
-
-  const { isRemoteClientConnected } = usePhoneRemoteCompanion({
-    currentChannel,
-    currentProgram,
-    categories: companionCategories || [],
-    viewChannel: remoteViewChannel,
-    activeView,
-    searchQuery,
-    multiviewLayout,
-    multiviewSlots: multiviewSlots || [],
-    multiviewEngineMode,
-    volume,
-    isMuted: muted,
-    onPlayChannel: (channel: StoredChannel, sourceCategoryId?: string) => {
-      if (sourceCategoryId && sourceCategoryId !== categoryId) {
-        setCategoryId(sourceCategoryId);
-      }
-      if (handlePlayChannelWrapperRef.current) {
-        handlePlayChannelWrapperRef.current(channel, undefined, sourceCategoryId);
-      } else {
-        handlePlayChannel(channel);
-      }
-    },
-    onSetVolume: async (newVol: number) => {
-      setVolume(newVol);
-      await Bridge.setVolume(newVol);
-    },
-    onSendToSlot: async (slotIndex: number, channel: StoredChannel) => {
-      // The phone sends the app's slot ids (2|3|4); keep accepting 0-based ids
-      // from other callers for backward compatibility.
-      const slotId =
-        slotIndex >= 2 && slotIndex <= 4
-          ? (slotIndex as 2 | 3 | 4)
-          : (((slotIndex % 3) + 2) as 2 | 3 | 4);
-      // Ensure we're in a layout that supports the target slot, otherwise the
-      // slot window would land at a degenerate position.
-      const cur = multiviewLayoutRef.current;
-      const needsQuad = slotId === 3 || slotId === 4;
-      if (
-        (needsQuad && cur !== '2x2' && cur !== 'bigbottom') ||
-        (!needsQuad && (cur === 'main' || cur === 'pip'))
-      ) {
-        await rawSwitchLayout(needsQuad ? '2x2' : 'sbs');
-      }
-      sendToSlot(slotId, channel.alias || channel.name, channel.direct_url || '', channel.source_id);
-    },
-    onSwitchLayout: (layout: string) => {
-      const mapped = REMOTE_LAYOUT_MAP[layout];
-      if (mapped) {
-        rawSwitchLayout(mapped);
-      }
-    },
-    onSetEngineMode: (mode: string) => {
-      if (mode === 'hls' || mode === 'mpv_canvas') {
-        setMultiviewEngineMode(mode);
-      }
-    },
-    onRequestSportsRefresh: async () => {
-      // One-shot refresh only when the shared cache is stale — never a poll loop.
-      if (isSportsCacheFresh()) return;
-      await refreshPhoneSports();
-    },
-  });
-
-  const { refresh: refreshPhoneSports } = useSportsPolling({
-    leagues: phoneRemoteLiveLeagues,
-    pollingInterval: 30000,
-    enabled: isRemoteClientConnected,
-  });
 
   // ==========================================================================
   // PiP (Picture-in-Picture) Mode
@@ -2033,18 +1932,6 @@ function useTmdbPresencePoster(
     };
   }, [activeView, setVolume, handleMouseMove, useScrollwheelSeek, useScrollwheelSeekInvert, currentChannel, vodInfo, position, duration, handleSeek]);
 
-  // Remote/gamepad directional input counts as activity, exactly like a mouse
-  // move: it reveals the auto-hidden titlebar and hero overlay and resets the
-  // auto-hide timer. The event is emitted by the spatial navigation engine on
-  // every dispatched directional action.
-  useEffect(() => {
-    const onSpatialActivity = () => handleMouseMovePip();
-    window.addEventListener('elitestocks:spatial-activity', onSpatialActivity);
-    return () => {
-      window.removeEventListener('elitestocks:spatial-activity', onSpatialActivity);
-    };
-  }, [handleMouseMovePip]);
-
   // ==========================================================================
   // Aspect Ratio — tracked separately for the hero screen
   // ==========================================================================
@@ -2095,23 +1982,6 @@ function useTmdbPresencePoster(
       applyAspectRatio(activeView === 'none' ? heroAspectRatio : 'fit').catch(() => {});
     }
   }, [pipMode, mpvReady, pipAspectRatio, heroAspectRatio, activeView]);
-
-  // ==========================================================================
-  // Apply Startup View
-  // ==========================================================================
-  const startupAppliedRef = useRef(false);
-
-  useEffect(() => {
-    if (!layoutSettingsLoaded || startupAppliedRef.current) return;
-    startupAppliedRef.current = true;
-
-    if (startupView && startupView !== 'none') {
-      setActiveView(startupView);
-      if (startupView === 'guide') {
-        setCategoriesOpen(!categoriesHidden);
-      }
-    }
-  }, [layoutSettingsLoaded, startupView, setActiveView, setCategoriesOpen, categoriesHidden]);
 
   // Initialize navHiddenTabs and epgHiddenButtons in the shared store once settings are loaded
   const navStoreInitRef = useRef(false);
@@ -2453,16 +2323,6 @@ function useTmdbPresencePoster(
   // for live sports (mouse users keep the hover drawer).
   const [liveGamesModalOpen, setLiveGamesModalOpen] = useState(false);
 
-  // 'Toggle Live Game Sidebar' controller/remote action: opens the
-  // controller-friendly Live Games modal instead of the mouse hover drawer.
-  useEffect(() => {
-    const handleToggleLiveGameSidebar = () => {
-      setLiveGamesModalOpen((prev) => !prev);
-    };
-    window.addEventListener('elitestocks:gamepad-toggle-live-game-sidebar', handleToggleLiveGameSidebar);
-    return () => window.removeEventListener('elitestocks:gamepad-toggle-live-game-sidebar', handleToggleLiveGameSidebar);
-  }, []);
-
   // Close the Live Game Sidebar drawer and the Live Games modal when the user
   // navigates away from the main screen (Live TV, Movies, Series, Sports hub,
   // …) so neither lingers open behind a different view.
@@ -2668,8 +2528,6 @@ function useTmdbPresencePoster(
   // Advanced Search State
   // ==========================================================================
   const [showAdvancedSearch, setShowAdvancedSearch] = useState(false);
-  // Dedicated controller/remote search modal (opened by the mapped search button).
-  const [showControllerSearch, setShowControllerSearch] = useState(false);
   const [advancedSearchConfig, setAdvancedSearchConfig] = useState<AdvancedSearchConfig>({
     query: '',
     scope: advancedSearchScope,
@@ -2706,47 +2564,6 @@ function useTmdbPresencePoster(
   const titlebarSearchHistory = useSearchHistory('titlebar');
   const [showTitlebarHistory, setShowTitlebarHistory] = useState(false);
   const titlebarHistoryRef = useRef<HTMLDivElement | null>(null);
-
-  // Phone remote search input → live search in the guide (mirrors typing in the
-  // titlebar search box). commit = Enter / Go on the remote also records the
-  // query in search history. A remote query supersedes the controller search
-  // modal, so the modal is closed when the user types from the phone.
-  useEffect(() => {
-    const handleRemoteSearchQuery = (e: Event) => {
-      const { query, commit } = (e as CustomEvent).detail || {};
-      const q = typeof query === 'string' ? query : '';
-      setSearchQuery(q);
-      setShowControllerSearch(false);
-      if (q.trim()) {
-        setCategoriesOpen(true);
-        if (activeViewRef.current !== 'guide') {
-          setActiveView('guide');
-        }
-        if (commit) {
-          titlebarSearchHistory.addToHistory(q.trim());
-        }
-      }
-    };
-    window.addEventListener('elitestocks:remote-search-query', handleRemoteSearchQuery);
-    return () => window.removeEventListener('elitestocks:remote-search-query', handleRemoteSearchQuery);
-  }, []);
-
-  // Text typed in the phone remote's type-into-field modal routes to whichever
-  // search box the user activated from the remote (VOD / Stremio / Nuvio).
-  useEffect(() => {
-    const handleRemoteTextInput = (e: Event) => {
-      const { fieldId, text, commit, cancel } = (e as CustomEvent).detail || {};
-      if (cancel) return; // cancelled on the phone — keep the field's value
-      const field = getTextField(fieldId);
-      if (!field) return;
-      field.setValue(text);
-      if (commit) {
-        field.commit(text);
-      }
-    };
-    window.addEventListener('elitestocks:remote-text-input', handleRemoteTextInput);
-    return () => window.removeEventListener('elitestocks:remote-text-input', handleRemoteTextInput);
-  }, []);
 
   // Determine active filters for search
   const activeSearchSourceIds = useMemo(() => {
@@ -4243,6 +4060,7 @@ function useTmdbPresencePoster(
   // though the failover primary is the stream that's actually playing. Stricter
   // than remoteViewChannel: only follows the anchor while it's still in the
   // current category, so switching categories falls back to the playing channel.
+  const failoverKeepViewSetting = useSettingsStore((s) => s.failoverKeepView);
   const guideHighlightChannel = useMemo(() => {
     if (
       failoverKeepViewSetting &&
@@ -4253,6 +4071,49 @@ function useTmdbPresencePoster(
     }
     return currentChannel;
   }, [failoverKeepViewSetting, failoverNavAnchor, currentChannels, currentChannel]);
+
+  // ==========================================================================
+  // Full screen
+  // ==========================================================================
+  // One action for every full screen control (button, double-click, F, Esc):
+  // from the Live TV preview it fills the screen; pressed again it returns to
+  // the Live TV screen.
+  const [isWindowFullscreen, setIsWindowFullscreen] = useState(false);
+  useEffect(() => {
+    let unlisten: (() => void) | undefined;
+    let disposed = false;
+    const appWindow = getCurrentWindow();
+    const refresh = () => {
+      appWindow.isFullscreen().then((value) => { if (!disposed) setIsWindowFullscreen(value); }).catch(() => {});
+    };
+    refresh();
+    appWindow.onResized(refresh).then((fn) => {
+      if (disposed) fn(); else unlisten = fn;
+    }).catch(() => {});
+    return () => { disposed = true; unlisten?.(); };
+  }, []);
+
+  const isLiveChannel = !!currentChannel
+    && currentChannel.stream_id !== 'vod'
+    && !currentChannel.stream_id?.startsWith('recording_');
+
+  const toggleScreenMode = useCallback(async () => {
+    try {
+      const wasFullscreen = await Bridge.isFullscreen();
+      if (!wasFullscreen && activeView === 'guide') {
+        setActiveView('none');
+        setCategoriesOpen(false);
+      }
+      await handleToggleFullscreen();
+      if (wasFullscreen && isLiveChannel && (activeView === 'none' || activeView === 'guide')) {
+        setActiveView('guide');
+        setCategoriesOpen(!categoriesHidden);
+      }
+      Bridge.syncWindow();
+    } catch (e) {
+      console.error('[App] Fullscreen toggle failed:', e);
+    }
+  }, [activeView, isLiveChannel, categoriesHidden, handleToggleFullscreen, setActiveView, setCategoriesOpen]);
 
   // ==========================================================================
   // Keyboard Shortcuts (using latest ref pattern)
@@ -4278,7 +4139,7 @@ function useTmdbPresencePoster(
     handleTogglePlay,
     handleToggleMute,
     handleToggleStats,
-    handleToggleFullscreen,
+    handleToggleFullscreen: toggleScreenMode,
     handleShowSubtitleModal,
     handleShowAudioModal,
     handleSeek,
@@ -4294,415 +4155,6 @@ function useTmdbPresencePoster(
     onTransparentGuideZapFlash: triggerTransparentGuideZapFlash,
     handleMouseBackNavigation,
   });
-
-  // ==========================================================================
-  // Gamepad & Virtual Phone Remote Event Router
-  // ==========================================================================
-  useGamepad();
-  // Keyboard-as-controller: lets mapped keyboard keys drive the controller UI
-  // (spatial nav / chords) for HTPC wireless keyboard remotes.
-  useKeyboardAsController();
-
-  const remoteRefs = useRef({
-    activeView,
-    categoriesOpen,
-    categoriesHidden,
-    guideTransparent,
-    showSettingsPopup,
-    showSubtitleModal,
-    showAdvancedSearch,
-    showControllerSearch,
-    showShortcutsOverlay,
-    currentChannel,
-    categoryId,
-    setCategoryId,
-    multiviewLayout,
-    volume,
-    muted,
-    setVolume,
-    handleVolumeChange,
-    handleTogglePlay,
-    handleToggleFullscreen,
-    handleToggleMute,
-    handleShowSubtitleModal,
-    handleSeek,
-    handleChannelUp,
-    handleChannelDown,
-    setActiveView,
-    setCategoriesOpen,
-    setGuideTransparent,
-    setShowSettingsPopup,
-    setShowSubtitleModal,
-    setShowAdvancedSearch,
-    setShowControllerSearch,
-    setShowShortcutsOverlay,
-    setShowControls,
-    categoriesHiddenTransparent,
-  });
-  remoteRefs.current = {
-    activeView,
-    categoriesOpen,
-    categoriesHidden,
-    categoriesHiddenTransparent,
-    guideTransparent,
-    showSettingsPopup,
-    showSubtitleModal,
-    showAdvancedSearch,
-    showControllerSearch,
-    showShortcutsOverlay,
-    currentChannel,
-    categoryId,
-    setCategoryId,
-    multiviewLayout,
-    volume,
-    muted,
-    setVolume,
-    handleVolumeChange,
-    handleTogglePlay,
-    handleToggleFullscreen,
-    handleToggleMute,
-    handleShowSubtitleModal,
-    handleSeek,
-    handleChannelUp,
-    handleChannelDown,
-    setActiveView,
-    setCategoriesOpen,
-    setGuideTransparent,
-    setShowSettingsPopup,
-    setShowSubtitleModal,
-    setShowAdvancedSearch,
-    setShowControllerSearch,
-    setShowShortcutsOverlay,
-    setShowControls,
-  };
-
-  useEffect(() => {
-    const onNavView = (e: Event) => {
-      const { view } = (e as CustomEvent).detail || {};
-      const {
-        activeView: curView,
-        categoriesHidden: catHidden,
-        guideTransparent: isTrans,
-        showSettingsPopup: isSettingsPopup,
-        showSubtitleModal: isSubModal,
-        showAdvancedSearch: isAdvSearch,
-        showShortcutsOverlay: isShortOverlay,
-        currentChannel: curChan,
-        categoryId: curCatId,
-        setCategoryId: setCatId,
-        multiviewLayout: layout,
-        setActiveView: setView,
-        setCategoriesOpen: setCats,
-        setGuideTransparent: setTrans,
-        setShowSettingsPopup: setSettingsPopup,
-        setShowSubtitleModal: setSubModal,
-        setShowAdvancedSearch: setSearch,
-        setShowShortcutsOverlay: setShortOverlay,
-      } = remoteRefs.current;
-
-      if (!view) return;
-
-      switch (view) {
-        case 'livetv':
-          if (curView === 'guide') {
-            if (isTrans) {
-              setTrans(false);
-              setCats(!catHidden);
-            } else {
-              setView('none');
-              setCats(false);
-            }
-          } else {
-            setView('guide');
-            setCats(!catHidden);
-            if (!curCatId && curChan?.category_ids) {
-              const catIds = parseCategoryIds(curChan.category_ids);
-              if (catIds.length > 0) {
-                setCatId(catIds[0]);
-              }
-            }
-          }
-          {
-            const focusChannel = (attempts = 0) => {
-              // Restore the last browsing position for this view when possible.
-              if (tryRestoreFocus()) return;
-              // Only fall back to the currently-playing channel when there is
-              // no remembered position (otherwise memory would be clobbered).
-              if (!hasFocusMemory()) {
-                const playingChan =
-                  document.querySelector<HTMLElement>('.guide-channel-row.currently-playing .guide-channel-info') ||
-                  document.querySelector<HTMLElement>('.guide-channel-row.selected .guide-channel-info');
-                if (playingChan) {
-                  applyTvFocus(playingChan);
-                  return;
-                }
-              }
-              if (attempts < 12) {
-                setTimeout(() => focusChannel(attempts + 1), 70);
-              } else {
-                focusFirstInteractive();
-              }
-            };
-            setTimeout(() => focusChannel(), 60);
-          }
-          break;
-
-        case 'guide':
-          if (curView === 'guide') {
-            setView('none');
-            setCats(false);
-          } else {
-            setView('guide');
-            if (!curCatId && curChan?.category_ids) {
-              const catIds = parseCategoryIds(curChan.category_ids);
-              if (catIds.length > 0) {
-                setCatId(catIds[0]);
-              }
-            }
-          }
-          {
-            const focusChannel = (attempts = 0) => {
-              // Restore the last browsing position for this view when possible.
-              if (tryRestoreFocus()) return;
-              // Only fall back to the currently-playing channel when there is
-              // no remembered position (otherwise memory would be clobbered).
-              if (!hasFocusMemory()) {
-                const playingChan =
-                  document.querySelector<HTMLElement>('.guide-channel-row.currently-playing .guide-channel-info') ||
-                  document.querySelector<HTMLElement>('.guide-channel-row.selected .guide-channel-info');
-                if (playingChan) {
-                  applyTvFocus(playingChan);
-                  return;
-                }
-              }
-              if (attempts < 12) {
-                setTimeout(() => focusChannel(attempts + 1), 70);
-              } else {
-                focusFirstInteractive();
-              }
-            };
-            setTimeout(() => focusChannel(), 60);
-          }
-          break;
-
-        case 'movies':
-          setCats(false);
-          setView(curView === 'movies' ? 'none' : 'movies');
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-
-        case 'series':
-          setCats(false);
-          setView(curView === 'series' ? 'none' : 'series');
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-
-        case 'sports':
-          setCats(false);
-          setView(curView === 'sports' ? 'none' : 'sports');
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-
-        case 'calendar':
-          setCats(false);
-          setView(curView === 'calendar' ? 'none' : 'calendar');
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-
-        case 'dvr':
-          setCats(false);
-          setView(curView === 'dvr' ? 'none' : 'dvr');
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-
-        case 'stremio':
-          setCats(false);
-          setView(curView === 'stremio' ? 'none' : 'stremio');
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-
-        case 'nuvio':
-          setCats(false);
-          setView(curView === 'nuvio' ? 'none' : 'nuvio');
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-
-        case 'settings':
-          setSettingsPopup(!isSettingsPopup);
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-
-        case 'search':
-          setSearch((s) => !s);
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-
-        case 'back':
-          // Safe hierarchical back navigation - never exits the window
-          if (isAdvSearch) {
-            setSearch(false);
-          } else if (isSubModal) {
-            setSubModal(false);
-          } else if (isShortOverlay) {
-            setShortOverlay(false);
-          } else if (isSettingsPopup) {
-            setSettingsPopup(false);
-          } else if (
-            curView === 'movies' ||
-            curView === 'series' ||
-            curView === 'sports' ||
-            curView === 'calendar' ||
-            curView === 'dvr' ||
-            curView === 'stremio' ||
-            curView === 'nuvio'
-          ) {
-            setView('none');
-            setCats(false);
-          } else if (curView === 'guide') {
-            if (isTrans) {
-              setTrans(false);
-              setCats(!catHidden);
-            } else {
-              setView('none');
-              setCats(false);
-            }
-          }
-          break;
-
-        case 'none':
-          setView('none');
-          setCats(false);
-          setSettingsPopup(false);
-          break;
-
-        default:
-          setView(view);
-          setTimeout(() => focusViewOnOpen(), 120);
-          break;
-      }
-    };
-
-    const onPlayPause = () => {
-      remoteRefs.current.handleTogglePlay?.();
-    };
-
-    const onSeek = (e: Event) => {
-      const { delta } = (e as CustomEvent).detail || {};
-      if (typeof delta === 'number') {
-        const cur = positionRef.current;
-        const dur = durationRef.current || 999999;
-        remoteRefs.current.handleSeek?.(Math.max(0, Math.min(dur, cur + delta)));
-      }
-    };
-
-    const onChannelStep = (e: Event) => {
-      const { step } = (e as CustomEvent).detail || {};
-      if (step > 0) {
-        remoteRefs.current.handleChannelDown?.();
-      } else {
-        remoteRefs.current.handleChannelUp?.();
-      }
-    };
-
-    const onFullscreen = () => {
-      remoteRefs.current.handleToggleFullscreen?.();
-    };
-
-    const onMute = () => {
-      remoteRefs.current.handleToggleMute?.();
-    };
-
-    const onSubtitles = () => {
-      remoteRefs.current.handleShowSubtitleModal?.();
-    };
-
-    const onSearch = () => {
-      // Controller/remote search opens the dedicated controller search modal.
-      remoteRefs.current.setShowControllerSearch?.(true);
-    };
-
-    const onToggleTransparentGuide = () => {
-      const {
-        activeView: curView,
-        guideTransparent: isTrans,
-        categoriesHiddenTransparent: catHiddenTrans,
-        setActiveView: setView,
-        setGuideTransparent: setTrans,
-        setCategoriesOpen: setCats,
-        setShowControls: setControls,
-      } = remoteRefs.current;
-      setControls?.(true);
-      if (curView === 'guide') {
-        if (isTrans) {
-          setView('none');
-          setCats(false);
-        } else {
-          setTrans(true);
-          setCats(!catHiddenTrans);
-        }
-      } else {
-        setTrans(true);
-        setView('guide');
-        setCats(!catHiddenTrans);
-      }
-      setTimeout(() => focusViewOnOpen(), 120);
-    };
-
-    const onToggleOverlay = () => {
-      remoteRefs.current.setShowControls?.((prev: boolean) => !prev);
-    };
-
-    const onVolumeStep = (e: Event) => {
-      const { delta } = (e as CustomEvent).detail || {};
-      if (typeof delta === 'number') {
-        const cur = remoteRefs.current.volume ?? 100;
-        const maxVol = useSettingsStore.getState().subtitleSettings?.audioMaxVolume || 100;
-        const target = Math.max(0, Math.min(maxVol, cur + delta));
-        remoteRefs.current.setVolume?.(target);
-        Bridge.setVolume(target).catch(console.error);
-        remoteRefs.current.setShowControls?.(true);
-      }
-    };
-
-    const onSetVolume = (e: Event) => {
-      const { volume } = (e as CustomEvent).detail || {};
-      if (typeof volume === 'number') {
-        const maxVol = useSettingsStore.getState().subtitleSettings?.audioMaxVolume || 100;
-        const target = Math.max(0, Math.min(maxVol, volume));
-        remoteRefs.current.setVolume?.(target);
-        Bridge.setVolume(target).catch(console.error);
-        remoteRefs.current.setShowControls?.(true);
-      }
-    };
-
-    window.addEventListener('elitestocks:navigate-view', onNavView);
-    window.addEventListener('elitestocks:gamepad-play-pause', onPlayPause);
-    window.addEventListener('elitestocks:gamepad-seek', onSeek);
-    window.addEventListener('elitestocks:gamepad-channel-step', onChannelStep);
-    window.addEventListener('elitestocks:gamepad-toggle-fullscreen', onFullscreen);
-    window.addEventListener('elitestocks:gamepad-toggle-mute', onMute);
-    window.addEventListener('elitestocks:gamepad-volume-step', onVolumeStep);
-    window.addEventListener('elitestocks:gamepad-set-volume', onSetVolume);
-    window.addEventListener('elitestocks:gamepad-open-subtitles', onSubtitles);
-    window.addEventListener('elitestocks:gamepad-open-search', onSearch);
-    window.addEventListener('elitestocks:gamepad-toggle-transparent-guide', onToggleTransparentGuide);
-    window.addEventListener('elitestocks:gamepad-toggle-overlay', onToggleOverlay);
-
-    return () => {
-      window.removeEventListener('elitestocks:navigate-view', onNavView);
-      window.removeEventListener('elitestocks:gamepad-play-pause', onPlayPause);
-      window.removeEventListener('elitestocks:gamepad-seek', onSeek);
-      window.removeEventListener('elitestocks:gamepad-channel-step', onChannelStep);
-      window.removeEventListener('elitestocks:gamepad-toggle-fullscreen', onFullscreen);
-      window.removeEventListener('elitestocks:gamepad-toggle-mute', onMute);
-      window.removeEventListener('elitestocks:gamepad-volume-step', onVolumeStep);
-      window.removeEventListener('elitestocks:gamepad-set-volume', onSetVolume);
-      window.removeEventListener('elitestocks:gamepad-open-subtitles', onSubtitles);
-      window.removeEventListener('elitestocks:gamepad-open-search', onSearch);
-      window.removeEventListener('elitestocks:gamepad-toggle-transparent-guide', onToggleTransparentGuide);
-      window.removeEventListener('elitestocks:gamepad-toggle-overlay', onToggleOverlay);
-    };
-  }, []);
 
   // ==========================================================================
   // Auto-Sync on Startup & Periodic Checking
@@ -4921,8 +4373,10 @@ function useTmdbPresencePoster(
           );
         }
 
-        const requestedWidth = settings.startupWidth || 1920;
-        const requestedHeight = settings.startupHeight || 1080;
+        // No size chosen yet: keep the window the native side opened.
+        if (!settings.startupWidth || !settings.startupHeight) return;
+        const requestedWidth = settings.startupWidth;
+        const requestedHeight = settings.startupHeight;
 
         const appWindow = getCurrentWindow();
         const [isMaximized, isFullscreen, monitor, scaleFactor] = await Promise.all([
@@ -5633,6 +5087,15 @@ function useTmdbPresencePoster(
         */}
       </div>
 
+      {isWindowFullscreen && activeView === 'none' && showControls && (
+        <button type="button" className="exit-fullscreen-btn" onClick={toggleScreenMode}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3M16 21v-3a2 2 0 0 1 2-2h3" />
+          </svg>
+          {i18n.t('player:exitFullscreen')}
+        </button>
+      )}
+
       {/* Video double-click overlay - captures double-clicks on video area to toggle fullscreen */}
       {activeView === 'none' && multiviewLayout === 'main' && (
         <div
@@ -5643,7 +5106,7 @@ function useTmdbPresencePoster(
             }
           }}
           onDoubleClick={() => {
-            handleToggleFullscreen();
+            toggleScreenMode();
           }}
           onContextMenu={(e) => {
             e.preventDefault();
@@ -5925,7 +5388,7 @@ function useTmdbPresencePoster(
         onCycleSubtitle={handleCycleSubtitle}
         onCycleAudio={handleCycleAudio}
         onToggleStats={handleToggleStats}
-        onToggleFullscreen={handleToggleFullscreen}
+        onToggleFullscreen={toggleScreenMode}
         onShowSubtitleModal={handleShowSubtitleModal}
         onShowAudioModal={handleShowAudioModal}
         onGoToLive={() => currentChannel && handlePlayChannelWrapper(currentChannel)}
@@ -6139,29 +5602,6 @@ function useTmdbPresencePoster(
       />
 
       {/* Controller / Remote Search Modal */}
-      <ControllerSearchModal
-        isOpen={showControllerSearch}
-        initialScope={advancedSearchConfig.scope}
-        history={titlebarSearchHistory.history}
-        addToHistory={titlebarSearchHistory.addToHistory}
-        removeFromHistory={titlebarSearchHistory.removeFromHistory}
-        clearHistory={titlebarSearchHistory.clearHistory}
-        onSearch={(query, scope) => {
-          setAdvancedSearchConfig((prev) => ({ ...prev, query, scope }));
-          setAdvancedSearchScope(scope);
-          if (window.storage) {
-            window.storage.updateSettings({ advancedSearchScope: scope }).catch((err: any) => console.error('Failed to save search settings:', err));
-          }
-          setForceAdvancedFilters(false);
-          setSearchQuery(query);
-          setCategoriesOpen(true);
-          if (activeView !== 'guide') {
-            setActiveView('guide');
-          }
-          setShowControllerSearch(false);
-        }}
-        onClose={() => setShowControllerSearch(false)}
-      />
 
       {/* Channel Stream Probe / IPTV Checker Modal */}
       <ChannelProbeModal
@@ -6294,6 +5734,7 @@ function useTmdbPresencePoster(
         popoutIsOpen={popoutIsOpen}
         onPlayCatchup={handlePlayCatchup}
         onPreviewVideoRectChange={setPreviewVideoRect}
+        onEnterFullscreen={toggleScreenMode}
         onClose={() => {
           setActiveView('none');
           setCategoriesOpen(false);
@@ -6351,7 +5792,7 @@ function useTmdbPresencePoster(
         onCycleSubtitle={handleCycleSubtitle}
         onCycleAudio={handleCycleAudio}
         onToggleStats={handleToggleStats}
-        onToggleFullscreen={handleToggleFullscreen}
+        onToggleFullscreen={toggleScreenMode}
         onShowSubtitleModal={handleShowSubtitleModal}
         onShowAudioModal={handleShowAudioModal}
         retryState={retryState}

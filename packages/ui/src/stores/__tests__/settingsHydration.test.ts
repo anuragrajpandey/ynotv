@@ -124,7 +124,6 @@ describe('settings store hydration', () => {
   it('falls back to the localStorage mirror when storage has no data', async () => {
     seedLocalStorage({
       theme: 'dark-purple',
-      savedLayoutState: { activeView: 'livetv' },
       customThemeConfig: { accentColor: '#ff00ff' },
       appFontFamily: 'switzer',
     });
@@ -134,7 +133,6 @@ describe('settings store hydration', () => {
 
     const s = useSettingsStore.getState();
     expect(s.theme).toBe('dark-purple');
-    expect(s.savedLayoutState).toEqual({ activeView: 'livetv' });
     expect(s.customThemeConfig).toEqual({ accentColor: '#ff00ff' });
     expect(s.appFontFamily).toBe('switzer');
   });

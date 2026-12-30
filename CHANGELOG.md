@@ -7,6 +7,20 @@
 - **Sign-in screen** - Shown at launch until a playlist is added. Xtream Codes first, M3U link or file as the alternative. Can be skipped.
 - **Low-end PC mode** - One switch in `Settings → Performance`, enabled automatically on weak hardware.
 
+### Removed
+
+- Startup settings, game controller support and the phone remote.
+
+### Fixed
+
+- Settings and buttons that showed internal names such as `livetv.threeColumnView`.
+
+### Added
+
+- Full screen button on the Live TV preview and an exit button in full screen.
+- Playlist name on the sign-in screen.
+- The first launch opens in a centred window instead of filling the screen.
+
 ### Changed
 
 - Dark Orange is the default theme.

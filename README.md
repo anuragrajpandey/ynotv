@@ -4,7 +4,7 @@ An IPTV player for Windows, built on [Tauri v2](https://tauri.app) and [mpv](htt
 
 - Sign in with Xtream Codes, or add an M3U playlist (Stalker portals are also supported in Settings)
 - Live TV with programme guide, movies and series with resume, DVR, multiview, sports and TV calendar
-- Casting, phone remote and game controller support
+- Casting and pop-out player
 - Low-end PC mode (Settings → Performance)
 
 ---

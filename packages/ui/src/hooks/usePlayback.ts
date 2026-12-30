@@ -396,9 +396,6 @@ export interface PlaybackState {
 }
 
 interface UsePlaybackOptions {
-  rememberLastChannels: boolean;
-  reopenLastOnStartup: boolean;
-  savedLayoutState: import('./useLayoutPersistence').SavedLayoutState | null;
   mpvReadyState: boolean;
   syncMpvGeometry?: () => Promise<void>;
   notifyMainLoaded?: (channelName: string, channelUrl: string, sourceName?: string | null) => void;
@@ -410,9 +407,6 @@ interface UsePlaybackOptions {
 
 export function usePlayback(options: UsePlaybackOptions): PlaybackState {
   const {
-    rememberLastChannels,
-    reopenLastOnStartup,
-    savedLayoutState,
     mpvReadyState,
     syncMpvGeometry,
     notifyMainLoaded,

@@ -64,13 +64,13 @@ export function nameFromUrl(value: string): string {
 }
 
 export function buildSource(
-  input: { type: 'xtream'; login: XtreamLogin } | { type: 'm3u'; url: string; name: string; epgUrl: string },
+  input: { type: 'xtream'; login: XtreamLogin; name?: string } | { type: 'm3u'; url: string; name: string; epgUrl: string },
   id: string,
 ): Source {
   const base = { id, enabled: true, live_tv_only: false, vod_only: false };
   if (input.type === 'xtream') {
     const { server, username, password } = input.login;
-    return { ...base, type: 'xtream', name: nameFromUrl(server), url: server, username, password, auto_load_epg: true };
+    return { ...base, type: 'xtream', name: input.name?.trim() || nameFromUrl(server), url: server, username, password, auto_load_epg: true };
   }
   return {
     ...base,

@@ -1,11 +1,8 @@
 import { create } from 'zustand';
-import type { SavedLayoutState } from '../hooks/useLayoutPersistence';
 import type { ThemeId, CustomThemeConfig, ShortcutsMap, GlobalEpgLink } from '../types/app';
 import type { SubtitleSettings } from '../components/settings/SubtitlesTab';
 import type { AutoBackupSettings } from '../services/autoBackup';
 import type { TrailerSource, VodPlayerMode } from '../components/vod/SplitPlayButton';
-import type { PhoneRemoteConfig } from '../types/phoneRemote';
-import { DEFAULT_PHONE_REMOTE_CONFIG } from '../types/phoneRemote';
 import i18n, { isSupportedLocale } from '../i18n';
 
 /* ---------------------------------------------------------------------------
@@ -137,10 +134,6 @@ export interface SettingsState {
   language: string;
   setLanguage: (lang: string) => Promise<void>;
 
-  // Layout persistence
-  rememberLastChannels: boolean;
-  reopenLastOnStartup: boolean;
-  savedLayoutState: SavedLayoutState | null;
   layoutSettingsLoaded: boolean;
 
   // Timeshift
@@ -449,9 +442,6 @@ export interface SettingsState {
   sportsBgOpacity: number;
   setSportsBgOpacity: (opacity: number) => void;
 
-  // Startup view
-  startupView: 'none' | 'guide' | 'movies' | 'series' | 'dvr' | 'sports' | 'calendar' | 'stremio' | 'nuvio';
-  setStartupView: (view: 'none' | 'guide' | 'movies' | 'series' | 'dvr' | 'sports' | 'calendar' | 'stremio' | 'nuvio') => void;
 
   // Google Cast
   castEnabled: boolean;
@@ -601,42 +591,7 @@ export interface SettingsState {
   globalLiveTvUserAgent: string;
   setGlobalLiveTvUserAgent: (ua: string) => void;
 
-  // Controller & Gamepad
-  controllerEnabled: boolean;
-  setControllerEnabled: (enabled: boolean) => void;
-  controllerBackgroundListening: boolean;
-  setControllerBackgroundListening: (enabled: boolean) => void;
-  controllerDeadzone: number;
-  setControllerDeadzone: (deadzone: number) => void;
-  controllerRepeatDelayMs: number;
-  setControllerRepeatDelayMs: (ms: number) => void;
-  controllerRepeatIntervalMs: number;
-  setControllerRepeatIntervalMs: (ms: number) => void;
-  controllerMappings: Record<string, string>;
-  setControllerMappings: (mappings: Record<string, string>) => void;
-  resetControllerMappings: () => void;
-  keyboardControllerEnabled: boolean;
-  setKeyboardControllerEnabled: (enabled: boolean) => void;
-  keyboardControllerMappings: Record<string, string>;
-  setKeyboardControllerMappings: (mappings: Record<string, string>) => void;
-  resetKeyboardControllerMappings: () => void;
-  controllerChords: Record<string, string>;
-  setControllerChords: (chords: Record<string, string>) => void;
-  resetControllerChords: () => void;
-  controllerVisualizerLayout: 'auto' | 'xbox' | 'playstation';
-  setControllerVisualizerLayout: (layout: 'auto' | 'xbox' | 'playstation') => void;
-  customGamepadProfiles: Record<string, Record<string, string>>;
-  saveCustomGamepadProfile: (deviceId: string, mapping: Record<string, string>) => void;
-  deleteCustomGamepadProfile: (deviceId: string) => void;
 
-  // Phone Remote Server & Customization
-  remoteControlEnabled: boolean;
-  setRemoteControlEnabled: (enabled: boolean) => void;
-  remoteControlPort: number;
-  setRemoteControlPort: (port: number) => void;
-  phoneRemoteConfig: PhoneRemoteConfig;
-  setPhoneRemoteConfig: (config: Partial<PhoneRemoteConfig>) => void;
-  resetPhoneRemoteConfig: () => void;
 
   // EPG cosmetic classes (load-time only — hydrated, no setters)
   epgDarkenCurrent: boolean;
@@ -706,60 +661,8 @@ export const DEFAULT_SUBTITLE_SETTINGS: SubtitleSettings = {
   audioMaxVolume: 100,
 };
 
-export const DEFAULT_CONTROLLER_MAPPINGS: Record<string, string> = {
-  south: 'select',
-  east: 'back',
-  north: 'search',
-  west: 'subtitles',
-  dpad_up: 'nav_up',
-  dpad_down: 'nav_down',
-  dpad_left: 'nav_left',
-  dpad_right: 'nav_right',
-  left_stick_up: 'nav_up',
-  left_stick_down: 'nav_down',
-  left_stick_left: 'nav_left',
-  left_stick_right: 'nav_right',
-  left_bumper: 'prev_channel',
-  right_bumper: 'next_channel',
-  left_trigger: 'seek_backward',
-  right_trigger: 'seek_forward',
-  left_stick_click: 'toggle_fullscreen',
-  right_stick_click: 'toggle_mute',
-  start: 'play_pause',
-  select: 'toggle_livetv',
-  guide: 'toggle_livetv',
-};
 
-// Keyboard-as-controller: physical keys (e.code) mapped to controller buttons.
-// When keyboardControllerEnabled is on, a mapped key is translated into the
-// controller button's action through the same pipeline as a gamepad press
-// (controllerMappings + chords), so an HTPC wireless keyboard/remote can drive
-// the controller UI. Keys use e.code (physical position) so layouts don't
-// matter; the values are controller button ids (same vocabulary as
-// DEFAULT_CONTROLLER_MAPPINGS).
-export const DEFAULT_KEYBOARD_CONTROLLER_MAPPINGS: Record<string, string> = {
-  ArrowUp: 'dpad_up',
-  ArrowDown: 'dpad_down',
-  ArrowLeft: 'dpad_left',
-  ArrowRight: 'dpad_right',
-  Enter: 'south',
-  Escape: 'east',
-};
 
-// Button-combination chords: hold a modifier (shoulder/trigger) and press a
-// base button to trigger a different action instead of the button's normal
-// one. Keys are `${modifier}+${base}` and values are app actions (same
-// vocabulary as DEFAULT_CONTROLLER_MAPPINGS / AVAILABLE_ACTIONS).
-export const DEFAULT_CONTROLLER_CHORDS: Record<string, string> = {
-  'left_bumper+west': 'toggle_overlay',
-  'right_bumper+west': 'toggle_transparent_overlay',
-  'left_bumper+east': 'open_movies',
-  'left_bumper+north': 'open_series',
-  'right_bumper+east': 'open_sports',
-  'left_trigger+north': 'open_settings',
-  'left_trigger+east': 'toggle_live_game_sidebar',
-  'right_trigger+south': 'search',
-};
 
 function getInitialTheme(): ThemeId {
   if (cachedSettings?.theme) return cachedSettings.theme as ThemeId;
@@ -811,10 +714,6 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     await i18n.changeLanguage(lang);
   },
 
-  // Layout persistence
-  rememberLastChannels: false,
-  reopenLastOnStartup: false,
-  savedLayoutState: null,
   layoutSettingsLoaded: false,
 
   // Timeshift
@@ -1193,12 +1092,6 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     persistSettings({ sportsBgOpacity: opacity }, true);
   },
 
-  // Startup view
-  startupView: 'none',
-  setStartupView: (view) => {
-    set({ startupView: view });
-    persistSettings({ startupView: view });
-  },
 
   // Google Cast
   castEnabled: false,
@@ -1822,143 +1715,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     dispatchAppEvent('elitestocks:auto-backup-settings-changed', {});
   },
 
-  // Controller & Gamepad — controller support is opt-in, so it's OFF unless
-  // the user explicitly enables it (previously it defaulted to on).
-  controllerEnabled: cachedSettings?.controllerEnabled ?? false,
-  setControllerEnabled: (enabled) => {
-    set({ controllerEnabled: enabled });
-    persistSettings({ controllerEnabled: enabled });
-  },
-  // Background listening is also opt-in — inputs are ignored while the app
-  // window is not focused unless this is enabled.
-  controllerBackgroundListening: cachedSettings?.controllerBackgroundListening ?? false,
-  setControllerBackgroundListening: (enabled) => {
-    set({ controllerBackgroundListening: enabled });
-    persistSettings({ controllerBackgroundListening: enabled });
-  },
-  controllerDeadzone: cachedSettings?.controllerDeadzone ?? 0.45,
-  setControllerDeadzone: (deadzone) => {
-    set({ controllerDeadzone: deadzone });
-    persistSettings({ controllerDeadzone: deadzone }, true);
-  },
-  // D-pad hold-to-repeat. Defaults mirror the phone remote's timings
-  // (NAV_REPEAT_HOLD_MS / NAV_REPEAT_START_MS). controllerRepeatIntervalMs is
-  // the base speed of the accelerating curve — the faster (interval) it is, the
-  // quicker repeats fire.
-  controllerRepeatDelayMs: cachedSettings?.controllerRepeatDelayMs ?? 350,
-  setControllerRepeatDelayMs: (ms) => {
-    set({ controllerRepeatDelayMs: ms });
-    persistSettings({ controllerRepeatDelayMs: ms }, true);
-  },
-  controllerRepeatIntervalMs: cachedSettings?.controllerRepeatIntervalMs ?? 220,
-  setControllerRepeatIntervalMs: (ms) => {
-    set({ controllerRepeatIntervalMs: ms });
-    persistSettings({ controllerRepeatIntervalMs: ms }, true);
-  },
-  controllerMappings: cachedSettings?.controllerMappings ?? DEFAULT_CONTROLLER_MAPPINGS,
-  setControllerMappings: (mappings) => {
-    set({ controllerMappings: mappings });
-    persistSettings({ controllerMappings: mappings });
-  },
-  resetControllerMappings: () => {
-    set({ controllerMappings: { ...DEFAULT_CONTROLLER_MAPPINGS } });
-    persistSettings({ controllerMappings: { ...DEFAULT_CONTROLLER_MAPPINGS } });
-  },
-  // Keyboard-as-controller is opt-in and independent of physical controller
-  // support — an HTPC remote can drive the controller UI on its own.
-  keyboardControllerEnabled: cachedSettings?.keyboardControllerEnabled ?? false,
-  setKeyboardControllerEnabled: (enabled) => {
-    set({ keyboardControllerEnabled: enabled });
-    persistSettings({ keyboardControllerEnabled: enabled });
-  },
-  keyboardControllerMappings: cachedSettings?.keyboardControllerMappings ?? DEFAULT_KEYBOARD_CONTROLLER_MAPPINGS,
-  setKeyboardControllerMappings: (mappings) => {
-    set({ keyboardControllerMappings: mappings });
-    persistSettings({ keyboardControllerMappings: mappings });
-  },
-  resetKeyboardControllerMappings: () => {
-    set({ keyboardControllerMappings: { ...DEFAULT_KEYBOARD_CONTROLLER_MAPPINGS } });
-    persistSettings({ keyboardControllerMappings: { ...DEFAULT_KEYBOARD_CONTROLLER_MAPPINGS } });
-  },
-  controllerChords: cachedSettings?.controllerChords ?? DEFAULT_CONTROLLER_CHORDS,
-  setControllerChords: (chords) => {
-    set({ controllerChords: chords });
-    persistSettings({ controllerChords: chords });
-  },
-  resetControllerChords: () => {
-    set({ controllerChords: { ...DEFAULT_CONTROLLER_CHORDS } });
-    persistSettings({ controllerChords: { ...DEFAULT_CONTROLLER_CHORDS } });
-  },
-  controllerVisualizerLayout: cachedSettings?.controllerVisualizerLayout ?? 'xbox',
-  setControllerVisualizerLayout: (layout) => {
-    set({ controllerVisualizerLayout: layout });
-    persistSettings({ controllerVisualizerLayout: layout });
-  },
-  customGamepadProfiles: cachedSettings?.customGamepadProfiles ?? {},
-  saveCustomGamepadProfile: (deviceId, mapping) => {
-    set((state) => {
-      const updated = { ...state.customGamepadProfiles, [deviceId]: mapping };
-      persistSettings({ customGamepadProfiles: updated });
-      return { customGamepadProfiles: updated };
-    });
-  },
-  deleteCustomGamepadProfile: (deviceId) => {
-    set((state) => {
-      const updated = { ...state.customGamepadProfiles };
-      delete updated[deviceId];
-      persistSettings({ customGamepadProfiles: updated });
-      return { customGamepadProfiles: updated };
-    });
-  },
 
-  // Phone Remote Server (opt-in — off unless the user explicitly enables it)
-  remoteControlEnabled: cachedSettings?.remoteControlEnabled ?? false,
-  setRemoteControlEnabled: (enabled) => {
-    set({ remoteControlEnabled: enabled });
-    persistSettings({ remoteControlEnabled: enabled });
-  },
-  remoteControlPort: cachedSettings?.remoteControlPort ?? 11470,
-  setRemoteControlPort: (port) => {
-    set({ remoteControlPort: port });
-    persistSettings({ remoteControlPort: port });
-  },
-  phoneRemoteConfig: cachedSettings?.phoneRemoteConfig
-    ? {
-        ...DEFAULT_PHONE_REMOTE_CONFIG,
-        ...cachedSettings.phoneRemoteConfig,
-        cornerButtons: {
-          ...DEFAULT_PHONE_REMOTE_CONFIG.cornerButtons,
-          ...(cachedSettings.phoneRemoteConfig.cornerButtons || {}),
-        },
-        layout: {
-          ...DEFAULT_PHONE_REMOTE_CONFIG.layout,
-          ...(cachedSettings.phoneRemoteConfig.layout || {}),
-        },
-      }
-    : { ...DEFAULT_PHONE_REMOTE_CONFIG },
-  setPhoneRemoteConfig: (config) => {
-    set((state) => {
-      const updated: PhoneRemoteConfig = {
-        ...state.phoneRemoteConfig,
-        ...config,
-        cornerButtons: config.cornerButtons
-          ? { ...state.phoneRemoteConfig.cornerButtons, ...config.cornerButtons }
-          : state.phoneRemoteConfig.cornerButtons,
-        centerButtons: config.centerButtons
-          ? { ...state.phoneRemoteConfig.centerButtons, ...config.centerButtons }
-          : state.phoneRemoteConfig.centerButtons,
-        layout: config.layout
-          ? { ...state.phoneRemoteConfig.layout, ...config.layout }
-          : state.phoneRemoteConfig.layout,
-      };
-      persistSettings({ phoneRemoteConfig: updated });
-      return { phoneRemoteConfig: updated };
-    });
-  },
-  resetPhoneRemoteConfig: () => {
-    set({ phoneRemoteConfig: { ...DEFAULT_PHONE_REMOTE_CONFIG } });
-    persistSettings({ phoneRemoteConfig: { ...DEFAULT_PHONE_REMOTE_CONFIG } });
-  },
 
   // EPG cosmetic classes (load-time only — hydrated from settings, no setters)
   epgDarkenCurrent: false,

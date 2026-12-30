@@ -1,0 +1,26 @@
+/* App-wide finishing touches. Cheap to render: no blur, shadows or looping animation. */
+
+:where(button, [role='button'], input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--accent-primary, #ff8c00);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 0, 0.35) transparent;
+}
+
+[data-theme] ::selection {
+  background: rgba(255, 140, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

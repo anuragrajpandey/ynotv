@@ -8,14 +8,12 @@ interface RecentChannelsContextMenuProps {
     position: { x: number; y: number };
     onClose: () => void;
     onClearRecent: () => void;
-    onHide?: () => void;
 }
 
 export function RecentChannelsContextMenu({
     position,
     onClose,
     onClearRecent,
-    onHide,
 }: RecentChannelsContextMenuProps) {
     useTranslation();
     const menuRef = useRef<HTMLDivElement>(null);
@@ -89,11 +87,6 @@ export function RecentChannelsContextMenu({
             <div className="context-menu-item" onClick={() => { onClearRecent(); onClose(); }}>
                 🗑️ {i18n.t('contextMenu.clearRecentChannels')}
             </div>
-            {onHide && (
-                <div className="context-menu-item" onClick={() => { onHide(); onClose(); }}>
-                    🚫 {i18n.t('contextMenu.hideCategory')}
-                </div>
-            )}
         </div>,
         document.body
     );

@@ -33,7 +33,6 @@ const TAB_LABELS: Record<SettingsTabId, string> = {
   ui: 'UI',
   optimization: 'Optimization',
   navigation: 'Navigation',
-  startup: 'Startup',
   scrobbling: 'Trakt',
   simkl: 'Simkl',
   cache: 'Cache',
@@ -212,11 +211,6 @@ const SETTINGS_SEARCH_INDEX: SettingsSearchResult[] = [
   { id: 'show-recently-viewed', label: 'Show Recently Viewed', description: 'Show the "Recently Viewed" group in the category sidebar.', tabId: 'navigation', tabLabel: 'Navigation', subTabId: 'category', section: 'Category' },
 
   // --- Startup ---
-  { id: 'startup-tab', label: 'Startup', tabId: 'startup', tabLabel: 'Startup', section: 'Startup' },
-  { id: 'startup-view', label: 'Startup View', description: 'Choose which page opens when the app starts.', tabId: 'startup', tabLabel: 'Startup', section: 'Startup Behavior' },
-  { id: 'remember-last-channels', label: 'Remember Last Viewed Channels', description: 'Save channels when switching layouts and restore on next startup.', tabId: 'startup', tabLabel: 'Startup', section: 'Startup Behavior' },
-  { id: 'reopen-last-on-startup', label: 'Reopen Last on Startup', description: 'Automatically load and play remembered channels on startup.', tabId: 'startup', tabLabel: 'Startup', section: 'Startup Behavior' },
-  { id: 'startup-behavior', label: 'Startup Behavior', tabId: 'startup', tabLabel: 'Startup', section: 'Startup Behavior' },
 
   // --- Trakt (Scrobbling) ---
   { id: 'scrobbling-tab', label: 'Trakt', tabId: 'scrobbling', tabLabel: 'Trakt', section: 'Trakt' },

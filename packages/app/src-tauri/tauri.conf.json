@@ -15,8 +15,9 @@
     "windows": [
       {
         "title": "EliteStocks TV",
-        "width": 1920,
-        "height": 1080,
+        "width": 1280,
+        "height": 720,
+        "center": true,
         "minWidth": 400,
         "minHeight": 300,
         "decorations": false,

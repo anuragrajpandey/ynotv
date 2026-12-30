@@ -151,6 +151,11 @@ export function LoginScreen({ onClose }: { onClose: () => void }) {
     e.preventDefault();
     if (busy) return;
     setError(null);
+    if (!playlistName.trim()) {
+      setError(i18n.t('settings:login.errName'));
+      firstField.current?.focus();
+      return;
+    }
     setBusy(true);
     cancelled.current = false;
     try {
@@ -169,7 +174,7 @@ export function LoginScreen({ onClose }: { onClose: () => void }) {
         const test = await client.testConnection();
         if (cancelled.current) return;
         if (!test.success) throw new Error(translateNativeError(test.error) || test.error || i18n.t('settings:login.errSignIn'));
-        const source = buildSource({ type: 'xtream', login }, crypto.randomUUID());
+        const source = buildSource({ type: 'xtream', login, name: playlistName }, crypto.randomUUID());
         await save(source);
         onClose();
         void syncInBackground(source);
@@ -233,11 +238,17 @@ export function LoginScreen({ onClose }: { onClose: () => void }) {
             {mode === 'xtream' ? i18n.t('settings:login.xtreamSub') : i18n.t('settings:login.m3uSub')}
           </p>
 
+          <label>
+            {i18n.t('settings:login.sourceName')}
+            <input ref={firstField} value={playlistName} onChange={(e) => setPlaylistName(e.target.value)}
+              placeholder="My TV" spellCheck={false} />
+          </label>
+
           {mode === 'xtream' ? (
             <>
               <label>
                 {i18n.t('settings:login.server')}
-                <input ref={firstField} value={server} onChange={(e) => setServer(e.target.value)} onBlur={applyServerInput}
+                <input value={server} onChange={(e) => setServer(e.target.value)} onBlur={applyServerInput}
                   placeholder="http://example.com:8080" autoComplete="url" spellCheck={false} />
               </label>
               <label>
@@ -259,16 +270,12 @@ export function LoginScreen({ onClose }: { onClose: () => void }) {
             <>
               <label>
                 {i18n.t('settings:login.playlistUrl')}
-                <input ref={firstField} value={playlistUrl} disabled={!!file} onChange={(e) => setPlaylistUrl(e.target.value)}
+                <input value={playlistUrl} disabled={!!file} onChange={(e) => setPlaylistUrl(e.target.value)}
                   placeholder="http://example.com/playlist.m3u" spellCheck={false} />
               </label>
               <label className="login-file">
                 {i18n.t('settings:login.orFile')}
                 <input type="file" accept=".m3u,.m3u8" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-              </label>
-              <label>
-                {i18n.t('settings:login.playlistName')}
-                <input value={playlistName} onChange={(e) => setPlaylistName(e.target.value)} />
               </label>
               <label>
                 {i18n.t('settings:login.epgUrl')}

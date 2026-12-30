@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import type { StoredChannel } from '../db';
 import type { LayoutMode, ViewerSlot } from '../hooks/useMultiview';
-import { applyTvFocus } from '../services/spatialNavigation';
 import './MultiviewPlayTargetPicker.css';
 
 interface MultiviewPlayTargetPickerProps {
@@ -57,15 +56,6 @@ export function MultiviewPlayTargetPicker({
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, [channel, onClose]);
-
-  // Drop the D-pad highlight on the first target when opened (controller
-  // flows), so users can press OK / Down without a dead first press.
-  useEffect(() => {
-    if (!channel) return;
-    if (!document.body.classList.contains('tv-nav-active')) return;
-    const first = document.querySelector<HTMLElement>('.mvtp-target');
-    if (first) applyTvFocus(first);
-  }, [channel]);
 
   if (!channel) return null;
 

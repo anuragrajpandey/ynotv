@@ -377,6 +377,8 @@ interface ChannelPanelProps {
   onSetAspectRatio?: (mode: AspectRatioMode) => void;
   pipMode?: boolean;
   onTogglePip?: () => void;
+  /** Watch the preview full screen. */
+  onEnterFullscreen?: () => void;
   /** Retry state for Live TV — shown in preview pane */
   retryState?: RetryState | null;
   /** Failover state for Live TV — shown in preview pane */
@@ -473,6 +475,7 @@ export function ChannelPanel({
   onPreviewVideoRectChange,
   pipMode = false,
   onTogglePip,
+  onEnterFullscreen,
   playerControlDesign = 'clean',
   showVolumePercent,
   onToggleTransparentGuide,
@@ -2268,41 +2271,6 @@ export function ChannelPanel({
   const lastChannelClickRef = useRef<{ streamId: string; timestamp: number } | null>(null);
   const DOUBLE_CLICK_MS = 500;
 
-  // The channel list is virtualized. Remote navigation requests a data index
-  // when its next row is outside the current DOM window; Virtuoso is the only
-  // reliable owner of that scroll position.
-  useEffect(() => {
-    const handleSpatialIndexRequest = (event: Event) => {
-      const detail = (event as CustomEvent<{ surface?: string; index?: number }>).detail;
-      if (detail?.surface !== 'channel-list' || !Number.isInteger(detail.index) || detail.index! < 0) return;
-      blockAutoScrollRef.current = true;
-      virtuosoRef.current?.scrollToIndex({ index: detail.index!, align: 'center', behavior: 'auto' });
-    };
-
-    window.addEventListener('elitestocks:spatial-scroll-to-index', handleSpatialIndexRequest);
-    return () => window.removeEventListener('elitestocks:spatial-scroll-to-index', handleSpatialIndexRequest);
-  }, []);
-
-  // Controller buttons can be mapped to "EPG < 1 hour"/"EPG > 1 hour". Those fire
-  // a elitestocks:gamepad-epg-shift event; apply the delta to the current offset here,
-  // clamped to the same [-12, 12] bounds the EpgShiftModal enforces. No-op outside
-  // the guide (this component isn't mounted elsewhere).
-  useEffect(() => {
-    const handleEpgShift = (event: Event) => {
-      const delta = (event as CustomEvent<{ delta?: number }>).detail?.delta;
-      if (!delta) return;
-      const next = Math.max(-12, Math.min(12, currentEpgOffset + delta));
-      if (next !== currentEpgOffset) {
-        // Keep the local offset in sync so the toolbar label and repeated
-        // presses reflect the shift (handleEpgShiftChange only persists it).
-        setCurrentEpgOffset(next);
-        handleEpgShiftChange(next);
-      }
-    };
-    window.addEventListener('elitestocks:gamepad-epg-shift', handleEpgShift);
-    return () => window.removeEventListener('elitestocks:gamepad-epg-shift', handleEpgShift);
-  }, [currentEpgOffset, handleEpgShiftChange]);
-
   // When the view layout changes (time-grid ↔ 3-column), the VirtualList
   // remounts (different key) and starts at scroll 0 while visibleRangeRef still
   // holds the previous view's rendered window. Reset the range (and drop any
@@ -2874,10 +2842,7 @@ export function ChannelPanel({
       <div
         className="guide-preview-video"
         ref={previewRef}
-        onDoubleClick={() => {
-          // Double-click to close the guide panel (fullscreen video)
-          onClose();
-        }}
+        onDoubleClick={() => (onEnterFullscreen ?? onClose)()}
       >
         {/* Glass border overlay */}
         <div className="video-glass-border" />
@@ -3048,6 +3013,19 @@ export function ChannelPanel({
                   title={i18n.t('player:volume')}
                 />
               </div>
+              {onEnterFullscreen && (
+                <button
+                  className="guide-minibar-btn"
+                  onClick={onEnterFullscreen}
+                  onDoubleClick={(e) => e.stopPropagation()}
+                  title={i18n.t('player:fullscreen')}
+                  aria-label={i18n.t('player:fullscreen')}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" />
+                  </svg>
+                </button>
+              )}
               {onTogglePip && (
                 <button
                   className="guide-minibar-btn"

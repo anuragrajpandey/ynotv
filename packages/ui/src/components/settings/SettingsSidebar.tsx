@@ -13,13 +13,11 @@ export type SettingsTabId =
   | 'proxy'
   | 'debug'
   | 'shortcuts'
-  | 'controllers'
   | 'export-import'
   | 'ui'
   | 'optimization'
   | 'navigation'
   | 'theme'
-  | 'startup'
   | 'playback'
   | 'scrobbling'
   | 'simkl'
@@ -29,9 +27,9 @@ export type SettingsTabId =
 
 const SETTINGS_GROUPS = [
   { id: 'library', tabs: ['sources', 'livetv', 'playback', 'subtitles', 'metadata'] },
-  { id: 'appearance', tabs: ['theme', 'ui', 'navigation', 'startup'] },
+  { id: 'appearance', tabs: ['theme', 'ui', 'navigation'] },
   { id: 'system', tabs: ['optimization', 'cache', 'export-import', 'proxy', 'security'] },
-  { id: 'controls', tabs: ['shortcuts', 'controllers'] },
+  { id: 'controls', tabs: ['shortcuts'] },
   { id: 'accounts', tabs: ['strem', 'nuvio', 'scrobbling', 'simkl', 'discord'] },
   { id: 'help', tabs: ['debug', 'about'] },
 ] as const satisfies readonly { id: string; tabs: readonly SettingsTabId[] }[];
@@ -51,7 +49,6 @@ export const SETTINGS_TAB_LABEL_KEYS = {
   ui: 'tabs.ui',
   optimization: 'tabs.optimization',
   navigation: 'tabs.navigation',
-  startup: 'tabs.startup',
   scrobbling: 'tabs.scrobbling',
   simkl: 'tabs.simkl',
   cache: 'tabs.cache',
@@ -59,7 +56,6 @@ export const SETTINGS_TAB_LABEL_KEYS = {
   proxy: 'tabs.proxy',
   debug: 'tabs.debug',
   shortcuts: 'tabs.shortcuts',
-  controllers: 'tabs.controllers',
   'export-import': 'tabs.export-import',
   about: 'tabs.about',
 } as const satisfies Record<SettingsTabId, `tabs.${SettingsTabId}`>;

@@ -1378,3 +1378,25 @@ html[data-custom-scrollbar="true"] .streaming-service-view__items {
 }
 
 
+
+.exit-fullscreen-btn {
+  position: fixed;
+  top: 48px;
+  right: 20px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(12, 10, 8, 0.82);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.exit-fullscreen-btn:hover,
+.exit-fullscreen-btn:focus-visible {
+  border-color: var(--accent-primary, #ff8c00);
+}
