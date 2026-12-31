@@ -58,12 +58,12 @@
 }
 
 .recent-channel-item:hover {
-  background: rgba(0, 212, 255, 0.1);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .recent-channel-item:active {
-  background: rgba(0, 212, 255, 0.2);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
 }
 
 .recent-channel-name {

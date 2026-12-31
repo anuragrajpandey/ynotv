@@ -303,8 +303,8 @@ export function NuvioDetailView({
     const syncHandler = () => {
       loadWatchProgress();
     };
-    window.addEventListener('ynotv:nuvio-sync-required', syncHandler);
-    return () => window.removeEventListener('ynotv:nuvio-sync-required', syncHandler);
+    window.addEventListener('elitestocks:nuvio-sync-required', syncHandler);
+    return () => window.removeEventListener('elitestocks:nuvio-sync-required', syncHandler);
   }, [loadWatchProgress]);
 
   // ─── Auto-select preselected video (from Continue Watching) ─
@@ -963,7 +963,7 @@ export function NuvioDetailView({
               <button
                 className="stremio-detail-action-btn btn-trailer"
                 onClick={() => {
-                  window.dispatchEvent(new CustomEvent('ynotv:play-url', {
+                  window.dispatchEvent(new CustomEvent('elitestocks:play-url', {
                     detail: {
                       url: effectiveTrailerUrl,
                       title: `${effectiveMeta.name} - Trailer`,

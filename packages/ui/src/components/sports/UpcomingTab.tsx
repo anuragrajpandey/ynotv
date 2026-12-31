@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import {
   formatEventDate,
 } from '../../services/sports';

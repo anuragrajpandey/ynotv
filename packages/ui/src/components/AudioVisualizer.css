@@ -1,4 +1,4 @@
-.ynotv-audio-visualizer {
+.elitestocks-audio-visualizer {
   position: absolute;
   top: 0;
   left: 0;
@@ -14,7 +14,7 @@
   pointer-events: none;
 }
 
-.ynotv-audio-visualizer.mode-off {
+.elitestocks-audio-visualizer.mode-off {
   background: transparent;
 }
 
@@ -267,45 +267,45 @@
 }
 
 /* Compact Mode (Live TV Preview Pane) */
-.ynotv-audio-visualizer.compact-visualizer {
+.elitestocks-audio-visualizer.compact-visualizer {
   border-radius: 8px;
 }
 
-.ynotv-audio-visualizer.compact-visualizer .visualizer-quick-picker {
+.elitestocks-audio-visualizer.compact-visualizer .visualizer-quick-picker {
   top: 8px;
   right: 8px;
   padding: 2px 4px;
   gap: 2px;
 }
 
-.ynotv-audio-visualizer.compact-visualizer .visualizer-picker-btn {
+.elitestocks-audio-visualizer.compact-visualizer .visualizer-picker-btn {
   padding: 3px 6px;
   font-size: 11px;
 }
 
-.ynotv-audio-visualizer.compact-visualizer .visualizer-backdrop-glow {
+.elitestocks-audio-visualizer.compact-visualizer .visualizer-backdrop-glow {
   width: 100%;
   height: 100%;
 }
 
-.ynotv-audio-visualizer.compact-visualizer .vinyl-container {
+.elitestocks-audio-visualizer.compact-visualizer .vinyl-container {
   width: 100px;
   height: 100px;
   margin-bottom: 6px;
 }
 
-.ynotv-audio-visualizer.compact-visualizer .vinyl-disc {
+.elitestocks-audio-visualizer.compact-visualizer .vinyl-disc {
   width: 90px;
   height: 90px;
 }
 
-.ynotv-audio-visualizer.compact-visualizer .vinyl-ring.ring-1 { width: 75px; height: 75px; }
-.ynotv-audio-visualizer.compact-visualizer .vinyl-ring.ring-2 { width: 60px; height: 60px; }
-.ynotv-audio-visualizer.compact-visualizer .vinyl-ring.ring-3 { width: 45px; height: 45px; }
-.ynotv-audio-visualizer.compact-visualizer .vinyl-center-hub { width: 36px; height: 36px; }
-.ynotv-audio-visualizer.compact-visualizer .vinyl-music-icon { font-size: 14px; }
+.elitestocks-audio-visualizer.compact-visualizer .vinyl-ring.ring-1 { width: 75px; height: 75px; }
+.elitestocks-audio-visualizer.compact-visualizer .vinyl-ring.ring-2 { width: 60px; height: 60px; }
+.elitestocks-audio-visualizer.compact-visualizer .vinyl-ring.ring-3 { width: 45px; height: 45px; }
+.elitestocks-audio-visualizer.compact-visualizer .vinyl-center-hub { width: 36px; height: 36px; }
+.elitestocks-audio-visualizer.compact-visualizer .vinyl-music-icon { font-size: 14px; }
 
-.ynotv-audio-visualizer.compact-visualizer .visualizer-info-card {
+.elitestocks-audio-visualizer.compact-visualizer .visualizer-info-card {
   top: 8px;
   left: 8px;
   padding: 6px 12px;
@@ -314,21 +314,21 @@
   max-width: calc(100% - 150px);
 }
 
-.ynotv-audio-visualizer.compact-visualizer .visualizer-channel-logo {
+.elitestocks-audio-visualizer.compact-visualizer .visualizer-channel-logo {
   width: 26px;
   height: 26px;
   padding: 2px;
   border-radius: 6px;
 }
 
-.ynotv-audio-visualizer.compact-visualizer .visualizer-channel-title {
+.elitestocks-audio-visualizer.compact-visualizer .visualizer-channel-title {
   font-size: 12px;
 }
 
-.ynotv-audio-visualizer.compact-visualizer .visualizer-channel-group {
+.elitestocks-audio-visualizer.compact-visualizer .visualizer-channel-group {
   font-size: 8px;
 }
 
-.ynotv-audio-visualizer.compact-visualizer .visualizer-program-title {
+.elitestocks-audio-visualizer.compact-visualizer .visualizer-program-title {
   font-size: 10px;
 }

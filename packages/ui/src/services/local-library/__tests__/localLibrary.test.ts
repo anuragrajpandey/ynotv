@@ -698,7 +698,7 @@ describe('Local Library - Metadata Cache', () => {
   it('reads cached cast and season episodes from storage without network', async () => {
     const { getCachedCast, getCachedSeasonEpisodes } = await import('../metadata-cache');
 
-    localStorage.setItem('ynotv.local.cache.cast.movie_550', JSON.stringify([
+    localStorage.setItem('elitestocks.local.cache.cast.movie_550', JSON.stringify([
       { id: 1, name: 'Brad Pitt', character: 'Tyler Durden', profilePath: null },
     ]));
 
@@ -706,7 +706,7 @@ describe('Local Library - Metadata Cache', () => {
     expect(cast).toHaveLength(1);
     expect(cast[0].name).toBe('Brad Pitt');
 
-    localStorage.setItem('ynotv.local.cache.season.95396_s1', JSON.stringify([
+    localStorage.setItem('elitestocks.local.cache.season.95396_s1', JSON.stringify([
       { episode_number: 1, name: 'Good News About Hell', overview: 'Mark Scout leads...', still_path: null },
     ]));
 

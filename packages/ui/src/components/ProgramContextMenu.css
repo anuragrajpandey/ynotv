@@ -40,12 +40,12 @@
 }
 
 .context-menu-item:hover {
-    background: var(--ctx-menu-item-hover-bg, var(--accent-primary-transparent, rgba(0, 212, 255, 0.1)));
-    color: var(--accent-primary, #00d4ff);
+    background: var(--ctx-menu-item-hover-bg, var(--accent-primary-transparent, rgba(255, 140, 0, 0.1)));
+    color: var(--accent-primary, #ff8c00);
 }
 
 .context-menu-item:active {
-    background: var(--accent-primary-transparent, rgba(0, 212, 255, 0.2));
+    background: var(--accent-primary-transparent, rgba(255, 140, 0, 0.2));
 }
 
 .context-menu-item-secondary {
@@ -89,14 +89,14 @@
 }
 
 .duration-option:hover {
-    background: var(--accent-primary-transparent, rgba(0, 212, 255, 0.1));
-    border-color: var(--accent-primary, #00d4ff);
-    color: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary-transparent, rgba(255, 140, 0, 0.1));
+    border-color: var(--accent-primary, #ff8c00);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .duration-option.selected {
-    background: var(--accent-primary, #00d4ff);
-    border-color: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
+    border-color: var(--accent-primary, #ff8c00);
     color: var(--text-primary, #fff);
 }
 
@@ -110,7 +110,7 @@
     flex: 1;
     padding: 10px 12px;
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
@@ -123,7 +123,7 @@
 }
 
 .context-menu-btn-primary {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: var(--text-primary, #fff);
 }
 
@@ -182,7 +182,7 @@
 
 .datetime-input:focus {
     outline: none;
-    border-color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
 }
 
 select.datetime-input option {
@@ -200,7 +200,7 @@ select.datetime-input option {
 .context-menu-item .recording-status {
     margin-left: auto;
     font-size: 0.75rem;
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
 }
 
 /* Scrollable container for context menu lists */
@@ -223,7 +223,7 @@ select.datetime-input option {
     background: var(--border-color, rgba(255, 255, 255, 0.15));
     border-radius: 3px;
 }.context-menu-scrollable-container::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff));
+  background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00));
 }
 
 /* Custom duration inputs for Quick Record */
@@ -264,8 +264,8 @@ select.datetime-input option {
 }
 
 .custom-input-group:focus-within {
-    border-color: var(--accent-primary, #00d4ff);
-    box-shadow: 0 0 0 2px var(--accent-primary-transparent, rgba(0, 212, 255, 0.1));
+    border-color: var(--accent-primary, #ff8c00);
+    box-shadow: 0 0 0 2px var(--accent-primary-transparent, rgba(255, 140, 0, 0.1));
 }
 
 .custom-duration-input {

@@ -56,7 +56,7 @@ export const useNuvioCollectionStore = create<NuvioCollectionState>()(
       },
     }),
     {
-      name: 'ynotv-nuvio-collections',
+      name: 'elitestocks-nuvio-collections',
     }
   )
 );

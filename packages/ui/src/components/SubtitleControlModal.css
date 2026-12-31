@@ -169,7 +169,7 @@
   color: var(--text-primary, #fff);
   font-size: 0.75rem;
   padding: 5px 14px;
-  border-radius: 5px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -341,7 +341,7 @@
   background: rgba(59, 130, 246, 0.15);
   color: var(--accent-primary, #3b82f6);
   border: 1px solid rgba(59, 130, 246, 0.3);
-  border-radius: 4px;
+  border-radius: 10px;
   padding: 2px 8px;
   font-size: 0.7rem;
   font-weight: 600;
@@ -365,7 +365,7 @@
   margin-bottom: 6px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
+  border-radius: 10px;
   color: var(--text-primary, #e2e8f0);
   font-size: 0.78rem;
   font-weight: 500;
@@ -411,7 +411,7 @@
   border: none;
   color: var(--text-primary, #ddd);
   padding: 7px 10px;
-  border-radius: 5px;
+  border-radius: 10px;
   text-align: left;
   font-size: 0.82rem;
   cursor: pointer;
@@ -512,7 +512,7 @@
   border: none;
   color: var(--text-primary, #ddd);
   padding: 8px 10px;
-  border-radius: 5px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.12s;
   text-align: left;
@@ -743,7 +743,7 @@
   border: none;
   color: var(--text-primary, #ddd);
   padding: 8px 10px;
-  border-radius: 5px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.12s;
   text-align: left;

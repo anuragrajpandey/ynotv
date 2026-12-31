@@ -243,6 +243,7 @@ use tauri::TitleBarStyle;
 
 // Platform-specific MPV modules
 mod mpv_core;
+mod legacy_migration;
 #[cfg(target_os = "macos")]
 mod mpv_render_mac;
 #[cfg(target_os = "macos")]
@@ -323,19 +324,6 @@ use cast::{
 
 mod discord_rp;
 mod local_lib;
-mod gamepad;
-mod raw_hid_gamepad;
-mod web_server;
-
-#[tauri::command]
-fn get_connected_gamepads() -> Vec<gamepad::GamepadInfo> {
-    gamepad::get_connected_gamepads()
-}
-
-#[tauri::command]
-fn gamepad_debug_enabled() -> bool {
-    gamepad::debug_enabled() || raw_hid_gamepad::debug_enabled()
-}
 
 // Bulk insert structures
 #[derive(Debug, Deserialize)]
@@ -636,6 +624,18 @@ pub(crate) async fn get_mpv_params_from_store<R: Runtime>(app: &AppHandle<R>) ->
             for arg in profile_args {
                 debug!("[MPV] Quality profile '{}': injecting --{}", mpv_quality, arg);
                 args.push(format!("--{}", arg));
+            }
+
+            // Low-end PC mode (Settings -> Performance) sets both of these.
+            // Lighter video scaling and a smaller buffer; anything the user
+            // puts in mpvParams below still wins.
+            let low_end = ["flatChrome", "epgReduceGpuLayers"]
+                .iter()
+                .all(|key| get_value(key).and_then(|v| v.as_bool()) == Some(true));
+            if low_end && mpv_quality == "balanced" {
+                args.push("--profile=fast".to_string());
+                args.push("--demuxer-max-bytes=64MiB".to_string());
+                args.push("--demuxer-max-back-bytes=16MiB".to_string());
             }
 
             // 1. Load user-defined MPV params (Settings -> Playback -> MPV params)
@@ -1087,7 +1087,7 @@ async fn fetch_latest_ytdlp_version() -> Option<String> {
     let client = reqwest::Client::new();
     let resp = client
         .get("https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest")
-        .header("User-Agent", "ynotv")
+        .header("User-Agent", "elitestocks")
         .send()
         .await
         .ok()?;
@@ -1176,7 +1176,7 @@ async fn update_ytdlp() -> Result<YtdlpUpdateResult, String> {
 
     log::info!("[yt-dlp] Downloading latest release from {}", url);
     let client = reqwest::Client::builder()
-        .user_agent("ynotv")
+        .user_agent("elitestocks")
         .build()
         .map_err(|e| format!("Failed to build HTTP client: {e}"))?;
     let resp = client
@@ -1423,6 +1423,8 @@ async fn mpv_set_volume<R: Runtime>(app: AppHandle<R>, volume: f64) -> Result<()
 
 #[tauri::command]
 async fn mpv_seek<R: Runtime>(app: AppHandle<R>, seconds: f64) -> Result<(), String> {
+    // mpv counts a negative absolute position from the END of the file.
+    let seconds = seconds.max(0.0);
     #[cfg(target_os = "macos")]
     {
         mpv_core::seek(&app, seconds).await
@@ -2122,7 +2124,7 @@ async fn popout_seek<R: Runtime>(app: AppHandle<R>, seconds: f64) -> Result<(), 
         inst.as_ref().and_then(|i| i.ipc_tx.clone())
     };
     if let Some(tx) = tx {
-        mpv_popout::send_ipc(&tx, "seek", vec![serde_json::json!(seconds), serde_json::json!("absolute")]).await;
+        mpv_popout::send_ipc(&tx, "seek", vec![serde_json::json!(seconds.max(0.0)), serde_json::json!("absolute")]).await;
     }
     Ok(())
 }
@@ -2444,12 +2446,12 @@ async fn open_log_folder() -> Result<(), String> {
     let app_data_dir = if cfg!(target_os = "windows") {
         dirs::cache_dir()  // On Windows, cache_dir is actually LocalAppData
             .ok_or("Failed to get local data directory")?
-            .join("com.ynotv.app")
+            .join("com.elitestockstv.app")
             .join("logs")
     } else {
         dirs::data_dir()
             .ok_or("Failed to get data directory")?
-            .join("com.ynotv.app")
+            .join("com.elitestockstv.app")
             .join("logs")
     };
     
@@ -4903,6 +4905,23 @@ fn restore_window_state(app: &tauri::AppHandle) {
     }
 }
 
+/// On the very first launch (no saved window state yet) open a centred window
+/// that leaves the desktop visible around it, instead of filling the screen.
+/// Later launches use whatever size the user chose.
+fn size_first_launch_window(app: &tauri::AppHandle) {
+    if window_state_path(app).map_or(true, |path| path.exists()) {
+        return;
+    }
+    let Some(window) = app.get_webview_window("main") else { return };
+    let Ok(Some(monitor)) = window.current_monitor() else { return };
+    let size = monitor.size();
+    let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
+        width: (size.width as f64 * 0.85) as u32,
+        height: (size.height as f64 * 0.90) as u32,
+    }));
+    let _ = window.center();
+}
+
 /// Restore only window position (not size) - used when UI controls the startup size
 fn restore_window_position(app: &tauri::AppHandle) {
     if let Some(path) = window_state_path(app) {
@@ -5051,11 +5070,14 @@ impl ExternalPlayerState {
 // ─── App Entry Point ─────────────────────────────────────────────────────────
 
 pub fn run() {
+    // Before anything opens files under the app data folders.
+    legacy_migration::run();
+
     #[cfg(target_os = "windows")]
     {
         let mut enable_hw_accel = true;
         if let Some(data_dir) = dirs::data_dir() {
-            let store_path = data_dir.join("com.ynotv.app").join(".settings.dat");
+            let store_path = data_dir.join("com.elitestockstv.app").join(".settings.dat");
             if let Ok(contents) = std::fs::read_to_string(&store_path) {
                 if let Ok(val) = serde_json::from_str::<serde_json::Value>(&contents) {
                     if let Some(settings) = val.get("settings") {
@@ -5104,7 +5126,7 @@ pub fn run() {
             .timezone_strategy(tauri_plugin_log::TimezoneStrategy::UseLocal)
             .rotation_strategy(tauri_plugin_log::RotationStrategy::KeepAll)
             .target(tauri_plugin_log::Target::new(tauri_plugin_log::TargetKind::LogDir {
-                file_name: Some("ynotv".into())
+                file_name: Some("elitestocks".into())
             }))
             .build())
         .plugin(tauri_plugin_updater::Builder::new().build())
@@ -5130,6 +5152,7 @@ pub fn run() {
             // Restore saved window position only (not size - size is controlled by UI settings)
             // Position is restored so the window opens in the same place it was closed
             restore_window_position(app.handle());
+            size_first_launch_window(app.handle());
 
             // Apply SOCKS5 proxy settings if configured
             apply_proxy_settings(app.handle());
@@ -5265,30 +5288,6 @@ pub fn run() {
             let discord_handle = app.handle().clone();
             std::thread::spawn(move || discord_rp::run_loop(discord_handle));
 
-            // Start native gamepad / controller background engines
-            gamepad::start(&app.handle());
-            // Raw HID reader for DirectInput-only Sony pads (raw DualSense /
-            // DualShock over BT or USB) that XInput and the browser API miss.
-            raw_hid_gamepad::start(&app.handle());
-
-            // Start Phone Remote web server — only when the user has the
-            // feature enabled. The frontend writes remoteControlEnabled to the
-            // settings store; honor it here so a disabled remote doesn't
-            // silently bind an open port on every launch.
-            let remote_enabled = read_store_setting(&app.handle(), "remoteControlEnabled")
-                .and_then(|v| v.as_bool())
-                .unwrap_or(false);
-            if remote_enabled {
-                let remote_handle = app.handle().clone();
-                tauri::async_runtime::spawn(async move {
-                    if let Err(e) = web_server::web_serve_start(remote_handle, Some(web_server::DEFAULT_REMOTE_PORT)).await {
-                        log::error!("[remote-server] Failed to start Phone Remote server at launch: {}", e);
-                    }
-                });
-            } else {
-                log::info!("[remote-server] Phone Remote disabled in settings; not starting server");
-            }
-
             // Note: Window size is applied by the frontend after settings are loaded
             // to ensure the user-defined startupWidth/startupHeight from Settings -> UI is respected
             // (window position was already restored at the top of setup)
@@ -5314,8 +5313,6 @@ pub fn run() {
                         let _ = window.hide();
                         return;
                     }
-                    gamepad::shutdown();
-                    raw_hid_gamepad::shutdown();
                     discord_rp::shutdown(&window.app_handle());
                     save_window_state(&window.app_handle());
                     // Flush the WAL so the next launch doesn't have to recover a
@@ -5514,15 +5511,7 @@ pub fn run() {
             // Database health / recovery
             db_health,
             // Local folder scanner
-            local_lib::scan_local_folder,
-            // Gamepad commands
-            get_connected_gamepads,
-            gamepad_debug_enabled,
-            // Phone Remote Server commands
-            web_server::web_serve_status,
-            web_server::web_serve_start,
-            web_server::web_serve_stop,
-            web_server::remote_ws_broadcast
+            local_lib::scan_local_folder
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
@@ -5537,7 +5526,7 @@ pub fn run() {
         });
 }
 
-/// Flush the SQLite WAL back into ynotv.db on a clean close/exit.
+/// Flush the SQLite WAL back into elitestocks.db on a clean close/exit.
 ///
 /// Without this, a large database that was force-closed mid-sync leaves a
 /// multi-GB WAL that must be recovered on the next launch, blocking the first
@@ -5556,9 +5545,9 @@ fn checkpoint_databases(app: &tauri::AppHandle) {
 
 #[derive(Debug, Serialize)]
 struct DbHealth {
-    /// Size of ynotv.db in bytes (0 if it doesn't exist yet).
+    /// Size of elitestocks.db in bytes (0 if it doesn't exist yet).
     db_size: u64,
-    /// Size of ynotv.db-wal in bytes (0 if absent).
+    /// Size of elitestocks.db-wal in bytes (0 if absent).
     wal_size: u64,
     /// Whether the database can be opened quickly. False if it fails or times
     /// out (e.g. it is mid-recovery of a huge WAL).
@@ -5573,7 +5562,7 @@ struct DbHealth {
 #[tauri::command]
 async fn db_health(app: AppHandle) -> DbHealth {
     let data_dir = app.path().app_data_dir().ok();
-    let db_path = data_dir.as_ref().map(|d| d.join("ynotv.db"));
+    let db_path = data_dir.as_ref().map(|d| d.join("elitestocks.db"));
 
     let file_size = |path: Option<std::path::PathBuf>| -> u64 {
         path.as_ref()
@@ -5582,7 +5571,7 @@ async fn db_health(app: AppHandle) -> DbHealth {
             .unwrap_or(0)
     };
     let db_size = file_size(db_path.clone());
-    let wal_size = file_size(data_dir.as_ref().map(|d| d.join("ynotv.db-wal")));
+    let wal_size = file_size(data_dir.as_ref().map(|d| d.join("elitestocks.db-wal")));
 
     // Nothing to recover from if the database file doesn't exist yet (first run).
     let Some(db_path) = db_path else {
@@ -5692,8 +5681,26 @@ fn handle_exit_requested(app_handle: &tauri::AppHandle, api: tauri::ExitRequestA
 // Secure Credentials (Keyring)
 // ============================================================================
 
-const KEYRING_SERVICE: &str = "ynotv";
+const KEYRING_SERVICE: &str = "elitestocks";
 const KEYRING_USER: &str = "opensubtitles_credentials";
+/// Service name used before the rename; read once, then moved across.
+const LEGACY_KEYRING_SERVICE: &str = "ynotv";
+
+fn adopt_legacy_credentials() {
+    let (Ok(old), Ok(new)) = (
+        keyring::Entry::new(LEGACY_KEYRING_SERVICE, KEYRING_USER),
+        keyring::Entry::new(KEYRING_SERVICE, KEYRING_USER),
+    ) else {
+        return;
+    };
+    if matches!(new.get_password(), Err(keyring::Error::NoEntry)) {
+        if let Ok(secret) = old.get_password() {
+            if new.set_password(&secret).is_ok() {
+                let _ = old.delete_credential();
+            }
+        }
+    }
+}
 
 #[tauri::command]
 fn save_opensubtitles_credentials(username: String, password: String) -> Result<(), String> {
@@ -5707,6 +5714,7 @@ fn save_opensubtitles_credentials(username: String, password: String) -> Result<
 
 #[tauri::command]
 fn get_opensubtitles_credentials() -> Result<Option<(String, String)>, String> {
+    adopt_legacy_credentials();
     let entry = keyring::Entry::new(KEYRING_SERVICE, KEYRING_USER)
         .map_err(|e| format!("Keyring error: {}", e))?;
     match entry.get_password() {
@@ -5724,6 +5732,7 @@ fn get_opensubtitles_credentials() -> Result<Option<(String, String)>, String> {
 
 #[tauri::command]
 fn delete_opensubtitles_credentials() -> Result<(), String> {
+    adopt_legacy_credentials();
     let entry = keyring::Entry::new(KEYRING_SERVICE, KEYRING_USER)
         .map_err(|e| format!("Keyring error: {}", e))?;
     match entry.delete_credential() {

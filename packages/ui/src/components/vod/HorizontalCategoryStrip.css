@@ -30,7 +30,7 @@
 .h-category-strip__back:hover {
   background: var(--surface-hover, rgba(255, 255, 255, 0.12));
   color: var(--text-primary, #fff);
-  box-shadow: 0 0 10px var(--accent-glow, rgba(0, 212, 255, 0.1));
+  box-shadow: 0 0 10px var(--accent-glow, rgba(255, 140, 0, 0.1));
 }
 
 .h-category-strip__back-arrow {
@@ -195,7 +195,7 @@
 }
 
 .h-category-strip__scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary, rgba(0, 212, 255, 0.5));
+  background: var(--accent-primary, rgba(255, 140, 0, 0.5));
 }
 
 /* Category pills - refined, modern */
@@ -217,14 +217,14 @@
   background: var(--surface-hover, rgba(255, 255, 255, 0.06));
   color: var(--text-primary, rgba(255, 255, 255, 0.9));
   border-color: var(--accent-primary, rgba(255, 255, 255, 0.2));
-  box-shadow: 0 0 10px var(--accent-glow, rgba(0, 212, 255, 0.05));
+  box-shadow: 0 0 10px var(--accent-glow, rgba(255, 140, 0, 0.05));
 }
 
 .h-category-strip__pill.active {
   background: var(--surface-active, rgba(255, 255, 255, 0.12));
   color: var(--text-primary, #fff);
   border-color: var(--accent-primary, rgba(255, 255, 255, 0.25));
-  box-shadow: 0 0 12px var(--accent-glow, rgba(0, 212, 255, 0.1));
+  box-shadow: 0 0 12px var(--accent-glow, rgba(255, 140, 0, 0.1));
 }
 
 /* Search input - unified header only */
@@ -245,7 +245,7 @@
 .h-category-strip__search:focus-within {
   background: var(--surface-hover, rgba(255, 255, 255, 0.1));
   border-color: var(--accent-primary, rgba(255, 255, 255, 0.2));
-  box-shadow: 0 0 12px var(--accent-glow, rgba(0, 212, 255, 0.1));
+  box-shadow: 0 0 12px var(--accent-glow, rgba(255, 140, 0, 0.1));
 }
 
 .h-category-strip__search svg {

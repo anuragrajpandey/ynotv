@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import i18n from '../i18n';
 import { getUpcomingEvents } from '../services/sports';
 import { DEFAULT_UPCOMING_LEAGUES } from '../services/sports/config';

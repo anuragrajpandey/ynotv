@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import {
   getAvailableCategories,
   getLeaguesByCategory,
@@ -218,7 +218,7 @@ export function LiveScoresTab({
               style={{
                 display: 'inline-block',
                 marginRight: '4px',
-                background: sportsLiveSidebarWidget ? '#00d4ff' : '#6b7280',
+                background: sportsLiveSidebarWidget ? '#ff8c00' : '#6b7280',
                 animation: 'none',
               }}
             />

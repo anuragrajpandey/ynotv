@@ -226,7 +226,7 @@ function SortableFolderCard(props: {
                             background: 'rgba(0, 212, 255, 0.12)',
                             border: '1px solid rgba(0, 212, 255, 0.3)',
                             borderRadius: '4px',
-                            color: '#00d4ff',
+                            color: '#ff8c00',
                             fontSize: '0.75rem',
                             padding: '3px 8px',
                             cursor: 'pointer',
@@ -878,7 +878,7 @@ export function CategoryManager({ sourceId, sourceName, onClose, onChange, initi
                             setCreateOnlyFolderName('');
                             setIsCreateOnlyModalOpen(true);
                         }}
-                        style={{ color: 'var(--accent-primary, #00d4ff)', borderColor: 'rgba(0,212,255,0.3)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                        style={{ color: 'var(--accent-primary, #ff8c00)', borderColor: 'rgba(0,212,255,0.3)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                         title={i18n.t('settings:categoryManager.createFolderHint')}
                     >
                         <FolderIcon size={14} /> + {i18n.t('settings:categoryManager.createFolder')}
@@ -1221,7 +1221,7 @@ export function CategoryManager({ sourceId, sourceName, onClose, onChange, initi
 
                                     {/* Add New Folder Inline Form */}
                                     <div className="cm-folder-create-box">
-                                        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--accent-primary, #00d4ff)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--accent-primary, #ff8c00)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                             <FolderIcon size={14} /> + {i18n.t('settings:categoryManager.addNewFolder')}
                                         </div>
                                         <div style={{ display: 'flex', gap: '8px' }}>
@@ -1412,7 +1412,7 @@ export function CategoryManager({ sourceId, sourceName, onClose, onChange, initi
                                         {/* Left Column: Categories currently in this folder */}
                                         <div className="cm-bulk-col" style={{ display: 'flex', flexDirection: 'column', background: 'rgba(0,0,0,0.25)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', padding: '12px', overflow: 'hidden' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                                                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--accent-primary, #00d4ff)' }}>
+                                                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--accent-primary, #ff8c00)' }}>
                                                     📁 {i18n.t('settings:categoryManager.inFolder', { count: insideFolder.length })}
                                                 </div>
                                                 {insideFolder.length > 0 && (
@@ -1474,7 +1474,7 @@ export function CategoryManager({ sourceId, sourceName, onClose, onChange, initi
                                                 </div>
                                                 {filteredOutside.length > 0 && bulkRightSearch.trim() && (
                                                     <button
-                                                        style={{ background: 'transparent', border: 'none', color: 'var(--accent-primary, #00d4ff)', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600 }}
+                                                        style={{ background: 'transparent', border: 'none', color: 'var(--accent-primary, #ff8c00)', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600 }}
                                                         onClick={() => {
                                                             const ids = new Set(filteredOutside.map(c => c.id));
                                                             setCategories(cats => cats.map(c => ids.has(c.id) ? { ...c, folderId } : c));
@@ -1505,7 +1505,7 @@ export function CategoryManager({ sourceId, sourceName, onClose, onChange, initi
                                                             className="cm-bulk-add-row"
                                                         >
                                                             <span style={{ fontWeight: 500 }}>{cat.name}</span>
-                                                            <span style={{ fontSize: '0.72rem', color: 'var(--accent-primary, #00d4ff)', fontWeight: 600, padding: '2px 6px', background: 'rgba(0,212,255,0.1)', borderRadius: '4px' }}>
+                                                            <span style={{ fontSize: '0.72rem', color: 'var(--accent-primary, #ff8c00)', fontWeight: 600, padding: '2px 6px', background: 'rgba(0,212,255,0.1)', borderRadius: '4px' }}>
                                                                 + {i18n.t('common:add')}
                                                             </span>
                                                         </div>

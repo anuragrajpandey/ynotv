@@ -1,4 +1,4 @@
-import type { Channel, Category, Season, Episode } from '@ynotv/core';
+import type { Channel, Category, Season, Episode } from '@elitestockstv/core';
 import CryptoJS from 'crypto-js';
 import { universalFetch, universalFetchJson } from './fetch-utils';
 import {

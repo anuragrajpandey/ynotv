@@ -167,7 +167,7 @@ export function VodPage({ type, onPlay, onClose, vodPlayerMode, onSelectVodPlaye
   // so the collapse survives leaving the page
   const [sidebarVisible, setSidebarVisible] = useState<boolean>(() => {
     try {
-      const stored = localStorage.getItem(`ynotv:vodSidebarVisible:${type}`);
+      const stored = localStorage.getItem(`elitestocks:vodSidebarVisible:${type}`);
       return stored === null ? true : stored === 'true';
     } catch {
       return true;
@@ -177,7 +177,7 @@ export function VodPage({ type, onPlay, onClose, vodPlayerMode, onSelectVodPlaye
   // Persist the sidebar state on change
   useEffect(() => {
     try {
-      localStorage.setItem(`ynotv:vodSidebarVisible:${type}`, String(sidebarVisible));
+      localStorage.setItem(`elitestocks:vodSidebarVisible:${type}`, String(sidebarVisible));
     } catch {
       // ignore storage errors (private mode, quota, etc.)
     }
@@ -242,7 +242,7 @@ export function VodPage({ type, onPlay, onClose, vodPlayerMode, onSelectVodPlaye
       setSelectedCategoryId('all');
     } else {
       setSelectedItem(null);
-      window.dispatchEvent(new CustomEvent('ynotv:search-vod', {
+      window.dispatchEvent(new CustomEvent('elitestocks:search-vod', {
         detail: { type: targetType, title: meta.name }
       }));
     }

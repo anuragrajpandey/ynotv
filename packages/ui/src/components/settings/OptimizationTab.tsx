@@ -3,6 +3,7 @@ import { relaunch } from '@tauri-apps/plugin-process';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
+import { LOW_END_SETTINGS } from '../../utils/performanceProfile';
 
 export function OptimizationTab() {
   useTranslation();
@@ -22,6 +23,19 @@ export function OptimizationTab() {
   const setEpgReduceGpuLayers = useSettingsStore((s) => s.setEpgReduceGpuLayers);
   const epgDisableChannelFade = useSettingsStore((s) => s.epgDisableChannelFade);
   const setEpgDisableChannelFade = useSettingsStore((s) => s.setEpgDisableChannelFade);
+
+  const lowEndMode =
+    disableThemeBackdropBlur && reduceEffectsWhileScrolling && flatChrome &&
+    disableEpgTransitions && epgReduceGpuLayers && epgDisableChannelFade;
+
+  const setLowEndMode = (on: boolean) => {
+    useSettingsStore.setState(
+      Object.fromEntries(Object.keys(LOW_END_SETTINGS).map((key) => [key, on])),
+    );
+    window.storage?.updateSettings(
+      Object.fromEntries(Object.keys(LOW_END_SETTINGS).map((key) => [key, on])),
+    );
+  };
 
   const [showRestartModal, setShowRestartModal] = useState(false);
   const [pendingHwAccel, setPendingHwAccel] = useState<boolean | null>(null);
@@ -52,6 +66,14 @@ export function OptimizationTab() {
 
   return (
     <div className="settings-tab-content">
+      <div className="settings-section" style={{ paddingTop: '8px' }}>
+        <label className="genre-checkbox" style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', maxWidth: '450px' }}>
+          <input type="checkbox" checked={lowEndMode} onChange={(e) => setLowEndMode(e.target.checked)} />
+          <span className="genre-name" style={{ fontWeight: 600, fontSize: '0.95rem' }}>{i18n.t('settings:optimization.lowEndTitle')}</span>
+        </label>
+        <p className="form-hint" style={{ marginLeft: '26px' }}>{i18n.t('settings:optimization.lowEndHint')}</p>
+      </div>
+
       {/* Hardware Acceleration Section */}
       <div className="settings-section" style={{ paddingTop: '8px' }}>
         <div className="section-header">
@@ -73,7 +95,7 @@ export function OptimizationTab() {
               <span className="genre-name" style={{ fontWeight: 600, fontSize: '0.95rem' }}>{i18n.t('settings:optimization.enableGpu')}</span>
             </label>
             <p className="form-hint" style={{ marginTop: '0.4rem', marginLeft: '26px', opacity: 0.8, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
-              {i18n.t('settings:optimization.enableGpuHint')} <em style={{ color: 'var(--accent-color, #00d4ff)' }}>{i18n.t('settings:optimization.requiresRestart')}</em>
+              {i18n.t('settings:optimization.enableGpuHint')} <em style={{ color: 'var(--accent-color, #ff8c00)' }}>{i18n.t('settings:optimization.requiresRestart')}</em>
             </p>
           </div>
         </div>

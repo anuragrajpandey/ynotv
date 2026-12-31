@@ -30,9 +30,9 @@
 
 .slg-tab-trigger:hover {
   background: rgba(26, 30, 44, 0.95);
-  border-color: rgba(0, 212, 255, 0.4);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
   padding-left: 8px;
-  box-shadow: -6px 0 20px rgba(0, 212, 255, 0.2);
+  box-shadow: -6px 0 20px color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
   color: #fff;
 }
 
@@ -43,9 +43,9 @@
 }
 
 .slg-tab-trigger.open {
-  background: rgba(0, 212, 255, 0.15);
-  border-color: rgba(0, 212, 255, 0.5);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 50%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .slg-tab-label {
@@ -58,7 +58,7 @@
 
 .slg-tab-count {
   writing-mode: horizontal-tb;
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   color: #000;
   font-size: 0.65rem;
   font-weight: 800;
@@ -192,7 +192,7 @@
 .slg-close-btn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  border-radius: 10px;
   color: rgba(255, 255, 255, 0.7);
   width: 28px;
   height: 28px;
@@ -244,9 +244,9 @@
 }
 
 .slg-league-pill.active {
-  background: rgba(0, 212, 255, 0.15);
-  border-color: rgba(0, 212, 255, 0.4);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .slg-league-pill-count {
@@ -267,7 +267,7 @@
 }
 
 .slg-body:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff)) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00)) transparent;
 }
 
 .slg-body::-webkit-scrollbar {
@@ -286,8 +286,8 @@
 
 .slg-body:hover::-webkit-scrollbar-thumb,
 .slg-body::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff));
-  box-shadow: 0 0 8px var(--accent-primary, rgba(0, 212, 255, 0.6));
+  background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00));
+  box-shadow: 0 0 8px var(--accent-primary, rgba(255, 140, 0, 0.6));
 }
 
 /* Empty State */
@@ -378,16 +378,16 @@
 }
 
 .slg-card-hover-search:hover {
-  background: rgba(0, 212, 255, 0.18);
-  border-color: rgba(0, 212, 255, 0.45);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 18%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 45%, transparent);
   color: #fff;
-  box-shadow: 0 0 8px rgba(0, 212, 255, 0.25);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent-primary, #ff8c00) 25%, transparent);
 }
 
 .slg-card-hover-search.active {
-  background: rgba(0, 212, 255, 0.15);
-  border-color: rgba(0, 212, 255, 0.4);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .slg-card-league {
@@ -447,10 +447,10 @@
 .slg-team-play-control:hover,
 .slg-team-play-control.menu-open {
   opacity: 1;
-  background: rgba(0, 212, 255, 0.15);
-  border-color: rgba(0, 212, 255, 0.4);
-  color: #00d4ff;
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.15);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
+  color: var(--accent-primary, #ff8c00);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
 }
 
 .slg-team-play-control.is-playing {
@@ -522,9 +522,9 @@
 
 .slg-team-unlinked-btn:hover {
   opacity: 1;
-  background: rgba(0, 212, 255, 0.15);
-  border-color: rgba(0, 212, 255, 0.35);
-  color: #00d4ff;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 35%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 /* Portaled Stream Dropdown Menu */
@@ -630,13 +630,13 @@
 }
 
 .slg-team-play-menu-item.search-item {
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   font-weight: 500;
 }
 
 .slg-team-play-menu-item.search-item:hover {
-  background: rgba(0, 212, 255, 0.12);
-  border-color: rgba(0, 212, 255, 0.3);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
 }
 
 .slg-menu-search-icon {
@@ -689,7 +689,7 @@
 
 .slg-team-score.winning {
   font-weight: 800;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .slg-spin {
@@ -738,7 +738,7 @@
   padding: 2px 4px;
   font-size: 0.75rem;
   line-height: 1;
-  border-radius: 3px;
+  border-radius: 10px;
   transition: all 0.12s ease;
 }
 
@@ -765,7 +765,7 @@
 }
 
 .slg-inline-streams-list:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff)) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00)) transparent;
 }
 
 .slg-inline-streams-list::-webkit-scrollbar {
@@ -784,8 +784,8 @@
 
 .slg-inline-streams-list:hover::-webkit-scrollbar-thumb,
 .slg-inline-streams-list::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff));
-  box-shadow: 0 0 8px var(--accent-primary, rgba(0, 212, 255, 0.6));
+  background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00));
+  box-shadow: 0 0 8px var(--accent-primary, rgba(255, 140, 0, 0.6));
 }
 
 .slg-stream-pill {
@@ -806,8 +806,8 @@
 }
 
 .slg-stream-pill:hover {
-  background: rgba(0, 212, 255, 0.12);
-  border-color: rgba(0, 212, 255, 0.35);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 35%, transparent);
   color: #fff;
 }
 

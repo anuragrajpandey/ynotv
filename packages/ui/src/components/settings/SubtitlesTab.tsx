@@ -790,12 +790,12 @@ export function SubtitlesTab({ initialSubTab, settings, onSettingsChange }: Subt
                           padding: '10px 14px',
                           borderRadius: '8px',
                           border: active
-                            ? '1px solid var(--accent-primary, #00d4ff)'
+                            ? '1px solid var(--accent-primary, #ff8c00)'
                             : '1px solid var(--surface-border, rgba(255, 255, 255, 0.1))',
                           backgroundColor: active
                             ? 'var(--accent-muted, rgba(0, 212, 255, 0.15))'
                             : 'var(--bg-tertiary, rgba(40, 40, 40, 0.6))',
-                          color: active ? 'var(--accent-primary, #00d4ff)' : 'var(--text-primary, #ffffff)',
+                          color: active ? 'var(--accent-primary, #ff8c00)' : 'var(--text-primary, #ffffff)',
                           cursor: 'pointer',
                           textAlign: 'left',
                           transition: 'all 0.2s ease',

@@ -8,7 +8,7 @@
 
 import { db } from '../../db';
 import type { StoredChannel } from '../../db';
-import type { SportsTeam } from '@ynotv/core';
+import type { SportsTeam } from '@elitestockstv/core';
 import { buildSearchQueryClauses, getSearchVariants, normalizeText } from '../../utils/searchNormalization';
 import type { LeagueAutoLinkConfig } from '../../stores/leagueAutoLinkConfigStore';
 

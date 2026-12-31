@@ -124,7 +124,7 @@ export function PlaylistsTab() {
           onClick={handleCreate}
           style={{
             padding: '8px 16px',
-            background: 'var(--accent-primary, #00d4ff)',
+            background: 'var(--accent-primary, #ff8c00)',
             color: '#000',
             border: 'none',
             borderRadius: '6px',

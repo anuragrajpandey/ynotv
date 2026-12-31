@@ -1,0 +1,39 @@
+// Styles of the lazily loaded screens. Imported up front so CSS order (and so
+// which theme rule wins) does not depend on which screen was opened first.
+// Only their JavaScript is deferred.
+import './components/settings/SettingsSidebar.css';
+import './components/settings/ChannelManager.css';
+import './components/settings/CategoryManager.css';
+import './components/settings/SourcesTab.css';
+import './components/settings/PlaybackTab.css';
+import './components/Modal.css';
+import './components/settings/AboutTab.css';
+import './components/settings/DefaultCategoryModal.css';
+import './components/settings/WidgetsTab.css';
+import './components/nuvio/NuvioPinModal.css';
+import './components/Settings.css';
+import './components/DvrDashboard.css';
+import './components/TVCalendarPage.css';
+import './components/CustomGroupManager.css';
+import './components/ShowNotificationsModal.css';
+import './components/ShowDetailsModal.css';
+import './components/settings/TVCalendarTab.css';
+import './components/PosterSizeSlider.css';
+import './components/stremio/StremioTopbar.css';
+import './components/stremio/StreamingServiceView.css';
+import './components/stremio/StremioHome.css';
+import './components/stremio/StremioHeroBanner.css';
+import './components/local/LocalDetail.css';
+import './components/local/LocalTab.css';
+import './components/stremio/StremioLibrary.css';
+import './components/stremio/StremioCalendar.css';
+import './components/stremio/StremioDetail.css';
+import './components/stremio/StremioPersonDetail.css';
+import './components/stremio/AddonManagerPanel.css';
+import './components/stremio/StremioAccountModal.css';
+import './components/stremio/StremioHoverCard.css';
+import './components/stremio/StremioPage.css';
+import './components/nuvio/NuvioPersonDetail.css';
+import './components/nuvio/NuvioSearchPage.css';
+import './components/nuvio/NuvioCloudLibrary.css';
+import './components/nuvio/NuvioPage.css';

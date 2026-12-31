@@ -70,7 +70,7 @@
     font-size: 0.9rem;
     opacity: 0.5;
     padding: 2px 4px;
-    border-radius: 4px;
+    border-radius: 10px;
     transition: opacity 0.2s;
     line-height: 1;
     display: inline-flex;
@@ -94,7 +94,7 @@
     flex: 1;
     padding: var(--modal-input-padding, 6px 10px);
     border-radius: var(--modal-input-radius, 6px);
-    border: 1px solid var(--modal-input-border-color, var(--accent-primary, #00d4ff));
+    border: 1px solid var(--modal-input-border-color, var(--accent-primary, #ff8c00));
     background: var(--modal-input-bg, rgba(0, 0, 0, 0.3));
     color: var(--modal-input-color, var(--text-primary, #fff));
     font-size: 1rem;
@@ -106,13 +106,13 @@
 
 .cgm-rename-input:focus {
     background: var(--modal-input-focus-bg, var(--modal-input-bg, rgba(0, 0, 0, 0.3)));
-    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #00d4ff));
+    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #ff8c00));
     box-shadow: var(--modal-input-focus-shadow, none);
     outline: none;
 }
 
 .cgm-rename-ok {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
     border: none;
     border-radius: 6px;
@@ -124,7 +124,7 @@
 
 /* Drag-over highlight */
 .group-channel-item[data-dragover="true"] {
-    border-top: 2px solid var(--accent-primary, #00d4ff);
+    border-top: 2px solid var(--accent-primary, #ff8c00);
 }
 
 .group-channel-item[data-dragging="true"] {
@@ -139,7 +139,7 @@
     font-size: 1.3rem;
     cursor: pointer;
     padding: 4px 8px;
-    border-radius: 6px;
+    border-radius: 10px;
     transition: all 0.2s;
     line-height: 1;
 }
@@ -182,7 +182,7 @@
 }
 
 .cgm-badge {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
     font-size: 0.75rem;
     font-weight: 700;
@@ -221,10 +221,10 @@
     left: 8px;
     right: 8px;
     height: 2px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border-radius: 1px;
     pointer-events: none;
-    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
 }
 
 .group-channel-item.drop-above::before {
@@ -320,7 +320,7 @@
 
 .cgm-display-source-label input[type="checkbox"] {
     cursor: pointer;
-    accent-color: var(--accent-primary, #00d4ff);
+    accent-color: var(--accent-primary, #ff8c00);
 }
 
 .cgm-item-actions {
@@ -341,7 +341,7 @@
     cursor: pointer;
     width: 22px;
     height: 22px;
-    border-radius: 4px;
+    border-radius: 10px;
     transition: all 0.15s ease;
     align-items: center;
     justify-content: center;
@@ -355,8 +355,8 @@
 
 .cgm-order-btn:hover:not(:disabled) {
     background: var(--surface-hover, rgba(255, 255, 255, 0.12));
-    border-color: var(--accent-primary, #00d4ff);
-    color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .cgm-order-btn:disabled {
@@ -375,7 +375,7 @@
     padding: 0;
     width: 22px;
     height: 22px;
-    border-radius: 4px;
+    border-radius: 10px;
     transition: background 0.15s;
     flex-shrink: 0;
     line-height: 1;
@@ -421,7 +421,7 @@
 }
 
 .search-bar input:focus {
-    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #00d4ff));
+    border-color: var(--modal-input-focus-border-color, var(--accent-primary, #ff8c00));
     background: var(--modal-input-focus-bg, var(--modal-input-bg, rgba(255, 255, 255, 0.06)));
     box-shadow: var(--modal-input-focus-shadow, none);
 }
@@ -498,12 +498,12 @@
 }
 
 .channel-node.in-group {
-    color: var(--accent-primary, #00d4ff);
-    background: rgba(0, 212, 255, 0.05);
+    color: var(--accent-primary, #ff8c00);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 5%, transparent);
 }
 
 .channel-node.in-group:hover {
-    background: rgba(0, 212, 255, 0.1);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent);
 }
 
 .cgm-check {
@@ -515,7 +515,7 @@
 }
 
 .in-group .cgm-check {
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .channel-node-logo {
@@ -566,21 +566,21 @@
 
 .close-done-btn {
     padding: 8px 24px;
-    border-radius: 7px;
+    border-radius: 10px;
     border: none;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
     font-weight: 600;
     font-size: 0.9rem;
     cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 0 4px 12px rgba(0, 212, 255, 0.25);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-primary, #ff8c00) 25%, transparent);
 }
 
 .close-done-btn:hover {
     filter: brightness(1.1);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(0, 212, 255, 0.4);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
 }
 
 /* ── Themed Scrollbar ── */
@@ -589,7 +589,7 @@
 .selector-content,
 .tree-root {
     scrollbar-width: thin;
-    scrollbar-color: var(--accent-primary, #00d4ff) transparent;
+    scrollbar-color: var(--accent-primary, #ff8c00) transparent;
 }
 
 .custom-group-manager-modal *::-webkit-scrollbar,
@@ -612,9 +612,9 @@
 .channel-list-container::-webkit-scrollbar-thumb,
 .selector-content::-webkit-scrollbar-thumb,
 .tree-root::-webkit-scrollbar-thumb {
-    background: rgba(0, 212, 255, 0.45);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 45%, transparent);
     border-radius: 4px;
-    box-shadow: 0 0 6px rgba(0, 212, 255, 0.35);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 35%, transparent);
     transition: all 0.15s ease;
 }
 
@@ -622,6 +622,6 @@
 .channel-list-container::-webkit-scrollbar-thumb:hover,
 .selector-content::-webkit-scrollbar-thumb:hover,
 .tree-root::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-primary, #00d4ff);
-    box-shadow: 0 0 10px rgba(0, 212, 255, 0.7);
+    background: var(--accent-primary, #ff8c00);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary, #ff8c00) 70%, transparent);
 }

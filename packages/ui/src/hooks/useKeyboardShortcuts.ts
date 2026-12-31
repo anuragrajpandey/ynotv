@@ -274,7 +274,7 @@ export function useKeyboardShortcuts(options: UseKeyboardShortcutsOptions): void
                 }
                 try {
                     if (await Bridge.isFullscreen()) {
-                        await Bridge.toggleFullscreen();
+                        await handleToggleFullscreen();
                         return;
                     }
                 } catch (err) {

@@ -10,7 +10,7 @@ import { useSourceVersion } from '../contexts/SourceVersionContext';
 import { applyFilterWordsDetailed } from './useFilterWords';
 import { useCategorySortOrder } from '../stores/uiStore';
 import { useSettingsStore } from '../stores/settingsStore';
-import type { Source } from '@ynotv/core';
+import type { Source } from '@elitestockstv/core';
 import { buildSearchQueryClauses, getSearchVariants } from '../utils/searchNormalization';
 // Hook to get enabled source IDs (for filtering data from disabled sources)
 // Returns null during loading to avoid hiding all data

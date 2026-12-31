@@ -10,7 +10,7 @@
  * - Stream URLs: http://server/live/username/password/stream_id.ts
  */
 
-import type { Channel, Category, Movie, Series, Season } from '@ynotv/core';
+import type { Channel, Category, Movie, Series, Season } from '@elitestockstv/core';
 import { fetch as tauriFetch } from '@tauri-apps/plugin-http';
 import { parseXmltv, type XmltvProgram } from './xmltv-parser';
 

@@ -1447,7 +1447,7 @@ export function EpgEditorModal({ channel: initialChannel, sourceId, sourceName, 
                     <div style={{
                       height: '100%',
                       width: `${(automatchProgress.matched / automatchProgress.total) * 100}%`,
-                      background: 'var(--accent-primary, #00d4ff)',
+                      background: 'var(--accent-primary, #ff8c00)',
                       borderRadius: 3,
                       transition: 'width 0.2s ease-out',
                     }} />

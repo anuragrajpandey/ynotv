@@ -30,11 +30,11 @@
 
 /* Light up when hovering over the container (e.g. cursor inside the app/Sports section) */
 .sports-hub:hover ::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .sports-hub ::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
   filter: brightness(1.2);
 }
 
@@ -49,7 +49,7 @@
 }
 
 .sports-hub:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 /* Sidebar */
@@ -138,7 +138,7 @@
   border: none;
   background: var(--bg-hover, #2a2a2a);
   color: var(--text-primary, #fff);
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;

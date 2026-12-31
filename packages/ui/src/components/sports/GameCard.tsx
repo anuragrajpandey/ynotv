@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef, memo } from 'react';
 import { createPortal } from 'react-dom';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import { formatEventTime } from '../../services/sports';
 import { db } from '../../db';
 import type { StoredChannel, TeamChannelLink } from '../../db';

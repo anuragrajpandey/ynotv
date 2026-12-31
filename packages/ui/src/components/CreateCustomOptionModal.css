@@ -32,7 +32,7 @@
 
 .cco-tab-btn.active {
     background: var(--surface-hover, rgba(65, 65, 65, 0.9));
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 

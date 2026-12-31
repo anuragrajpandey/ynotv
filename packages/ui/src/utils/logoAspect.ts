@@ -13,7 +13,7 @@ import { LRUCache } from './lru-cache';
 
 export type AspectVerdict = 'wide' | 'square';
 
-const STORAGE_KEY = 'ynotv.logo-aspect.v1';
+const STORAGE_KEY = 'elitestocks.logo-aspect.v1';
 const MAX_PERSISTED = 10000;
 const MAX_CONCURRENT_FETCHES = 8;
 

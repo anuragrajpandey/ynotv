@@ -551,10 +551,10 @@ export function LiveTVTab({
                       <div style={{
                         padding: '8px 12px',
                         background: epgDarkenCurrent
-                          ? 'color-mix(in srgb, var(--accent-primary, #00d4ff) 25%, var(--bg-tertiary))'
-                          : 'color-mix(in srgb, var(--accent-primary, #00d4ff) 8%, transparent)',
+                          ? 'color-mix(in srgb, var(--accent-primary, #ff8c00) 25%, var(--bg-tertiary))'
+                          : 'color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent)',
                         borderRadius: '4px',
-                        borderLeft: '3px solid var(--accent-primary, #00d4ff)',
+                        borderLeft: '3px solid var(--accent-primary, #ff8c00)',
                         flex: 1,
                         fontSize: '0.8rem'
                       }}>
@@ -812,7 +812,7 @@ export function LiveTVTab({
                     </span>
                   </div>
                   <p className="form-hint" style={{ marginTop: '0.5rem' }}>
-                    {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${epgTitleFontSize}px`, color: '#00d4ff' }}>{i18n.t('settings:livetv.programTitleExample')}</span>
+                    {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${epgTitleFontSize}px`, color: '#ff8c00' }}>{i18n.t('settings:livetv.programTitleExample')}</span>
                   </p>
                 </div>
 
@@ -833,7 +833,7 @@ export function LiveTVTab({
                     </span>
                   </div>
                   <p className="form-hint" style={{ marginTop: '0.5rem' }}>
-                    {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${epgBodyFontSize}px`, color: '#00d4ff' }}>{i18n.t('settings:livetv.programDescExample')}</span>
+                    {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${epgBodyFontSize}px`, color: '#ff8c00' }}>{i18n.t('settings:livetv.programDescExample')}</span>
                   </p>
                 </div>
 
@@ -938,7 +938,7 @@ export function LiveTVTab({
                     />
                     <span style={{
                       position: 'absolute', cursor: 'pointer', inset: 0,
-                      backgroundColor: transparentGuideHideHeader ? 'var(--accent-primary, #00d4ff)' : 'var(--surface-color)',
+                      backgroundColor: transparentGuideHideHeader ? 'var(--accent-primary, #ff8c00)' : 'var(--surface-color)',
                       borderRadius: '24px',
                       transition: 'background-color 0.2s',
                     }}>
@@ -966,7 +966,7 @@ export function LiveTVTab({
                     />
                     <span style={{
                       position: 'absolute', cursor: 'pointer', inset: 0,
-                      backgroundColor: transparentGuideOnZap ? 'var(--accent-primary, #00d4ff)' : 'var(--surface-color)',
+                      backgroundColor: transparentGuideOnZap ? 'var(--accent-primary, #ff8c00)' : 'var(--surface-color)',
                       borderRadius: '24px',
                       transition: 'background-color 0.2s',
                     }}>
@@ -1069,7 +1069,7 @@ export function LiveTVTab({
                 </span>
               </div>
               <p className="form-hint" style={{ marginTop: '0.5rem' }}>
-                {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${channelFontSize}px`, color: '#00d4ff' }}>{i18n.t('settings:livetv.channelNameExample')}</span>
+                {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${channelFontSize}px`, color: '#ff8c00' }}>{i18n.t('settings:livetv.channelNameExample')}</span>
               </p>
             </div>
 
@@ -1090,7 +1090,7 @@ export function LiveTVTab({
                 </span>
               </div>
               <p className="form-hint" style={{ marginTop: '0.5rem' }}>
-                {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${categoryFontSize}px`, color: '#00d4ff' }}>{i18n.t('settings:livetv.categoryNameExample')}</span>
+                {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${categoryFontSize}px`, color: '#ff8c00' }}>{i18n.t('settings:livetv.categoryNameExample')}</span>
               </p>
             </div>
 
@@ -1112,7 +1112,7 @@ export function LiveTVTab({
                   </span>
                 </div>
                 <p className="form-hint" style={{ marginTop: '0.5rem' }}>
-                  {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${sourceFontSize}px`, color: '#00d4ff', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{i18n.t('settings:livetv.sourceNameExample')}</span>
+                  {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${sourceFontSize}px`, color: '#ff8c00', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{i18n.t('settings:livetv.sourceNameExample')}</span>
                 </p>
               </div>
             )}
@@ -1134,7 +1134,7 @@ export function LiveTVTab({
                 </span>
               </div>
               <p className="form-hint" style={{ marginTop: '0.5rem' }}>
-                {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${epgProgramFontSize}px`, color: '#00d4ff' }}>{i18n.t('settings:livetv.programNameExample')}</span>
+                {i18n.t('settings:livetv.previewLabel')}: <span style={{ fontSize: `${epgProgramFontSize}px`, color: '#ff8c00' }}>{i18n.t('settings:livetv.programNameExample')}</span>
               </p>
             </div>
 

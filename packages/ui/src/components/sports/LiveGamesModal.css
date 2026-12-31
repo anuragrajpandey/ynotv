@@ -55,7 +55,7 @@
 }
 
 .lgm-count {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   color: #000;
   font-size: 0.72rem;
   font-weight: 800;
@@ -106,9 +106,9 @@
 }
 
 .lgm-league-pill.active {
-  background: rgba(0, 212, 255, 0.16);
-  border-color: rgba(0, 212, 255, 0.45);
-  color: var(--accent-primary, #00d4ff);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 45%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .lgm-league-pill-count {

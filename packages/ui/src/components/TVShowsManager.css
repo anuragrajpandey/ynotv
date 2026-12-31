@@ -203,7 +203,7 @@
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   color: rgba(255, 255, 255, 0.5);
   cursor: pointer;
   display: flex;
@@ -544,7 +544,7 @@
   padding: 0;
   background: rgba(0, 0, 0, 0.6);
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   color: white;
   cursor: pointer;
   display: flex;

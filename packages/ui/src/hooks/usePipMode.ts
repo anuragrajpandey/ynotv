@@ -28,7 +28,7 @@ const PIP_MIN_H = 203;
 const MAIN_MIN_W = 400;
 const MAIN_MIN_H = 300;
 const AUTO_HIDE_MS = 1000;
-const STORAGE_KEY = 'ynotv_pip_state';
+const STORAGE_KEY = 'elitestocks_pip_state';
 
 function loadPipState(): PipSavedState {
   try {

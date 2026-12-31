@@ -1,6 +1,6 @@
 import { StoredChannel } from '../db';
 
-const RECENT_CHANNELS_KEY = 'ynotv_recent_channels';
+const RECENT_CHANNELS_KEY = 'elitestocks_recent_channels';
 const MAX_RECENT_CHANNELS = 10;
 
 export interface RecentChannelEntry {

@@ -9,7 +9,7 @@ import {
     type PlaylistIndividualChannel
 } from '../db';
 import i18n, { translateNativeError } from '../i18n';
-import type { Source } from '@ynotv/core';
+import type { Source } from '@elitestockstv/core';
 import type { AppSettings } from '../types/app';
 import { Bridge } from '../services/tauri-bridge';
 import { normalizeBoolean } from './db-helpers';
@@ -605,9 +605,9 @@ async function buildExportData(): Promise<ExportData> {
 
         // 15. Get UI Layout and Widget Preferences from localStorage
         const uiLayoutKeys = [
-            'ynotv:pinnedCategories',
-            'ynotv:expandedSources',
-            'ynotv:expandedPlaylists',
+            'elitestocks:pinnedCategories',
+            'elitestocks:expandedSources',
+            'elitestocks:expandedPlaylists',
             'widgetOrder',
             'customGroupWidgetIds',
             'sportsOverlayWidget',
@@ -679,7 +679,7 @@ async function buildExportData(): Promise<ExportData> {
 export async function exportAllData(): Promise<{ success: boolean; filePath?: string; error?: string }> {
     try {
         const exportData = await buildExportData();
-        const fileName = `ynotv-backup-${new Date().toISOString().split('T')[0]}.json`;
+        const fileName = `elitestocks-backup-${new Date().toISOString().split('T')[0]}.json`;
         // Use Bridge for save dialog
         const result = await Bridge.saveJsonFile(JSON.stringify(exportData, null, 2), fileName);
 

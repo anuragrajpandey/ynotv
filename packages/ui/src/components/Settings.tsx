@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import type { Source } from '@ynotv/core';
+import type { Source } from '@elitestockstv/core';
 import { useEpgView, useSetEpgView, useSetEpgVisibleHours, useSetEpgClockFormat, useSetEpgShowDate, useUIStore, useIncludeAllChannelsToPlaylist, useSetIncludeAllChannelsToPlaylist, useEpgThreeColumn, useSetEpgThreeColumn } from '../stores/uiStore';
 import { SettingsSidebar, SETTINGS_TAB_LABEL_KEYS, type SettingsTabId } from './settings/SettingsSidebar';
 import { searchSettings, type SettingsSearchResult } from './settings/SettingsSearchIndex';
@@ -7,12 +7,10 @@ import { SourcesTab } from './settings/SourcesTab';
 import { SecurityTab } from './settings/SecurityTab';
 import { DebugTab } from './settings/DebugTab';
 import { ShortcutsTab } from './settings/ShortcutsTab';
-import { ControllersTab } from './settings/ControllersTab';
 import { ImportExportTab } from './settings/ImportExportTab';
 import { UITab } from './settings/UITab';
 import { ThemeTab } from './settings/ThemeTab';
 import { OptimizationTab } from './settings/OptimizationTab';
-import { StartupTab, type SavedLayoutState } from './settings/StartupTab';
 import { NavigationTab } from './settings/NavigationTab';
 import { PlaybackTab } from './settings/PlaybackTab';
 import { CacheTab } from './settings/CacheTab';
@@ -493,10 +491,6 @@ export function Settings({
   const [sourceFontSize, setSourceFontSize] = useState(12);
 
   // Startup settings state
-  const [rememberLastChannels, setRememberLastChannels] = useState(false);
-  const [reopenLastOnStartup, setReopenLastOnStartup] = useState(false);
-  const [savedLayoutState, setSavedLayoutState] = useState<SavedLayoutState | null>(null);
-  const [startupView, setStartupView] = useState<'none' | 'guide' | 'movies' | 'series' | 'dvr' | 'sports' | 'calendar' | 'stremio' | 'nuvio'>('none');
   const navHiddenTabs = useUIStore((s) => s.navHiddenTabs);
   const navHiddenTabsStore = useUIStore((s) => s.setNavHiddenTabs);
   const epgHiddenButtons = useUIStore((s) => s.epgHiddenButtons);
@@ -849,9 +843,9 @@ export function Settings({
         }
       }
     };
-    window.addEventListener('ynotv:category-settings-changed', handleCategorySettingsChange);
+    window.addEventListener('elitestocks:category-settings-changed', handleCategorySettingsChange);
     return () => {
-      window.removeEventListener('ynotv:category-settings-changed', handleCategorySettingsChange);
+      window.removeEventListener('elitestocks:category-settings-changed', handleCategorySettingsChange);
     };
   }, []);
 
@@ -877,9 +871,9 @@ export function Settings({
         }
       }
     };
-    window.addEventListener('ynotv:vod-navigation-settings-changed', handleVodNavSettingsChange);
+    window.addEventListener('elitestocks:vod-navigation-settings-changed', handleVodNavSettingsChange);
     return () => {
-      window.removeEventListener('ynotv:vod-navigation-settings-changed', handleVodNavSettingsChange);
+      window.removeEventListener('elitestocks:vod-navigation-settings-changed', handleVodNavSettingsChange);
     };
   }, []);
 
@@ -891,9 +885,9 @@ export function Settings({
         setTransparentGuideHeight(customEvent.detail.height);
       }
     };
-    window.addEventListener('ynotv:transparent-guide-height-changed', handleTransparentGuideHeightChangeCustom);
+    window.addEventListener('elitestocks:transparent-guide-height-changed', handleTransparentGuideHeightChangeCustom);
     return () => {
-      window.removeEventListener('ynotv:transparent-guide-height-changed', handleTransparentGuideHeightChangeCustom);
+      window.removeEventListener('elitestocks:transparent-guide-height-changed', handleTransparentGuideHeightChangeCustom);
     };
   }, []);
 
@@ -970,10 +964,6 @@ export function Settings({
         startupHeight?: number;
         dontSaveWindowSizeOnClose?: boolean;
         minimizeToTray?: boolean;
-        rememberLastChannels?: boolean;
-        reopenLastOnStartup?: boolean;
-        savedLayoutState?: SavedLayoutState;
-        startupView?: 'none' | 'guide' | 'movies' | 'series' | 'dvr' | 'sports' | 'calendar' | 'stremio' | 'nuvio';
         mpvParams?: string;
         mpvHwdecEnabled?: boolean;
         timeshiftEnabled?: boolean;
@@ -1202,10 +1192,6 @@ export function Settings({
       // (settings store), which already applied them at boot/hydration.
 
       // Load startup settings
-      setRememberLastChannels(settings.rememberLastChannels ?? false);
-      setReopenLastOnStartup(settings.reopenLastOnStartup ?? false);
-      setSavedLayoutState(settings.savedLayoutState ?? null);
-      setStartupView(settings.startupView ?? 'none');
       navHiddenTabsStore(settings.navHiddenTabs ?? []);
       epgHiddenButtonsStore(settings.epgHiddenButtons ?? []);
 
@@ -1482,7 +1468,7 @@ export function Settings({
   };
 
   // The retry toggles go through the zustand store's setRetrySettings so the
-  // store, the persisted settings, and the legacy ynotv:retry-settings-changed
+  // store, the persisted settings, and the legacy elitestocks:retry-settings-changed
   // event all agree. Previously these wrote to the DB + dispatched the event
   // from local React state only — the store never saw the change, so at boot
   // (before async hydration) usePlayback read the store's seed defaults and a
@@ -1533,7 +1519,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ vodAutoPlayNextEpisode: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { vodAutoPlayNextEpisode: enabled }
     }));
     if (onVodAutoPlayNextEpisodeChange) {
@@ -1546,7 +1532,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ vodShowSourceBadge: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { vodShowSourceBadge: enabled }
     }));
     if (onVodShowSourceBadgeChange) {
@@ -1559,7 +1545,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ blurUnwatchedEpisodes: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { blurUnwatchedEpisodes: enabled }
     }));
     if (onBlurUnwatchedEpisodesChange) {
@@ -1572,7 +1558,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ useScrollwheelSeek: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { useScrollwheelSeek: enabled }
     }));
     if (onUseScrollwheelSeekChange) {
@@ -1585,7 +1571,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ useScrollwheelSeekInvert: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:vod-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:vod-settings-changed', {
       detail: { useScrollwheelSeekInvert: enabled }
     }));
     if (onUseScrollwheelSeekInvertChange) {
@@ -1598,7 +1584,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ failoverGroupShowSource: enabled });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:livetv-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:livetv-settings-changed', {
       detail: { failoverGroupShowSource: enabled }
     }));
     if (onFailoverGroupShowSourceChange) {
@@ -2369,7 +2355,7 @@ export function Settings({
     if (window.storage) {
       window.storage.debouncedUpdateSettings({ skipIntroTimerSeconds: seconds });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:skip-intro-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:skip-intro-settings-changed', {
       detail: { skipIntroTimerSeconds: seconds }
     }));
   };
@@ -2379,7 +2365,7 @@ export function Settings({
     if (window.storage) {
       await window.storage.updateSettings({ skipIntroAutoSkip: auto });
     }
-    window.dispatchEvent(new CustomEvent('ynotv:skip-intro-settings-changed', {
+    window.dispatchEvent(new CustomEvent('elitestocks:skip-intro-settings-changed', {
       detail: { skipIntroAutoSkip: auto }
     }));
   };
@@ -2572,48 +2558,6 @@ export function Settings({
     useSettingsStore.getState().setAllowLanSources(enabled);
   };
 
-  const handleRememberLastChannelsChange = async (value: boolean) => {
-    setRememberLastChannels(value);
-
-    // Automatically turn off Reopen when Remember is turned off
-    let updatePayload: any = { rememberLastChannels: value };
-    if (!value) {
-      setReopenLastOnStartup(false);
-      updatePayload.reopenLastOnStartup = false;
-    }
-
-    if (window.storage) {
-      await window.storage.updateSettings(updatePayload);
-    }
-  };
-
-  const handleReopenLastOnStartupChange = async (value: boolean) => {
-    setReopenLastOnStartup(value);
-    if (window.storage) {
-      await window.storage.updateSettings({ reopenLastOnStartup: value });
-    }
-  };
-
-  const handleNavHiddenTabsChange = async (tabs: string[]) => {
-    navHiddenTabsStore(tabs);
-    if (window.storage) {
-      await window.storage.updateSettings({ navHiddenTabs: tabs });
-    }
-  };
-
-  const handleEpgHiddenButtonsChange = async (buttons: string[]) => {
-    epgHiddenButtonsStore(buttons);
-    if (window.storage) {
-      await window.storage.updateSettings({ epgHiddenButtons: buttons });
-    }
-  };
-
-  const handleStartupViewChange = async (value: 'none' | 'guide' | 'movies' | 'series' | 'dvr' | 'sports' | 'calendar' | 'stremio' | 'nuvio') => {
-    setStartupView(value);
-    if (window.storage) {
-      await window.storage.updateSettings({ startupView: value });
-    }
-  };
 
   const handleIncludeSourceInSearchChange = async (value: boolean) => {
     setIncludeSourceInSearch(value);
@@ -2652,13 +2596,27 @@ export function Settings({
   };
 
   // Streaming-catalog setters persist through the store and dispatch
-  // `ynotv:streaming-catalogs-changed` for any remaining listeners.
+  // `elitestocks:streaming-catalogs-changed` for any remaining listeners.
   const handleStreamingCatalogsEnabledChange = (enabled: boolean) => {
     setStreamingCatalogsEnabled(enabled);
   };
 
   const handleStreamingNuvioCatalogsEnabledChange = (enabled: boolean) => {
     setStreamingNuvioCatalogsEnabled(enabled);
+  };
+
+  const handleNavHiddenTabsChange = async (value: string[]) => {
+    navHiddenTabsStore(value);
+    if (window.storage) {
+      await window.storage.updateSettings({ navHiddenTabs: value });
+    }
+  };
+
+  const handleEpgHiddenButtonsChange = async (value: string[]) => {
+    epgHiddenButtonsStore(value);
+    if (window.storage) {
+      await window.storage.updateSettings({ epgHiddenButtons: value });
+    }
   };
 
   const handleEnabledStreamingServicesChange = (services: string[]) => {
@@ -2882,25 +2840,13 @@ export function Settings({
       case 'theme':
         return (
           <ThemeTab
-            theme={theme || 'dark-cyan'}
+            theme={theme || 'dark-orange'}
             onThemeChange={onThemeChange || (() => { })}
             customThemeConfig={customThemeConfig}
             onCustomThemeConfigChange={onCustomThemeConfigChange || (() => { })}
             oledBlack={oledBlack}
             setOledBlack={setOledBlack}
             modernUiEnabled={uiSettings.modernUiEnabled}
-          />
-        );
-      case 'startup':
-        return (
-          <StartupTab
-            rememberLastChannels={rememberLastChannels}
-            reopenLastOnStartup={reopenLastOnStartup}
-            savedLayoutState={savedLayoutState}
-            startupView={startupView}
-            onRememberLastChannelsChange={handleRememberLastChannelsChange}
-            onReopenLastOnStartupChange={handleReopenLastOnStartupChange}
-            onStartupViewChange={handleStartupViewChange}
           />
         );
       case 'playback':
@@ -3155,8 +3101,6 @@ export function Settings({
         return <ScrobblingTab />;
       case 'simkl':
         return <SimklTab />;
-      case 'controllers':
-        return <ControllersTab />;
       default:
         return null;
     }

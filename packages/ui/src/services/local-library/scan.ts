@@ -40,7 +40,7 @@ export function hashPath(path: string): string {
 // matches are cached — a failed or low-confidence lookup is never stored, so
 // "Rescan Missing" can genuinely retry.
 
-const TMDB_MATCH_CACHE_KEY = 'ynotv.local.cache.tmdbMatch.v1';
+const TMDB_MATCH_CACHE_KEY = 'elitestocks.local.cache.tmdbMatch.v1';
 const TMDB_MATCH_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
 const tmdbMatchMemory = new Map<string, TmdbLookup>();

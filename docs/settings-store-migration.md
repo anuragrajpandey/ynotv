@@ -90,7 +90,7 @@ All phases below assume Option A.
   localStorage for synchronous hydration. No new helper was needed:
   `window.storage.updateSettings` *is* the public queue surface.
 - [x] Setters are: optimistic `set({...})` + queued persist + (where today)
-  DOM write + event dispatch (`ynotv:catchup-settings-changed` etc.).
+  DOM write + event dispatch (`elitestocks:catchup-settings-changed` etc.).
 - [x] The localStorage mirror is centralized in `Bridge.updateSettings`; the
   redundant per-setter mirror writes from the old hook were dropped.
 - [x] The `settingsWriteStamps` guard (moved into the store as
@@ -270,7 +270,7 @@ settings-cache helper, which wraps `getSettings` by design).
   `collapseSourceCategoriesOnStartup` in the store. `CategoryStrip` and
   `VerticalSidebar` read selectors/`getState()`; Settings.tsx and CategoryStrip
   write through `setCategorySettings` (which persists + dispatches the legacy
-  `ynotv:category-settings-changed` event so Settings' local-state listener
+  `elitestocks:category-settings-changed` event so Settings' local-state listener
   stays in sync). `Settings`/`LiveTVTab` keep their editor-local copies for the
   form UI per the Tier-3 editor rule.
 

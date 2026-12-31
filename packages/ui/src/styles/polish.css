@@ -1,0 +1,49 @@
+/* App-wide finishing touches. Cheap to render: no blur, shadows or looping animation. */
+
+:where(button, [role='button'], input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--accent-primary, #ff8c00);
+  outline-offset: 2px;
+}
+
+/* Motion. :where() has no specificity, so a component's own transition wins.
+   `scale` and `translate` are used so existing transforms are left alone. */
+:where(button, [role='button']) {
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+    opacity 0.18s ease, scale 0.12s ease;
+}
+
+:where(button, [role='button']):active:not(:disabled) {
+  scale: 0.96;
+}
+
+@keyframes polish-rise {
+  from { opacity: 0; translate: 0 14px; }
+}
+
+@keyframes polish-fade {
+  from { opacity: 0; }
+}
+
+@keyframes polish-pop {
+  from { opacity: 0; scale: 0.96; }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 0, 0.35) transparent;
+}
+
+[data-theme] ::selection {
+  background: rgba(255, 140, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

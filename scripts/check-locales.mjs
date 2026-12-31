@@ -3,7 +3,7 @@
 // 1. Every locale file must have a matching entry in SUPPORTED_LOCALES (and vice versa).
 // 2. All locale files must have the same set of flattened keys as en.json (the source of truth).
 //
-// Runs as part of `pnpm --filter @ynotv/ui typecheck`.
+// Runs as part of `pnpm --filter @elitestockstv/ui typecheck`.
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

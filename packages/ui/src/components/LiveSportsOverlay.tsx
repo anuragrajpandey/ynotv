@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useLayoutEffect, useMemo, memo } from 'react';
 import i18n from '../i18n';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import { useSportsPolling } from '../hooks/useSportsPolling';
 import { useSportsSettingsStore } from '../stores/sportsSettingsStore';
 import { GameDetail } from './sports/GameDetail';

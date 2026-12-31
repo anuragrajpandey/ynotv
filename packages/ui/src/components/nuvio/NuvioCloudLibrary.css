@@ -31,9 +31,9 @@
 }
 
 .nuvio-library-view-tab.active {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   color: #000;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-primary, #00d4ff) 30%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
 }
 
 .nuvio-cloud {
@@ -78,10 +78,10 @@
 }
 
 .nuvio-cloud-chip.active {
-  background: var(--accent-primary, #00d4ff);
-  border-color: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
+  border-color: var(--accent-primary, #ff8c00);
   color: #000;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary, #00d4ff) 30%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
 }
 
 .nuvio-cloud-chip-separator {
@@ -97,7 +97,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.7);
@@ -161,7 +161,7 @@
 }
 
 .nuvio-cloud-search:focus {
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
   background: rgba(0, 0, 0, 0.4);
 }
 
@@ -277,10 +277,10 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   color: #000;
   flex-shrink: 0;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-primary, #00d4ff) 35%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-primary, #ff8c00) 35%, transparent);
 }
 
 .nuvio-cloud-row-play svg {
@@ -298,7 +298,7 @@
 
 .nuvio-cloud-progress-fill {
   height: 100%;
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   border-radius: 2px;
   transition: width 0.3s ease;
 }
@@ -322,7 +322,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.7);
@@ -379,13 +379,13 @@
 
 .nuvio-cloud-file-row:hover {
   background: rgba(255, 255, 255, 0.07);
-  border-color: var(--accent-primary, #00d4ff);
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .nuvio-cloud-file-icon {
   width: 17px;
   height: 17px;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   flex-shrink: 0;
 }
 
@@ -409,7 +409,7 @@
 .nuvio-cloud-file-play {
   width: 14px;
   height: 14px;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   flex-shrink: 0;
 }
 

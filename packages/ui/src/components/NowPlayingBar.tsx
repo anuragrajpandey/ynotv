@@ -10,7 +10,7 @@ import { FavoriteButton } from './FavoriteButton';
 import { useSettingsStore } from '../stores/settingsStore';
 import { MetadataBadge } from './MetadataBadge';
 import { scheduleRecording, getDvrSettings, updatePlayingStream, detectScheduleConflicts, db, type DvrSchedule } from '../db';
-import { StalkerClient } from '@ynotv/local-adapter';
+import { StalkerClient } from '@elitestockstv/local-adapter';
 import { useModal } from './Modal';
 import { type AspectRatioMode, getAspectRatioLabel, Bridge } from '../services/tauri-bridge';
 import { SourcePickerModal } from './SourcePickerModal';
@@ -1058,8 +1058,8 @@ export function NowPlayingBar({
                       minWidth: '32px',
                       height: '28px',
                       borderRadius: '4px',
-                      border: hdrTonemapToSdr ? '1px solid var(--accent-color, #00d4ff)' : '1px solid rgba(255, 255, 255, 0.2)',
-                      color: hdrTonemapToSdr ? 'var(--accent-color, #00d4ff)' : 'rgba(255, 255, 255, 0.7)',
+                      border: hdrTonemapToSdr ? '1px solid var(--accent-color, #ff8c00)' : '1px solid rgba(255, 255, 255, 0.2)',
+                      color: hdrTonemapToSdr ? 'var(--accent-color, #ff8c00)' : 'rgba(255, 255, 255, 0.7)',
                       background: hdrTonemapToSdr ? 'rgba(0, 212, 255, 0.15)' : 'transparent',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -1458,8 +1458,8 @@ export function NowPlayingBar({
                       minWidth: '32px',
                       height: '28px',
                       borderRadius: '4px',
-                      border: hdrTonemapToSdr ? '1px solid var(--accent-color, #00d4ff)' : '1px solid rgba(255, 255, 255, 0.2)',
-                      color: hdrTonemapToSdr ? 'var(--accent-color, #00d4ff)' : 'rgba(255, 255, 255, 0.7)',
+                      border: hdrTonemapToSdr ? '1px solid var(--accent-color, #ff8c00)' : '1px solid rgba(255, 255, 255, 0.2)',
+                      color: hdrTonemapToSdr ? 'var(--accent-color, #ff8c00)' : 'rgba(255, 255, 255, 0.7)',
                       background: hdrTonemapToSdr ? 'rgba(0, 212, 255, 0.15)' : 'transparent',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -2004,9 +2004,9 @@ function RecordIcon({ recording }: { recording: boolean }) {
 
 function PiPIcon({ active }: { active: boolean }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={active ? '#00d4ff' : 'currentColor'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={active ? '#ff8c00' : 'currentColor'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2" y="3" width="20" height="18" rx="2" />
-      <rect x="10" y="10" width="10" height="8" rx="1" fill={active ? '#00d4ff' : 'none'} />
+      <rect x="10" y="10" width="10" height="8" rx="1" fill={active ? '#ff8c00' : 'none'} />
     </svg>
   );
 }

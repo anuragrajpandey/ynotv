@@ -15,7 +15,7 @@ export const DEFAULT_SEARCH_CONFIG: LeagueSearchConfig = {
 // export/import backups (prefs are exported as `userPrefs`).
 const STORAGE_KEY = 'sports_search_configs_v1';
 // Legacy localStorage key, migrated into prefs on first load.
-const LEGACY_STORAGE_KEY = 'ynotv_sports_search_configs_v1';
+const LEGACY_STORAGE_KEY = 'elitestocks_sports_search_configs_v1';
 
 interface LeagueSearchConfigState {
   configs: Record<string, LeagueSearchConfig>;

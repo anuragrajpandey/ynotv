@@ -178,7 +178,7 @@ function LocalEpisodeCard({
               className="local-detail__ep-progress-fill"
               style={{
                 width: `${watchStatus.completed ? 100 : watchStatus.progressPercent}%`,
-                background: watchStatus.completed ? 'var(--status-new, #2ecc71)' : 'var(--accent-primary, #00d4ff)',
+                background: watchStatus.completed ? 'var(--status-new, #2ecc71)' : 'var(--accent-primary, #ff8c00)',
               }}
             />
           </div>

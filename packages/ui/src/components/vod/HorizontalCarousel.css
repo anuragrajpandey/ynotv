@@ -57,7 +57,7 @@
   background: var(--vod-car-nav-hover-bg, var(--surface-hover, rgba(255, 255, 255, 0.12)));
   color: var(--text-primary, #fff);
   border-color: var(--vod-car-nav-hover-border, var(--accent-primary, rgba(255, 255, 255, 0.2)));
-  box-shadow: var(--vod-car-nav-hover-shadow, 0 0 10px var(--accent-glow, rgba(0, 212, 255, 0.1)));
+  box-shadow: var(--vod-car-nav-hover-shadow, 0 0 10px var(--accent-glow, rgba(255, 140, 0, 0.1)));
 }
 
 .carousel__nav-btn:disabled {

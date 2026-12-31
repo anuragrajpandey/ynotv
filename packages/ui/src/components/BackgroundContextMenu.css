@@ -82,7 +82,7 @@
   font-size: 13px;
   cursor: pointer;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -93,4 +93,8 @@
 .background-context-menu .context-menu-remove-btn:hover {
   background: rgba(239, 68, 68, 0.15);
   color: rgba(239, 68, 68, 0.9) !important;
+}
+
+.background-context-menu {
+  animation: polish-pop 0.14s ease-out backwards;
 }

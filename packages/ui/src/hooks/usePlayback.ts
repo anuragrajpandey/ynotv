@@ -1,3 +1,4 @@
+import { clampSeek } from '../utils/clampSeek';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import type { RetryState } from '../components/StreamRetryOverlay';
 import { invoke } from '@tauri-apps/api/core';
@@ -56,7 +57,7 @@ export async function pushNuvioPlaybackProgress(
   if (!token || !profile) return;
   try {
     await pushNuvioWatchProgress(token, profile.profile_index, [entry]);
-    window.dispatchEvent(new CustomEvent('ynotv:nuvio-sync-required'));
+    window.dispatchEvent(new CustomEvent('elitestocks:nuvio-sync-required'));
   } catch (e) {
     logWarn('[NuvioProgress] Failed to sync progress:', e);
   }
@@ -350,6 +351,8 @@ export interface PlaybackState {
     duration: number;
     programDesc?: string;
   } | null;
+  pausedForCache: boolean;
+  coreIdle: boolean;
   loadingState: 'idle' | 'loading' | 'buffering' | 'unavailable';
 
   // Refs
@@ -396,9 +399,6 @@ export interface PlaybackState {
 }
 
 interface UsePlaybackOptions {
-  rememberLastChannels: boolean;
-  reopenLastOnStartup: boolean;
-  savedLayoutState: import('./useLayoutPersistence').SavedLayoutState | null;
   mpvReadyState: boolean;
   syncMpvGeometry?: () => Promise<void>;
   notifyMainLoaded?: (channelName: string, channelUrl: string, sourceName?: string | null) => void;
@@ -410,9 +410,6 @@ interface UsePlaybackOptions {
 
 export function usePlayback(options: UsePlaybackOptions): PlaybackState {
   const {
-    rememberLastChannels,
-    reopenLastOnStartup,
-    savedLayoutState,
     mpvReadyState,
     syncMpvGeometry,
     notifyMainLoaded,
@@ -644,8 +641,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
         logInfo(`[Playback] Show loading screen option ${detail.showLoadingScreen ? 'enabled' : 'disabled'}`);
       }
     };
-    window.addEventListener('ynotv:retry-settings-changed', handler);
-    return () => window.removeEventListener('ynotv:retry-settings-changed', handler);
+    window.addEventListener('elitestocks:retry-settings-changed', handler);
+    return () => window.removeEventListener('elitestocks:retry-settings-changed', handler);
   }, []);
 
   useEffect(() => {
@@ -664,8 +661,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
         logInfo(`[Catchup] Continue playing updated to ${detail.catchupContinuePlaying}`);
       }
     };
-    window.addEventListener('ynotv:catchup-settings-changed', handler);
-    return () => window.removeEventListener('ynotv:catchup-settings-changed', handler);
+    window.addEventListener('elitestocks:catchup-settings-changed', handler);
+    return () => window.removeEventListener('elitestocks:catchup-settings-changed', handler);
   }, []);
 
 
@@ -1156,8 +1153,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
       setPlaying(false);
       setLoadingState('idle');
     };
-    window.addEventListener('ynotv:intentional-stop', handler);
-    return () => window.removeEventListener('ynotv:intentional-stop', handler);
+    window.addEventListener('elitestocks:intentional-stop', handler);
+    return () => window.removeEventListener('elitestocks:intentional-stop', handler);
   }, [clearRetryTimers, clearWatchdog]);
 
   // When the popout closes, clear the intentional-stop flag so that the main
@@ -1167,8 +1164,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
       logInfo('[Playback] Popout closed — clearing intentional-stop flag, resuming stream-death handling');
       intentionallyStoppedRef.current = false;
     };
-    window.addEventListener('ynotv:popout-closed', handler);
-    return () => window.removeEventListener('ynotv:popout-closed', handler);
+    window.addEventListener('elitestocks:popout-closed', handler);
+    return () => window.removeEventListener('elitestocks:popout-closed', handler);
   }, []);
 
   /**
@@ -2264,7 +2261,7 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
     // Fallback: try extracting from direct_url if xtream_stream_id is not set
     let rawStreamId = (channel as any).xtream_stream_id;
     if (!rawStreamId) {
-      const { extractXtreamStreamId } = await import('@ynotv/local-adapter');
+      const { extractXtreamStreamId } = await import('@elitestockstv/local-adapter');
       rawStreamId = extractXtreamStreamId(channel.direct_url) || channel.stream_id.replace(`${channel.source_id}_`, '');
     }
 
@@ -2764,7 +2761,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
     setFailoverState(null);
   }, [vodInfo, position, duration, clearPendingSeeks]);
 
-  const handleSeek = useCallback(async (seconds: number) => {
+  const handleSeek = useCallback(async (target: number) => {
+    const seconds = clampSeek(target);
     seekingRef.current = true;
     wasSeekingRef.current = true;
     setPosition(seconds);
@@ -2836,6 +2834,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
     currentChannel,
     vodInfo,
     vodLoadingInfo,
+    pausedForCache,
+    coreIdle,
     loadingState,
     catchupInfo,
     volumeDraggingRef,

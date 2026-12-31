@@ -1,8 +1,8 @@
 [package]
-name = "ynotv"
-version = "2.5.2"
-description = "A Tauri App"
-authors = ["tbeezy"]
+name = "elitestocks-tv"
+version = "2.6.0"
+description = "EliteStocks TV desktop IPTV player"
+authors = ["EliteStocks TV"]
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -11,7 +11,7 @@ edition = "2021"
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
-name = "packagesapp_lib"
+name = "elitestocks_tv_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -85,27 +85,6 @@ libmpv2 = "4"
 libmpv2-sys = "4"
 libc = "0.2"
 
-# Gamepad & Controller support
-# gilrs must use the XInput backend, NOT the default WGI (Windows.Gaming.Input)
-# backend: WGI silently finds zero controllers in unpackaged Win32 apps (it
-# needs a package identity), which left the native listener with nothing to
-# emit while the browser Gamepad API (which has its own XInput stack) kept
-# working only while the window was focused. XInput sees the standard pads
-# (real Xbox controllers, and DualSense pads emulated as Xbox 360).
-gilrs = { version = "0.10", default-features = false, features = ["xinput"] }
-
-# DirectInput/HID gamepads (raw DualSense / DualShock over Bluetooth or USB)
-# are invisible to XInput, and Chromium's Gamepad API won't deliver their
-# input while the window is unfocused — so read them directly via HID.
-# default-features = false avoids the libusb feature (needs pkg-config); the
-# platform HID backend (Win32 HID API here) is always compiled in.
-hidapi = { version = "2", default-features = false }
-
-# Embedded Web & Remote WebSocket server
-axum = { version = "0.7", features = ["ws"] }
-
-# Random pairing token for the Phone Remote
-uuid = { version = "1", features = ["v4"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = "0.6"
@@ -144,6 +123,12 @@ windows = { version = "0.58", features = [
 
 [dev-dependencies]
 tempfile = "3"
+
+# Smaller, faster release binary (matters on low-end PCs).
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
 
 [patch.crates-io]
 # Local patch adds: set_read_timeout(), receive_nonblocking(), connect_with_timeout()

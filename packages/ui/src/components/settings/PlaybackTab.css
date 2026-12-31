@@ -10,7 +10,7 @@
 }
 
 .playback-tab-content:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .playback-tab-content::-webkit-scrollbar {
@@ -28,7 +28,7 @@
 }
 
 .playback-tab-content::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .playback-section {
@@ -72,7 +72,7 @@
 
 .mpv-params-input:focus {
   outline: none;
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.5));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.5));
 }
 
 .mpv-params-input::placeholder {
@@ -89,7 +89,7 @@
 
 .playback-actions button {
   padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -98,13 +98,13 @@
 }
 
 .save-btn {
-  background: linear-gradient(135deg, var(--surface-glow, rgba(0, 212, 255, 0.2)), var(--accent-glow, rgba(0, 212, 255, 0.1)));
-  color: var(--accent-primary, #00d4ff);
-  border: 1px solid var(--accent-glow, rgba(0, 212, 255, 0.4)) !important;
+  background: linear-gradient(135deg, var(--surface-glow, rgba(255, 140, 0, 0.2)), var(--accent-glow, rgba(255, 140, 0, 0.1)));
+  color: var(--accent-primary, #ff8c00);
+  border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.4)) !important;
 }
 
 .save-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--accent-glow, rgba(0, 212, 255, 0.3)), var(--surface-glow, rgba(0, 212, 255, 0.15)));
+  background: linear-gradient(135deg, var(--accent-glow, rgba(255, 140, 0, 0.3)), var(--surface-glow, rgba(255, 140, 0, 0.15)));
   transform: translateY(-1px);
 }
 
@@ -203,7 +203,7 @@
 }
 
 .toggle-switch input:checked+.toggle-slider {
-  background: var(--accent-primary, rgba(0, 212, 255, 0.7));
+  background: var(--accent-primary, rgba(255, 140, 0, 0.7));
 }
 
 .toggle-switch input:checked+.toggle-slider::before {
@@ -234,7 +234,7 @@
 
 .timeshift-preset-btn {
   padding: 8px 18px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.12));
   background: var(--surface-color, rgba(255, 255, 255, 0.06));
   color: var(--text-secondary, rgba(255, 255, 255, 0.75));
@@ -250,9 +250,9 @@
 }
 
 .timeshift-preset-btn.active {
-  background: var(--surface-glow, rgba(0, 212, 255, 0.15));
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.5));
-  color: var(--accent-primary, #00d4ff);
+  background: var(--surface-glow, rgba(255, 140, 0, 0.15));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.5));
+  color: var(--accent-primary, #ff8c00);
 }
 
 /* Estimate table */
@@ -336,7 +336,7 @@
 
 .retry-number-input:focus {
   outline: none;
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.5));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.5));
 }
 
 .retry-input-unit {
@@ -377,7 +377,7 @@
 
 .stremio-picker-btn {
   padding: 8px 16px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.12));
   background: var(--surface-color, rgba(255, 255, 255, 0.06));
   color: var(--text-secondary, rgba(255, 255, 255, 0.7));
@@ -392,9 +392,9 @@
 }
 
 .stremio-picker-btn.active {
-  background: var(--surface-glow, rgba(0, 212, 255, 0.15));
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.5));
-  color: var(--accent-primary, #00d4ff);
+  background: var(--surface-glow, rgba(255, 140, 0, 0.15));
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.5));
+  color: var(--accent-primary, #ff8c00);
 }
 
 /* ─── Streaming Provider Cards ─────────────────────────────── */
@@ -410,8 +410,8 @@
 }
 
 .streaming-provider-card.checked:hover {
-  background: var(--surface-glow, rgba(0, 212, 255, 0.12)) !important;
-  border-color: var(--accent-primary, rgba(0, 212, 255, 0.4)) !important;
+  background: var(--surface-glow, rgba(255, 140, 0, 0.12)) !important;
+  border-color: var(--accent-primary, rgba(255, 140, 0, 0.4)) !important;
 }
 
 .streaming-provider-card:active {

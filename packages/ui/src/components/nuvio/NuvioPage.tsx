@@ -1277,8 +1277,8 @@ function NuvioPageContent({
     const syncHandler = () => {
       loadSyncedData(true);
     };
-    window.addEventListener('ynotv:nuvio-sync-required', syncHandler);
-    return () => window.removeEventListener('ynotv:nuvio-sync-required', syncHandler);
+    window.addEventListener('elitestocks:nuvio-sync-required', syncHandler);
+    return () => window.removeEventListener('elitestocks:nuvio-sync-required', syncHandler);
   }, [token, profile?.profile_index]);
 
   const handleAddToLibrary = async (item: { id: string; type: string; name: string; poster?: string | null; background?: string | null }) => {
@@ -1344,7 +1344,7 @@ function NuvioPageContent({
   };
 
   const handleNuvioPlay = (stream: StremioStream, meta: any, episodeVideo?: StremioVideo) => {
-    window.dispatchEvent(new CustomEvent('ynotv:stremio-play', {
+    window.dispatchEvent(new CustomEvent('elitestocks:stremio-play', {
       detail: { 
         stream, 
         meta: meta, 
@@ -1369,7 +1369,7 @@ function NuvioPageContent({
         poster: null,
         background: null,
       };
-      window.dispatchEvent(new CustomEvent('ynotv:stremio-play', {
+      window.dispatchEvent(new CustomEvent('elitestocks:stremio-play', {
         detail: {
           stream: {
             url,
@@ -1783,7 +1783,7 @@ function NuvioPageContent({
               <rect x="2" y="7" width="20" height="14" rx="3" />
               <path d="M17 2l-5 5-5-5" />
             </svg>
-            <span className="nuvio-brand-name" style={{ background: 'linear-gradient(135deg, #00d4ff, #ff007f)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+            <span className="nuvio-brand-name" style={{ background: 'linear-gradient(135deg, #ff8c00, #ff007f)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
               Nuvio
             </span>
           </div>
@@ -1918,7 +1918,7 @@ function NuvioPageContent({
                   width: '18px',
                   height: '18px',
                   borderRadius: '50%',
-                  backgroundColor: profile.avatar_color_hex || 'var(--accent-primary, #00d4ff)',
+                  backgroundColor: profile.avatar_color_hex || 'var(--accent-primary, #ff8c00)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1955,7 +1955,7 @@ function NuvioPageContent({
                           width: '18px',
                           height: '18px',
                           borderRadius: '50%',
-                          backgroundColor: p.avatar_color_hex || 'var(--accent-primary, #00d4ff)',
+                          backgroundColor: p.avatar_color_hex || 'var(--accent-primary, #ff8c00)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1986,7 +1986,7 @@ function NuvioPageContent({
         {!token ? (
           <div className="nuvio-login-container">
             <div className="nuvio-login-header">
-              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary, #00d4ff)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '12px' }}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary, #ff8c00)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '12px' }}>
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
                 <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -2025,7 +2025,7 @@ function NuvioPageContent({
                     type="submit"
                     disabled={authStore.isSyncing}
                     style={{
-                      background: 'linear-gradient(135deg, var(--accent-primary, #00d4ff), color-mix(in srgb, var(--accent-primary, #00d4ff) 70%, black))',
+                      background: 'linear-gradient(135deg, var(--accent-primary, #ff8c00), color-mix(in srgb, var(--accent-primary, #ff8c00) 70%, black))',
                       border: 'none',
                       color: '#000',
                       borderRadius: '6px',
@@ -2106,7 +2106,7 @@ function NuvioPageContent({
                     width: '64px',
                     height: '64px',
                     borderRadius: '50%',
-                    backgroundColor: p.avatar_color_hex || 'var(--accent-primary, #00d4ff)',
+                    backgroundColor: p.avatar_color_hex || 'var(--accent-primary, #ff8c00)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -2134,12 +2134,12 @@ function NuvioPageContent({
               ))}
             </div>
             <div style={{ marginTop: '36px', fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)' }}>
-              {t('manageProfilesIn')} <span onClick={() => navigateToView('settings')} style={{ color: 'var(--accent-primary, #00d4ff)', cursor: 'pointer', textDecoration: 'underline' }}>{t('settings')}</span>
+              {t('manageProfilesIn')} <span onClick={() => navigateToView('settings')} style={{ color: 'var(--accent-primary, #ff8c00)', cursor: 'pointer', textDecoration: 'underline' }}>{t('settings')}</span>
             </div>
           </div>
         ) : loading && resolvedWatchProgress.length === 0 && library.length === 0 ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '200px', color: 'rgba(255,255,255,0.4)', gap: '10px' }}>
-            <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid color-mix(in srgb, var(--accent-primary, #00d4ff) 10%, transparent)', borderTopColor: 'var(--accent-primary, #00d4ff)', animation: 'spin 1s linear infinite' }} />
+            <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent)', borderTopColor: 'var(--accent-primary, #ff8c00)', animation: 'spin 1s linear infinite' }} />
             <span style={{ fontSize: '0.82rem' }}>{t('loadingSyncedData')}</span>
           </div>
         ) : (
@@ -2200,7 +2200,7 @@ function NuvioPageContent({
                   <div className="nuvio-folder-detail-grid-wrapper">
                     {loadingFolderItems ? (
                       <div className="nuvio-folder-detail-loading">
-                        <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid color-mix(in srgb, var(--accent-primary, #00d4ff) 10%, transparent)', borderTopColor: 'var(--accent-primary, #00d4ff)', animation: 'spin 1s linear infinite' }} />
+                        <div className="spinner" style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent)', borderTopColor: 'var(--accent-primary, #ff8c00)', animation: 'spin 1s linear infinite' }} />
                         <span>{t('loadingCatalogItems')}</span>
                       </div>
                     ) : folderError ? (
@@ -2243,7 +2243,7 @@ function NuvioPageContent({
                         )}
                         {loadingMoreFolderItems && (
                           <div className="nuvio-folder-detail-loading" style={{ padding: '20px 0' }}>
-                            <div className="spinner" style={{ width: '20px', height: '20px', borderRadius: '50%', border: '2px solid color-mix(in srgb, var(--accent-primary, #00d4ff) 10%, transparent)', borderTopColor: 'var(--accent-primary, #00d4ff)', animation: 'spin 1s linear infinite' }} />
+                            <div className="spinner" style={{ width: '20px', height: '20px', borderRadius: '50%', border: '2px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent)', borderTopColor: 'var(--accent-primary, #ff8c00)', animation: 'spin 1s linear infinite' }} />
                             <span style={{ fontSize: '0.78rem' }}>{t('loadingMore')}</span>
                           </div>
                         )}

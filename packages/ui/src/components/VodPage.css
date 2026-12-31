@@ -100,7 +100,7 @@
 
 .vod-page__content:hover,
 .vod-page__home:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff)) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00)) transparent;
 }
 
 .vod-page__content::-webkit-scrollbar,
@@ -125,7 +125,7 @@
 .vod-page__content:hover *::-webkit-scrollbar-thumb,
 .vod-page__home:hover::-webkit-scrollbar-thumb,
 .vod-page__home::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff));
+  background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00));
 }
 
 .vod-page__carousels {

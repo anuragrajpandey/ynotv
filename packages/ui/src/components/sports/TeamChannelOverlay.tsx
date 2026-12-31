@@ -7,7 +7,7 @@ import { SPORT_CONFIG } from '../../services/sports/config';
 import { useSourceNameMap } from '../../hooks/useChannels';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { useTranslation } from 'react-i18next';
-import type { SportsTeam } from '@ynotv/core';
+import type { SportsTeam } from '@elitestockstv/core';
 import { MetadataBadge } from '../MetadataBadge';
 import './TeamChannelOverlay.css';
 

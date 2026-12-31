@@ -84,10 +84,10 @@
     left: 8px;
     right: 8px;
     height: 2px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border-radius: 1px;
     pointer-events: none;
-    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
 }
 
 .fav-manager-item.drop-above::before {
@@ -143,7 +143,7 @@
     font-size: 0.9rem;
     cursor: pointer;
     padding: 2px 5px;
-    border-radius: 4px;
+    border-radius: 10px;
     flex-shrink: 0;
     line-height: 1;
 }

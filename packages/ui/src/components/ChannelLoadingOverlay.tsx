@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { SpinnerArt } from './MediaSpinner/MediaSpinner';
 import './ChannelLoadingOverlay.css';
 
 interface ChannelLoadingOverlayProps {
@@ -34,16 +35,7 @@ export function ChannelLoadingOverlay({
       <div className="channel-loading-content">
         {showSpinner ? (
           <div className="channel-loading-spinner-container">
-            <svg className="channel-loading-spinner" viewBox="0 0 50 50">
-              <circle
-                className="path"
-                cx="25"
-                cy="25"
-                r="20"
-                fill="none"
-                strokeWidth="4"
-              />
-            </svg>
+            <SpinnerArt />
           </div>
         ) : (
           <div className="channel-loading-icon">{icon}</div>

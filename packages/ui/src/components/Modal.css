@@ -70,13 +70,13 @@
 }
 
 .modal-icon-info {
-    background: rgba(0, 212, 255, 0.15);
-    color: var(--accent-primary, #00d4ff);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .modal-icon-confirm {
-    background: rgba(0, 212, 255, 0.15);
-    color: var(--accent-primary, #00d4ff);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .modal-icon-success {
@@ -145,8 +145,8 @@
 }
 
 .modal-input:focus {
-    border-color: var(--accent-primary, #00d4ff);
-    box-shadow: 0 0 0 2px var(--accent-glow, rgba(0, 212, 255, 0.2));
+    border-color: var(--accent-primary, #ff8c00);
+    box-shadow: 0 0 0 2px var(--accent-glow, rgba(255, 140, 0, 0.2));
 }
 
 /* Modal Footer */
@@ -169,18 +169,18 @@
 }
 
 .modal-btn-primary {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: var(--bg-primary, #1a1a1a);
 }
 
 .modal-btn-primary:hover {
-    box-shadow: 0 0 20px var(--accent-glow, rgba(0, 212, 255, 0.4));
+    box-shadow: 0 0 20px var(--accent-glow, rgba(255, 140, 0, 0.4));
     transform: translateY(-1px);
 }
 
 .modal-btn-primary:focus {
     outline: none;
-    box-shadow: 0 0 0 3px var(--accent-glow, rgba(0, 212, 255, 0.3));
+    box-shadow: 0 0 0 3px var(--accent-glow, rgba(255, 140, 0, 0.3));
 }
 
 .modal-btn-secondary {
@@ -284,7 +284,7 @@
 }
 
 .strem-catalogs-modal-body:hover {
-  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+  scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .strem-catalogs-modal-body::-webkit-scrollbar {
@@ -302,5 +302,5 @@
 
 .strem-catalogs-modal-body:hover::-webkit-scrollbar-thumb,
 .strem-catalogs-modal-body::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+  background: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }

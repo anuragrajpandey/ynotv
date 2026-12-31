@@ -267,7 +267,7 @@ export const NuvioTab = forwardRef<{ save: () => Promise<void> }, NuvioTabProps>
   // Profile creation state
   const [showCreateProfile, setShowCreateProfile] = useState(false);
   const [newProfileName, setNewProfileName] = useState('');
-  const [newProfileColor, setNewProfileColor] = useState('#00d4ff');
+  const [newProfileColor, setNewProfileColor] = useState('#ff8c00');
 
   // Add Repository State
   const [repoUrl, setRepoUrl] = useState('');
@@ -735,7 +735,7 @@ export const NuvioTab = forwardRef<{ save: () => Promise<void> }, NuvioTabProps>
     }
   };
 
-  const defaultColors = ['#00d4ff', '#ff007f', '#a020f0', '#00ff7f', '#ffaa00', '#ff0000', '#0088ff', '#ffffff'];
+  const defaultColors = ['#ff8c00', '#ff007f', '#a020f0', '#00ff7f', '#ffaa00', '#ff0000', '#0088ff', '#ffffff'];
 
   return (
     <div className="settings-tab-content nuvio-settings-tab">
@@ -1053,7 +1053,7 @@ border: `1px solid ${isActive ? 'var(--accent-glow)' : 'var(--surface-border)'}`
                           width: '32px',
                           height: '32px',
                           borderRadius: '50%',
-                          backgroundColor: p.avatar_color_hex || '#00d4ff',
+                          backgroundColor: p.avatar_color_hex || '#ff8c00',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1552,9 +1552,9 @@ color: current === style ? 'var(--accent-primary)' : 'var(--text-secondary)',
                                 ? 'var(--surface-color)'
                                 : item.enabled ? 'var(--surface-color)' : 'var(--surface-color)',
                             border: isDragging
-                              ? '1px solid var(--accent-primary, #00d4ff)'
+                              ? '1px solid var(--accent-primary, #ff8c00)'
                               : isDragOver
-                                ? '1px dashed var(--accent-primary, #00d4ff)'
+                                ? '1px dashed var(--accent-primary, #ff8c00)'
                                 : '1px solid var(--surface-border)',
                             borderRadius: '6px',
                             padding: '10px 12px',
@@ -1575,7 +1575,7 @@ color: current === style ? 'var(--accent-primary)' : 'var(--text-secondary)',
                               style={{
                                 cursor: isDragging ? 'grabbing' : 'grab',
                                 padding: '4px 6px',
-                                color: isDragging ? 'var(--accent-primary, #00d4ff)' : 'var(--text-muted)',
+                                color: isDragging ? 'var(--accent-primary, #ff8c00)' : 'var(--text-muted)',
                                 fontSize: '1.2rem',
                                 userSelect: 'none',
                                 display: 'flex',
@@ -1587,7 +1587,7 @@ color: current === style ? 'var(--accent-primary)' : 'var(--text-secondary)',
                               onPointerDown={(e) => handleCatalogPointerDown(e, index)}
                               onMouseEnter={(e) => {
                                 if (draggingIndex === null) {
-                                  (e.currentTarget as HTMLElement).style.color = 'var(--accent-primary, #00d4ff)';
+                                  (e.currentTarget as HTMLElement).style.color = 'var(--accent-primary, #ff8c00)';
                                 }
                               }}
                               onMouseLeave={(e) => {
@@ -2171,7 +2171,7 @@ border: '1px solid var(--accent-glow)',
                 onChange={(e) => onNuvioAutoPlayTimeoutChange(Number(e.target.value))}
                 style={{
                   width: '120px',
-                  accentColor: '#00d4ff',
+                  accentColor: '#ff8c00',
                 }}
               />
             </div>
@@ -2314,7 +2314,7 @@ border: '1px solid var(--accent-glow)',
               onChange={(e) => onNuvioCacheFetchTimeoutChange(Number(e.target.value))}
               style={{
                 width: '120px',
-                accentColor: '#00d4ff',
+                accentColor: '#ff8c00',
               }}
             />
           </div>
@@ -2400,7 +2400,7 @@ border: '1px solid var(--accent-glow)',
                   onChange={(e) => onNuvioBadgeSizeChange(Number(e.target.value))}
                   style={{
                     flex: 1,
-                    accentColor: '#00d4ff',
+                    accentColor: '#ff8c00',
                     cursor: 'pointer',
                     height: '6px',
                     borderRadius: '3px',
@@ -2726,7 +2726,7 @@ border: `1px solid ${isChecked ? 'var(--accent-glow)' : 'var(--surface-border)'}
                           onNuvioAutoPlayAllowedAddonsChange(next);
                         }}
                         style={{
-                          accentColor: '#00d4ff',
+                          accentColor: '#ff8c00',
                           cursor: 'pointer',
                           width: '16px',
                           height: '16px'
@@ -2824,7 +2824,7 @@ border: `1px solid ${isChecked ? 'var(--accent-glow)' : 'var(--surface-border)'}
                           onNuvioAutoPlayAllowedPluginsChange(next);
                         }}
                         style={{
-                          accentColor: '#00d4ff',
+                          accentColor: '#ff8c00',
                           cursor: 'pointer',
                           width: '16px',
                           height: '16px'

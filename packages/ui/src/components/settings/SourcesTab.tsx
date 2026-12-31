@@ -1,6 +1,6 @@
 import { useState, useRef, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import type { Source, Channel } from '@ynotv/core';
+import type { Source, Channel } from '@elitestockstv/core';
 import { syncAllSources, syncAllVod, syncSource, syncVodForSource, markSourceDeleted, syncGlobalEpgLinkStandalone, applyGlobalEpgToSource, cleanupGlobalEpgCache, type SyncResult, type VodSyncResult } from '../../db/sync';
 import { clearSourceData, clearVodData, db, type StoredChannel, type StoredProgram } from '../../db';
 import { dbEvents } from '../../db/sqlite-adapter';
@@ -15,7 +15,7 @@ import {
   useEpgClockFormat
 } from '../../stores/uiStore';
 import { useToastStore } from '../../stores/toastStore';
-import { parseM3U, XtreamClient, StalkerClient } from '@ynotv/local-adapter';
+import { parseM3U, XtreamClient, StalkerClient } from '@elitestockstv/local-adapter';
 import { CategoryManager } from './CategoryManager';
 import { DataRefreshTab } from './DataRefreshTab';
 import './SourcesTab.css';
@@ -2289,7 +2289,7 @@ export function SourcesTab({
                     style={{
                       background: 'var(--surface-glow)',
                       border: '1px solid var(--accent-glow)',
-                      color: 'var(--accent-primary, #00d4ff)',
+                      color: 'var(--accent-primary, #ff8c00)',
                       padding: '2px 8px',
                       borderRadius: '4px',
                       fontSize: '0.7rem',
@@ -3531,7 +3531,7 @@ function GlobalEpgMatchesModal({ epgLink, sources, onClose }: GlobalEpgMatchesMo
                             <span style={{ color: 'var(--text-primary)', fontSize: '0.9rem', fontWeight: 600 }}>
                               {prog.title}
                             </span>
-                            <span style={{ color: 'var(--accent-primary, #00d4ff)', fontSize: '0.75rem', fontWeight: 500, background: 'var(--surface-glow)', padding: '2px 6px', borderRadius: '4px' }}>
+                            <span style={{ color: 'var(--accent-primary, #ff8c00)', fontSize: '0.75rem', fontWeight: 500, background: 'var(--surface-glow)', padding: '2px 6px', borderRadius: '4px' }}>
                               {dateLabel} {startTime} - {endTime}
                             </span>
                           </div>

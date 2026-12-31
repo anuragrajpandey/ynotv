@@ -435,7 +435,7 @@ export function FailoverGroupListModal({ onClose }: FailoverGroupListModalProps)
                     {/* Header */}
                     <div className="failover-group-list-header">
                         <div className="failover-group-list-header-left">
-                            <span style={{ color: 'var(--accent-primary, #00d4ff)' }}><LinkSvg size={18} /></span>
+                            <span style={{ color: 'var(--accent-primary, #ff8c00)' }}><LinkSvg size={18} /></span>
                             <h2>{t('failover.groups')}</h2>
                             <span className="failover-header-badge">
                                 {t('failover.groupsStreamsCount', { defaultValue: '{{groups}} groups • {{streams}} streams', groups: groups.length, streams: totalMembersCount })}
@@ -473,7 +473,7 @@ export function FailoverGroupListModal({ onClose }: FailoverGroupListModalProps)
                                         style={{
                                             background: 'rgba(0, 212, 255, 0.12)',
                                             borderColor: 'rgba(0, 212, 255, 0.35)',
-                                            color: 'var(--accent-primary, #00d4ff)',
+                                            color: 'var(--accent-primary, #ff8c00)',
                                             display: 'inline-flex',
                                             alignItems: 'center',
                                             gap: '6px',
@@ -526,7 +526,7 @@ export function FailoverGroupListModal({ onClose }: FailoverGroupListModalProps)
                                             type="checkbox"
                                             checked={showFailoverLiveTvWidget !== false}
                                             onChange={(e) => setShowFailoverLiveTvWidget(e.target.checked)}
-                                            style={{ accentColor: 'var(--accent-primary, #00d4ff)', cursor: 'pointer' }}
+                                            style={{ accentColor: 'var(--accent-primary, #ff8c00)', cursor: 'pointer' }}
                                         />
                                         <span>{t('failover.showLiveTvWidget', { defaultValue: 'Show LiveTV Guide Widget' })}</span>
                                     </label>
@@ -535,7 +535,7 @@ export function FailoverGroupListModal({ onClose }: FailoverGroupListModalProps)
                                             type="checkbox"
                                             checked={showFailoverMediaBarWidget !== false}
                                             onChange={(e) => setShowFailoverMediaBarWidget(e.target.checked)}
-                                            style={{ accentColor: 'var(--accent-primary, #00d4ff)', cursor: 'pointer' }}
+                                            style={{ accentColor: 'var(--accent-primary, #ff8c00)', cursor: 'pointer' }}
                                         />
                                         <span>{t('failover.showMediaBarWidget', { defaultValue: 'Show Player Media Bar Widget' })}</span>
                                     </label>
@@ -572,7 +572,7 @@ export function FailoverGroupListModal({ onClose }: FailoverGroupListModalProps)
                                             type="checkbox"
                                             checked={failoverAlwaysPlayPrimary}
                                             onChange={(e) => setFailoverAlwaysPlayPrimary(e.target.checked)}
-                                            style={{ accentColor: 'var(--accent-primary, #00d4ff)', cursor: 'pointer' }}
+                                            style={{ accentColor: 'var(--accent-primary, #ff8c00)', cursor: 'pointer' }}
                                         />
                                         <span>{t('failover.alwaysPlayPrimary', { defaultValue: 'Always Play Primary' })}</span>
                                         <span style={{ display: 'inline-flex', alignItems: 'center', opacity: 0.7 }}><InfoSvg size={12} /></span>
@@ -585,7 +585,7 @@ export function FailoverGroupListModal({ onClose }: FailoverGroupListModalProps)
                                             type="checkbox"
                                             checked={failoverKeepView}
                                             onChange={(e) => setFailoverKeepView(e.target.checked)}
-                                            style={{ accentColor: 'var(--accent-primary, #00d4ff)', cursor: 'pointer' }}
+                                            style={{ accentColor: 'var(--accent-primary, #ff8c00)', cursor: 'pointer' }}
                                         />
                                         <span>{t('failover.keepView', { defaultValue: 'Keep View on Selected Channel' })}</span>
                                         <span style={{ display: 'inline-flex', alignItems: 'center', opacity: 0.7 }}><InfoSvg size={12} /></span>

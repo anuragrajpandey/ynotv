@@ -47,8 +47,8 @@
 
 /* Current program (contains "now") */
 .program-block.current {
-  background: var(--prog-current-bg, color-mix(in srgb, var(--accent-primary, #00d4ff) 8%, transparent));
-  border-color: var(--prog-current-border-color, var(--accent-primary, #00d4ff));
+  background: var(--prog-current-bg, color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent));
+  border-color: var(--prog-current-border-color, var(--accent-primary, #ff8c00));
   border-top: var(--prog-current-border-top, none);
   border-bottom: var(--prog-current-border-bottom, none);
   border-left: var(--prog-current-border-left, var(--prog-border-left, 2px solid transparent));
@@ -57,9 +57,9 @@
 }
 
 .program-block.current:hover {
-  background: var(--prog-current-hover-bg, color-mix(in srgb, var(--accent-primary, #00d4ff) 12%, transparent));
-  border-color: var(--prog-current-hover-border-color, var(--accent-primary, #00d4ff));
-  border-left-color: var(--prog-current-hover-border-left-color, var(--prog-current-hover-border-color, var(--accent-primary, #00d4ff)));
+  background: var(--prog-current-hover-bg, color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent));
+  border-color: var(--prog-current-hover-border-color, var(--accent-primary, #ff8c00));
+  border-left-color: var(--prog-current-hover-border-left-color, var(--prog-current-hover-border-color, var(--accent-primary, #ff8c00)));
   box-shadow: var(--prog-current-hover-shadow, var(--prog-current-shadow, none));
   transform: var(--prog-current-hover-transform, var(--prog-hover-transform, none));
   z-index: var(--prog-current-hover-z, var(--prog-hover-z, 10));
@@ -68,8 +68,8 @@
 /* Stronger highlight on the row of the channel you are currently watching
    (v3 via tokens; falls back to the plain current look in v1/v2). */
 .guide-channel-row.currently-playing .program-block.current {
-  background: var(--prog-current-playing-bg, var(--prog-current-bg, color-mix(in srgb, var(--accent-primary, #00d4ff) 8%, transparent)));
-  border-color: var(--prog-current-playing-border-color, var(--prog-current-border-color, var(--accent-primary, #00d4ff)));
+  background: var(--prog-current-playing-bg, var(--prog-current-bg, color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent)));
+  border-color: var(--prog-current-playing-border-color, var(--prog-current-border-color, var(--accent-primary, #ff8c00)));
   border-top: var(--prog-current-playing-border-top, var(--prog-current-border-top, none));
   border-bottom: var(--prog-current-playing-border-bottom, var(--prog-current-border-bottom, none));
   border-left: var(--prog-current-playing-border-left, var(--prog-current-border-left, var(--prog-border-left, 2px solid transparent)));
@@ -78,9 +78,9 @@
 }
 
 .guide-channel-row.currently-playing .program-block.current:hover {
-  background: var(--prog-current-playing-hover-bg, var(--prog-current-hover-bg, color-mix(in srgb, var(--accent-primary, #00d4ff) 12%, transparent)));
-  border-color: var(--prog-current-playing-hover-border-color, var(--prog-current-hover-border-color, var(--accent-primary, #00d4ff)));
-  border-left-color: var(--prog-current-playing-hover-border-left-color, var(--prog-current-hover-border-left-color, var(--prog-current-hover-border-color, var(--accent-primary, #00d4ff))));
+  background: var(--prog-current-playing-hover-bg, var(--prog-current-hover-bg, color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent)));
+  border-color: var(--prog-current-playing-hover-border-color, var(--prog-current-hover-border-color, var(--accent-primary, #ff8c00)));
+  border-left-color: var(--prog-current-playing-hover-border-left-color, var(--prog-current-hover-border-left-color, var(--prog-current-hover-border-color, var(--accent-primary, #ff8c00))));
   box-shadow: var(--prog-current-playing-hover-shadow, var(--prog-current-hover-shadow, var(--prog-current-shadow, none)));
   transform: var(--prog-current-playing-hover-transform, var(--prog-current-hover-transform, var(--prog-hover-transform, none)));
   z-index: var(--prog-current-playing-hover-z, var(--prog-current-hover-z, var(--prog-hover-z, 10)));
@@ -88,14 +88,14 @@
 
 /* Darker highlight when epg-darken-current is enabled on document */
 .epg-darken-current .program-block.current {
-  background: var(--prog-darken-bg, color-mix(in srgb, var(--accent-primary, #00d4ff) 20%, rgba(0, 0, 0, 0.4)));
-  border-left-color: var(--prog-darken-border-left-color, var(--accent-primary, #00d4ff));
+  background: var(--prog-darken-bg, color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, rgba(0, 0, 0, 0.4)));
+  border-left-color: var(--prog-darken-border-left-color, var(--accent-primary, #ff8c00));
   border-left-width: var(--prog-darken-border-left-width, 3px);
   box-shadow: var(--prog-darken-shadow, inset 0 0 20px rgba(0, 0, 0, 0.3));
 }
 
 .epg-darken-current .program-block.current:hover {
-  background: var(--prog-darken-hover-bg, color-mix(in srgb, var(--accent-primary, #00d4ff) 25%, rgba(0, 0, 0, 0.5)));
+  background: var(--prog-darken-hover-bg, color-mix(in srgb, var(--accent-primary, #ff8c00) 25%, rgba(0, 0, 0, 0.5)));
 }
 
 /* Empty state (no EPG data) */

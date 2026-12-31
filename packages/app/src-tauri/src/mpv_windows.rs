@@ -137,7 +137,7 @@ pub fn find_mpv_hwnd_by_title(parent_hwnd_raw: isize, target_title: &str) -> Opt
     use std::os::windows::ffi::OsStrExt;
 
     let parent = HWND(parent_hwnd_raw as _);
-    let is_main = target_title == "YNOTV_MPV_MAIN";
+    let is_main = target_title == "ELITESTOCKS_MPV_MAIN";
     
     // Convert target title to UTF-16
     let target_utf16: Vec<u16> = std::ffi::OsStr::new(target_title)
@@ -408,7 +408,7 @@ async fn try_spawn_mpv<R: Runtime>(app: &AppHandle<R>, state: &tauri::State<'_, 
     let mut args = vec![
         format!("--input-ipc-server={}", socket_path),
         format!("--wid={}", hwnd),
-        "--title=YNOTV_MPV_MAIN".into(),
+        "--title=ELITESTOCKS_MPV_MAIN".into(),
         "--force-window=immediate".into(),
         "--idle=yes".into(),
         "--keep-open=yes".into(),
@@ -1077,7 +1077,7 @@ pub async fn mpv_set_geometry<R: Runtime>(
     }
 
     if target_hwnd.is_none() {
-        if let Some(found) = find_mpv_hwnd_by_title(parent_hwnd.0 as isize, "YNOTV_MPV_MAIN") {
+        if let Some(found) = find_mpv_hwnd_by_title(parent_hwnd.0 as isize, "ELITESTOCKS_MPV_MAIN") {
             *state.main_hwnd.lock().unwrap() = found;
             target_hwnd = Some(HWND(found as _));
         }

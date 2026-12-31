@@ -113,13 +113,13 @@ function computeBase(): Base {
   if (browse && config.showWhenBrowsing) {
     if (config.hideTitle) {
       return {
-        payload: { details: i18n.t('discord:browsingYnotv') },
+        payload: { details: i18n.t('discord:browsingApp') },
         key: 'browse:hide',
       };
     }
     return {
       payload: {
-        details: browse.details ?? i18n.t('discord:browsingYnotv'),
+        details: browse.details ?? i18n.t('discord:browsingApp'),
         state: browse.state,
         posterUrl: (config.showPoster && browse.largeImage) || undefined,
         largeText: browse.largeText ?? browse.details,

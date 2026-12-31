@@ -4,7 +4,7 @@
  * Type definitions for ESPN API responses and domain models
  */
 
-import type { SportsEvent, SportsTeam, SportsLeague, SportsBroadcastChannel } from '@ynotv/core';
+import type { SportsEvent, SportsTeam, SportsLeague, SportsBroadcastChannel } from '@elitestockstv/core';
 
 export type { SportsEvent, SportsTeam, SportsLeague, SportsBroadcastChannel };
 

@@ -35,7 +35,7 @@
 }
 
 .metadata-badge .quality {
-    color: #00d4ff;
+    color: var(--accent-primary, #ff8c00);
     font-weight: 700;
 }
 
@@ -70,7 +70,7 @@
 }
 
 .metadata-badge .quality.fhd {
-    color: #00d4ff;
+    color: var(--accent-primary, #ff8c00);
 }
 
 .metadata-badge .quality.hd {

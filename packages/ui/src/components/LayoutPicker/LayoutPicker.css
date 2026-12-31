@@ -7,8 +7,8 @@
 /* .layout-picker-btn inherits .title-bar-settings-btn styles from App.css */
 
 .layout-picker-btn-active {
-    background: rgba(0, 212, 255, 0.2) !important;
-    color: #00d4ff !important;
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent) !important;
+    color: var(--accent-primary, #ff8c00) !important;
 }
 
 /* Dropdown panel */
@@ -102,8 +102,8 @@
 }
 
 .lp-engine-pill-active {
-    background: rgba(0, 212, 255, 0.2) !important;
-    color: #00d4ff !important;
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent) !important;
+    color: var(--accent-primary, #ff8c00) !important;
 }
 
 /* HLS pill uses a purple accent when active */
@@ -145,7 +145,7 @@
 }
 
 .layout-picker-option-active {
-    background: rgba(0, 212, 255, 0.1);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent);
     color: #fff;
 }
 
@@ -168,7 +168,7 @@
 }
 
 .layout-picker-check {
-    color: #00d4ff;
+    color: var(--accent-primary, #ff8c00);
     font-size: 13px;
     flex-shrink: 0;
 }
@@ -192,7 +192,7 @@
 }
 
 .lp-cell-main {
-    background: rgba(0, 212, 255, 0.65);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 65%, transparent);
 }
 
 .lp-cell-secondary {

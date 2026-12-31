@@ -1,5 +1,39 @@
 # Changelog
 
+## v2.6.0
+
+### Added
+
+- **Sign-in screen** - Shown at launch until a playlist is added. Xtream Codes first, M3U link or file as the alternative. Can be skipped.
+- **Low-end PC mode** - One switch in `Settings → Performance`, enabled automatically on weak hardware.
+
+### Latest
+
+- Buffering spinner for live TV, movies and shows.
+- Skipping back near the start now stops at 0:00 instead of jumping to the end.
+- Rounder buttons and short entrance and press animations.
+
+### Removed
+
+- Startup settings, game controller support and the phone remote.
+
+### Fixed
+
+- Settings and buttons that showed internal names such as `livetv.threeColumnView`.
+
+### Added
+
+- Full screen button on the Live TV preview and an exit button in full screen.
+- Playlist name on the sign-in screen.
+- The first launch opens in a centred window instead of filling the screen.
+
+### Changed
+
+- Dark Orange is the default theme.
+- Settings are grouped, have clearer names and support arrow-key navigation.
+- Settings, DVR, TV Calendar, Stremio and Nuvio load on first use for a faster start.
+- New app identifier `com.elitestockstv.app`; existing data is moved automatically.
+
 ## v2.5.2
 
 ### Added

@@ -7851,8 +7851,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "ynotv"
-version = "2.5.2"
+name = "elitestocks-tv"
+version = "2.6.0"
 dependencies = [
  "anyhow",
  "axum",

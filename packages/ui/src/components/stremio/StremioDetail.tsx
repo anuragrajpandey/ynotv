@@ -758,7 +758,7 @@ export function StremioDetail({
               <button
                 className="stremio-detail-action-btn btn-trailer"
                 onClick={() => {
-                  window.dispatchEvent(new CustomEvent('ynotv:play-url', {
+                  window.dispatchEvent(new CustomEvent('elitestocks:play-url', {
                     detail: {
                       url: effectiveTrailerUrl,
                       title: `${meta.name} - Trailer`,

@@ -92,7 +92,7 @@
 
 .series-detail:hover::-webkit-scrollbar-thumb,
 .series-detail::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff));
+  background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00));
 }
 
 /* Header */
@@ -686,7 +686,7 @@
   color: #fff;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 150ms ease;
 }
@@ -773,7 +773,7 @@
 
 .series-detail__episode-card-download.downloading {
   opacity: 1;
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
 }
 
 .series-detail__season-header-row {
@@ -797,18 +797,18 @@
   font-size: 0.9rem;
   font-weight: 500;
   color: #fff;
-  background: rgba(0, 212, 255, 0.15);
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
+  border-radius: 10px;
   cursor: pointer;
   transition: all 150ms ease;
   backdrop-filter: blur(4px);
 }
 
 .series-detail__download-season-btn:hover:not(:disabled) {
-  background: rgba(0, 212, 255, 0.25);
-  border-color: rgba(0, 212, 255, 0.5);
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 25%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 50%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
   transform: translateY(-1px);
 }
 

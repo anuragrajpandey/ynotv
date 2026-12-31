@@ -203,7 +203,7 @@
 
 .vertical-sidebar__scrollable::-webkit-scrollbar-thumb:hover,
 .vertical-sidebar__scrollable *::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff));
+    background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00));
 }
 
 /* Old nav class - hide it if still referenced */
@@ -417,10 +417,10 @@
     left: 8px;
     right: 8px;
     height: 2px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border-radius: 1px;
     pointer-events: none;
-    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
     z-index: 100;
 }
 
@@ -507,7 +507,7 @@
     left: 0;
     width: 3px;
     height: 30px;
-    background: var(--accent-primary, rgba(0, 212, 255, 0.4));
+    background: var(--accent-primary, rgba(255, 140, 0, 0.4));
     border-radius: 0 3px 3px 0;
     z-index: 109;
     pointer-events: none;
@@ -518,11 +518,11 @@
 @keyframes vod-pulse-hint {
     0%, 100% {
         opacity: 0.4;
-        box-shadow: 0 0 4px var(--accent-primary, rgba(0, 212, 255, 0.3));
+        box-shadow: 0 0 4px var(--accent-primary, rgba(255, 140, 0, 0.3));
     }
     50% {
         opacity: 0.8;
-        box-shadow: 0 0 8px var(--accent-primary, rgba(0, 212, 255, 0.6));
+        box-shadow: 0 0 8px var(--accent-primary, rgba(255, 140, 0, 0.6));
     }
 }
 
@@ -566,6 +566,6 @@
     background: var(--surface-hover, rgba(42, 42, 42, 0.95));
     color: var(--text-primary, #fff);
     padding-left: 8px;
-    border-color: var(--accent-primary, rgba(0, 212, 255, 0.5));
+    border-color: var(--accent-primary, rgba(255, 140, 0, 0.5));
     transform: translateY(-50%) translateX(0) scale(1.05);
 }

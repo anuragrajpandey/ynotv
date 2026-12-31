@@ -294,7 +294,7 @@ html[data-ui-version="v2"] .view-transition-container {
 .title-bar-advanced-search-btn {
   background: transparent;
   border: none;
-  border-radius: 3px;
+  border-radius: 10px;
   color: rgba(255, 255, 255, 0.4);
   width: 18px;
   height: 18px;
@@ -438,7 +438,7 @@ body.tv-nav-active .title-bar-search-history {
   height: 32px;
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -453,8 +453,8 @@ body.tv-nav-active .title-bar-search-history {
 }
 
 .title-bar-settings-btn.active {
-  background: rgba(0, 212, 255, 0.2);
-  color: #00d4ff;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
+  color: var(--accent-primary, #ff8c00);
 }
 
 /* Calendar button in titlebar */
@@ -466,7 +466,7 @@ body.tv-nav-active .title-bar-search-history {
   height: 32px;
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -482,7 +482,7 @@ body.tv-nav-active .title-bar-search-history {
 }
 
 .title-bar-calendar-btn.active {
-  background: rgba(0, 212, 255, 0.2);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, transparent);
 }
 
 /* Video layer - mpv renders BEHIND this via --wid embedding */
@@ -559,7 +559,7 @@ body.tv-nav-active .title-bar-search-history {
   min-height: 16px;
   flex-shrink: 0;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #00d4ff;
+  border-top-color: var(--accent-primary, #ff8c00);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -608,7 +608,7 @@ body.tv-nav-active .title-bar-search-history {
   border: 1px solid white;
   color: white;
   padding: 4px 12px;
-  border-radius: 4px;
+  border-radius: 10px;
   cursor: pointer;
 }
 
@@ -684,8 +684,8 @@ body.tv-nav-active .title-bar-search-history {
 }
 
 .player-control-btn:hover {
-  background: rgba(0, 212, 255, 0.8);
-  border-color: #00d4ff;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 80%, transparent);
+  border-color: var(--accent-primary, #ff8c00);
   transform: scale(1.1);
 }
 
@@ -865,7 +865,7 @@ body.tv-nav-active .title-bar-search-history {
 .live-sports-restore-btn {
   background: rgba(255, 255, 255, 0.1);
   border: 1px dashed rgba(255, 255, 255, 0.25);
-  border-radius: 8px;
+  border-radius: 10px;
   color: rgba(255, 255, 255, 0.6);
   font-size: 11px;
   cursor: pointer;
@@ -912,12 +912,12 @@ body.tv-nav-active .title-bar-search-history {
 }
 
 .live-sports-context-menu-item:hover {
-  background: var(--accent-primary-transparent, rgba(0, 212, 255, 0.1));
-  color: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary-transparent, rgba(255, 140, 0, 0.1));
+  color: var(--accent-primary, #ff8c00);
 }
 
 .live-sports-context-menu-item:active {
-  background: var(--accent-primary-transparent, rgba(0, 212, 255, 0.2));
+  background: var(--accent-primary-transparent, rgba(255, 140, 0, 0.2));
 }
 
 .live-sports-context-menu-separator {
@@ -1338,7 +1338,7 @@ html[data-custom-scrollbar="true"] .series-detail::-webkit-scrollbar-thumb:hover
 html[data-custom-scrollbar="true"] .series-detail *::-webkit-scrollbar-thumb:hover,
 html[data-custom-scrollbar="true"] .movie-detail::-webkit-scrollbar-thumb:hover,
 html[data-custom-scrollbar="true"] .movie-detail *::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff)) !important;
+  background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00)) !important;
 }
 
 
@@ -1378,3 +1378,25 @@ html[data-custom-scrollbar="true"] .streaming-service-view__items {
 }
 
 
+
+.exit-fullscreen-btn {
+  position: fixed;
+  top: 48px;
+  right: 20px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(12, 10, 8, 0.82);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.exit-fullscreen-btn:hover,
+.exit-fullscreen-btn:focus-visible {
+  border-color: var(--accent-primary, #ff8c00);
+}

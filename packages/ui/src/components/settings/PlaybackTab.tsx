@@ -374,7 +374,7 @@ export function PlaybackTab({
               <div style={{ marginBottom: '1.25rem', background: 'var(--card-bg, var(--surface-color))', padding: '14px 16px', borderRadius: '8px', border: '1px solid var(--border-color, var(--surface-border))' }}>
                 <div style={{ fontWeight: 600, fontSize: '0.95rem', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span>{i18n.t('settings:playback.engineLabel', 'Playback Engine')}</span>
-                  <span style={{ padding: '2px 8px', borderRadius: '4px', fontSize: '0.75rem', background: 'rgba(0, 212, 255, 0.15)', color: 'var(--accent-color, #00d4ff)', border: '1px solid rgba(0, 212, 255, 0.3)', fontWeight: 500 }}>
+                  <span style={{ padding: '2px 8px', borderRadius: '4px', fontSize: '0.75rem', background: 'rgba(0, 212, 255, 0.15)', color: 'var(--accent-color, #ff8c00)', border: '1px solid rgba(0, 212, 255, 0.3)', fontWeight: 500 }}>
                     {playerEngine === 'libmpv' ? 'Embedded libmpv' : 'Standalone Sidecar (Default)'}
                   </span>
                 </div>
@@ -438,7 +438,7 @@ export function PlaybackTab({
                 <p style={{ marginTop: '0.4rem', marginLeft: '26px', opacity: 0.8, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: '1.4', margin: '6px 0 0 26px' }}>
                   {isHwdecOverridden
                     ? i18n.t('settings:playback.hwdecOverriddenHint')
-                    : <>{i18n.t('settings:playback.hwdecHintPrefix')} <code style={{ color: 'var(--accent-color, #00d4ff)' }}>--hwdec=auto</code> {i18n.t('settings:playback.hwdecHintMid')} <code style={{ color: 'var(--accent-color, #00d4ff)' }}>--vo=gpu</code> {i18n.t('settings:playback.hwdecHintSuffix')}</>}
+                    : <>{i18n.t('settings:playback.hwdecHintPrefix')} <code style={{ color: 'var(--accent-color, #ff8c00)' }}>--hwdec=auto</code> {i18n.t('settings:playback.hwdecHintMid')} <code style={{ color: 'var(--accent-color, #ff8c00)' }}>--vo=gpu</code> {i18n.t('settings:playback.hwdecHintSuffix')}</>}
                 </p>
               </div>
               
@@ -522,7 +522,7 @@ export function PlaybackTab({
                           <button
                             type="button"
                             onClick={() => setShowQualityParams(showQualityParams === val ? null : val)}
-                            style={{ background: 'none', border: 'none', padding: '2px 0', color: 'var(--accent-color, #00d4ff)', cursor: 'pointer', fontSize: '0.8rem', fontFamily: 'inherit' }}
+                            style={{ background: 'none', border: 'none', padding: '2px 0', color: 'var(--accent-color, #ff8c00)', cursor: 'pointer', fontSize: '0.8rem', fontFamily: 'inherit' }}
                           >
                             {showQualityParams === val
                               ? i18n.t('settings:playback.mpvQualityHideParams', 'Hide parameters')

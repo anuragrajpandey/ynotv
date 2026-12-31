@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import type { StoredChannel } from '../../db';
 import { useSportsPolling } from '../../hooks/useSportsPolling';
 import { useSportsSettingsStore } from '../../stores/sportsSettingsStore';
 import { useTeamChannelLinks } from '../../stores/teamChannelLinksStore';
 import { isEventLiveOrPastStart } from '../../services/sports';
-import { applyTvFocus } from '../../services/spatialNavigation';
 import { GameDetail } from './GameDetail';
 import { MiniGameCard } from './SportsLiveGameSidebar';
 import './SportsLiveGameSidebar.css';
@@ -56,7 +55,7 @@ export function LiveGamesModal({
     // details lands back on that game instead of losing the position.
     const card = lastOpenedCardRef.current;
     if (card && card.isConnected) {
-      applyTvFocus(card);
+      card.focus();
     }
   }, []);
 
@@ -125,7 +124,7 @@ export function LiveGamesModal({
       const modal = document.querySelector<HTMLElement>('.lgm-modal');
       const firstCard = modal?.querySelector<HTMLElement>('.lgm-card');
       if (firstCard) {
-        applyTvFocus(firstCard);
+        firstCard.focus();
         return;
       }
       attempts += 1;

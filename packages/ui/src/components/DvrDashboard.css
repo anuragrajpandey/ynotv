@@ -112,7 +112,7 @@
 }
 
 .dvr-nav-badge {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: var(--bg-primary, #1a1a1a);
     font-size: 11px;
     font-weight: 700;
@@ -174,7 +174,7 @@
     border: 1px solid var(--border-color, #2a2a2a);
     background: transparent;
     color: var(--text-secondary, #888);
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
@@ -258,7 +258,7 @@
     width: 40px;
     height: 40px;
     border: 3px solid rgba(255, 255, 255, 0.1);
-    border-top-color: var(--accent-primary, #00d4ff);
+    border-top-color: var(--accent-primary, #ff8c00);
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -341,8 +341,8 @@
 }
 
 .dvr-status-dot.scheduled {
-    background: var(--accent-primary, #00d4ff);
-    box-shadow: 0 0 8px var(--accent-glow, rgba(0, 212, 255, 0.4));
+    background: var(--accent-primary, #ff8c00);
+    box-shadow: 0 0 8px var(--accent-glow, rgba(255, 140, 0, 0.4));
 }
 
 /* ============================================
@@ -366,8 +366,8 @@
 }
 
 .dvr-card:hover {
-    border-color: var(--dvr-card-hover-border-color, var(--accent-primary, #00d4ff));
-    box-shadow: var(--dvr-card-hover-shadow, 0 4px 20px var(--accent-glow, rgba(0, 212, 255, 0.15)));
+    border-color: var(--dvr-card-hover-border-color, var(--accent-primary, #ff8c00));
+    box-shadow: var(--dvr-card-hover-shadow, 0 4px 20px var(--accent-glow, rgba(255, 140, 0, 0.15)));
     transform: var(--dvr-card-hover-transform, translateY(-2px));
 }
 
@@ -399,9 +399,9 @@
 }
 
 .dvr-card-status-badge.scheduled {
-    background: rgba(0, 212, 255, 0.15);
-    color: var(--accent-primary, #00d4ff);
-    border: 1px solid var(--accent-glow, rgba(0, 212, 255, 0.3));
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+    color: var(--accent-primary, #ff8c00);
+    border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.3));
 }
 
 .dvr-card-actions {
@@ -417,7 +417,7 @@
     justify-content: center;
     background: var(--surface-hover, rgba(60, 60, 60, 0.9));
     border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
-    border-radius: 8px;
+    border-radius: 10px;
     color: var(--text-secondary, rgba(255, 255, 255, 0.7));
     cursor: pointer;
     transition: all 0.2s ease;
@@ -426,7 +426,7 @@
 .dvr-btn-icon:hover {
     background: var(--surface-active, rgba(80, 80, 80, 0.95));
     color: var(--text-primary, #fff);
-    border-color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
 }
 
 .dvr-btn-icon.danger:hover {
@@ -556,8 +556,8 @@
 }
 
 .dvr-media-card:hover {
-    border-color: var(--dvr-card-hover-border-color, var(--accent-primary, #00d4ff));
-    box-shadow: var(--dvr-card-hover-shadow, 0 8px 32px var(--accent-glow, rgba(0, 212, 255, 0.2)));
+    border-color: var(--dvr-card-hover-border-color, var(--accent-primary, #ff8c00));
+    box-shadow: var(--dvr-card-hover-shadow, 0 8px 32px var(--accent-glow, rgba(255, 140, 0, 0.2)));
     transform: var(--dvr-card-hover-transform, translateY(-4px));
 }
 
@@ -608,20 +608,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border: none;
     border-radius: 50%;
     color: var(--bg-primary, #1a1a1a);
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 20px var(--accent-glow, rgba(0, 212, 255, 0.4));
+    box-shadow: 0 4px 20px var(--accent-glow, rgba(255, 140, 0, 0.4));
     pointer-events: auto;
     z-index: 10;
 }
 
 .dvr-play-btn:hover {
     transform: scale(1.1);
-    box-shadow: 0 6px 30px var(--accent-glow, rgba(0, 212, 255, 0.6));
+    box-shadow: 0 6px 30px var(--accent-glow, rgba(255, 140, 0, 0.6));
 }
 
 .dvr-media-badge {
@@ -683,7 +683,7 @@
 .dvr-media-duration {
     font-size: 12px;
     margin: 4px 0 0 0;
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
     font-weight: 500;
 }
 
@@ -730,7 +730,7 @@
 
 .dvr-media-rename:hover,
 .dvr-media-convert:hover {
-    background: rgba(0, 212, 255, 0.8);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 80%, transparent);
     color: #fff;
 }
 
@@ -881,10 +881,10 @@
     -webkit-appearance: none;
     width: 18px;
     height: 18px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border-radius: 50%;
     cursor: pointer;
-    box-shadow: 0 0 10px var(--accent-glow, rgba(0, 212, 255, 0.4));
+    box-shadow: 0 0 10px var(--accent-glow, rgba(255, 140, 0, 0.4));
     transition: transform 0.2s ease;
 }
 
@@ -895,7 +895,7 @@
 .dvr-form-value {
     font-size: 14px;
     font-weight: 600;
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
     min-width: 50px;
     text-align: right;
     font-family: 'SF Mono', Monaco, monospace;
@@ -919,7 +919,7 @@
 }
 
 .dvr-form-input:focus {
-    border-color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
     background: rgba(255, 255, 255, 0.08);
 }
 
@@ -959,13 +959,13 @@
 }
 
 .dvr-btn.primary {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: var(--bg-primary, #1a1a1a);
     font-weight: 600;
 }
 
 .dvr-btn.primary:hover:not(:disabled) {
-    box-shadow: 0 0 20px var(--accent-glow, rgba(0, 212, 255, 0.4));
+    box-shadow: 0 0 20px var(--accent-glow, rgba(255, 140, 0, 0.4));
     transform: translateY(-1px);
 }
 
@@ -1080,7 +1080,7 @@
     border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
     color: var(--text-secondary, rgba(255, 255, 255, 0.7));
     padding: 6px 14px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -1089,7 +1089,7 @@
 .dvr-btn-clear:hover {
     background: var(--bg-hover, rgba(255, 255, 255, 0.05));
     color: var(--text-primary, white);
-    border-color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
 }
 
 .dvr-downloads-list {
@@ -1110,8 +1110,8 @@
 }
 
 .dvr-download-card:hover {
-    border-color: var(--dvr-card-hover-border-color, var(--accent-primary, #00d4ff));
-    box-shadow: var(--dvr-card-hover-shadow, 0 4px 20px var(--accent-glow, rgba(0, 212, 255, 0.15)));
+    border-color: var(--dvr-card-hover-border-color, var(--accent-primary, #ff8c00));
+    box-shadow: var(--dvr-card-hover-shadow, 0 4px 20px var(--accent-glow, rgba(255, 140, 0, 0.15)));
     transform: var(--dvr-card-hover-transform, translateY(-2px));
 }
 
@@ -1130,9 +1130,9 @@
 }
 
 .dvr-download-status-badge.downloading {
-    background: rgba(0, 212, 255, 0.15);
-    color: var(--accent-primary, #00d4ff);
-    border: 1px solid var(--accent-glow, rgba(0, 212, 255, 0.3));
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+    color: var(--accent-primary, #ff8c00);
+    border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.3));
 }
 
 .dvr-download-status-badge.completed {
@@ -1203,7 +1203,7 @@
 
 .dvr-download-progress-percent {
     font-weight: 600;
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .dvr-download-error {
@@ -1213,8 +1213,8 @@
 }
 
 .dvr-progress-fill.downloads {
-    background: linear-gradient(90deg, #0088cc, #00d4ff);
-    box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+    background: linear-gradient(90deg, #0088cc, var(--accent-primary, #ff8c00));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
 }
 
 .dvr-progress-fill.downloads.extracting {
@@ -1239,8 +1239,8 @@
 }
 
 .dvr-downloads-search-input:focus {
-    border-color: var(--accent-primary, #00d4ff) !important;
-    box-shadow: 0 0 8px var(--accent-glow, rgba(0, 212, 255, 0.2));
+    border-color: var(--accent-primary, #ff8c00) !important;
+    box-shadow: 0 0 8px var(--accent-glow, rgba(255, 140, 0, 0.2));
     background: rgba(255, 255, 255, 0.08) !important;
 }
 
@@ -1265,7 +1265,7 @@
 
 .dvr-download-card:hover .dvr-download-poster {
     transform: scale(1.02);
-    border-color: var(--accent-primary, rgba(0, 212, 255, 0.4));
+    border-color: var(--accent-primary, rgba(255, 140, 0, 0.4));
 }
 
 .dvr-download-poster-img {
@@ -1324,7 +1324,7 @@
 
 .dvr-downloads-list.show-posters .dvr-download-actions .dvr-btn-icon:hover {
     background: rgba(255, 255, 255, 0.2) !important;
-    border-color: var(--accent-primary, #00d4ff) !important;
+    border-color: var(--accent-primary, #ff8c00) !important;
     transform: scale(1.08);
 }
 
@@ -1399,8 +1399,8 @@
 }
 
 .dvr-downloads-toggle-posters input[type="checkbox"]:checked {
-    background: var(--accent-primary, #00d4ff);
-    box-shadow: 0 0 8px var(--accent-glow, rgba(0, 212, 255, 0.4));
+    background: var(--accent-primary, #ff8c00);
+    box-shadow: 0 0 8px var(--accent-glow, rgba(255, 140, 0, 0.4));
 }
 
 .dvr-downloads-toggle-posters input[type="checkbox"]::before {
@@ -1449,9 +1449,9 @@
 }
 
 .dvr-downloads-stats-chip.downloading {
-    background: rgba(0, 212, 255, 0.08);
-    border-color: rgba(0, 212, 255, 0.15);
-    color: var(--accent-primary, #00d4ff);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent);
+    border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+    color: var(--accent-primary, #ff8c00);
 }
 
 .dvr-downloads-stats-chip.queued {
@@ -1480,8 +1480,8 @@
 }
 
 .dvr-downloads-stats-dot.downloading {
-    background: var(--accent-primary, #00d4ff);
-    box-shadow: 0 0 6px var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
+    box-shadow: 0 0 6px var(--accent-primary, #ff8c00);
     animation: pulse-dot 1.5s infinite ease-in-out;
 }
 
@@ -1507,7 +1507,7 @@
     50% {
         transform: scale(1.15);
         opacity: 1;
-        box-shadow: 0 0 10px var(--accent-primary, #00d4ff);
+        box-shadow: 0 0 10px var(--accent-primary, #ff8c00);
     }
     100% {
         transform: scale(0.9);
@@ -1553,7 +1553,7 @@
     font-weight: 500;
     text-align: left;
     cursor: pointer;
-    border-radius: 6px;
+    border-radius: 10px;
     white-space: nowrap;
     transition: all 0.2s ease;
     display: flex;
@@ -1561,8 +1561,8 @@
 }
 
 .dvr-convert-dropdown button:hover {
-    background: rgba(0, 212, 255, 0.15);
-    color: #00d4ff;
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+    color: var(--accent-primary, #ff8c00);
 }
 
 /* Converting Glassmorphic Overlay */
@@ -1588,7 +1588,7 @@
     width: 32px;
     height: 32px;
     border: 3px solid rgba(255, 255, 255, 0.1);
-    border-top: 3px solid #00d4ff;
+    border-top: 3px solid var(--accent-primary, #ff8c00);
     border-radius: 50%;
     animation: dvr-spin 1s linear infinite;
 }
@@ -1745,7 +1745,7 @@
     border: none;
     background: transparent;
     color: var(--text-secondary, rgba(255, 255, 255, 0.6));
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -1758,10 +1758,10 @@
 }
 
 .dvr-filter-btn.active {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: #000;
     font-weight: 600;
-    box-shadow: 0 2px 10px rgba(0, 212, 255, 0.3);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
 }
 
 /* Recurrence display on cards */
@@ -1845,8 +1845,8 @@
 
 .dvr-duration-badge {
     font-size: 0.8rem;
-    color: var(--accent-primary, #00d4ff);
-    background: rgba(0, 212, 255, 0.1);
+    color: var(--accent-primary, #ff8c00);
+    background: color-mix(in srgb, var(--accent-primary, #ff8c00) 10%, transparent);
     padding: 2px 8px;
     border-radius: 4px;
 }
@@ -1892,8 +1892,8 @@
 .dvr-save-btn {
     padding: 6px 12px;
     font-size: 0.8rem;
-    border: 1px solid rgba(0, 212, 255, 0.4);
-    border-radius: 4px;
+    border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
+    border-radius: 10px;
     cursor: pointer;
     outline: none;
 }

@@ -11,7 +11,7 @@ import {
 } from './local-library';
 import { buildTmdbEntryForFolder } from './scan';
 
-const LAST_SYNC_KEY = 'ynotv.local.last_sync_time';
+const LAST_SYNC_KEY = 'elitestocks.local.last_sync_time';
 const SYNC_THROTTLE_MS = 3 * 60 * 1000; // 3 minutes throttle between automatic background scans
 const AUTO_SYNC_INTERVAL_MS = 15 * 60 * 1000; // auto sync every 15 minutes while app is open
 

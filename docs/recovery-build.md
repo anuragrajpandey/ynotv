@@ -86,7 +86,7 @@ Settings health-check stay in the code either way; they only report sizes.)
 
 If the database won't open at all (`Database opens: no`), the rebuild button is
 disabled and the screen instructs the user to close the app and delete
-`%APPDATA%\com.ynotv.app\ynotv.db` (plus `ynotv.db-wal`/`ynotv.db-shm`)
+`%APPDATA%\com.elitestockstv.app\elitestocks.db` (plus `elitestocks.db-wal`/`elitestocks.db-shm`)
 manually, then relaunch.
 
 ## Notes / caveats

@@ -11,7 +11,7 @@
  */
 
 import { fetch as tauriFetch } from '@tauri-apps/plugin-http';
-import type { Channel, Category } from '@ynotv/core';
+import type { Channel, Category } from '@elitestockstv/core';
 
 const XTREAM_STREAM_ID_RE = /\/live\/[^/]+\/[^/]+\/(\d+)(?:\.(?:ts|m3u8|m3u))?/i;
 

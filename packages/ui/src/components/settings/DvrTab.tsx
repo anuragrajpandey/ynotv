@@ -235,7 +235,7 @@ export function DvrTab() {
                             htmlFor="separateDownloadFolders"
                             className="dvr-toggle-switch"
                             style={{
-                                background: separateDownloadFolders ? 'linear-gradient(135deg, #00d4ff, #0072ff)' : undefined,
+                                background: separateDownloadFolders ? 'linear-gradient(135deg, #ff8c00, #0072ff)' : undefined,
                             }}
                         >
                             <span
@@ -358,7 +358,7 @@ export function DvrTab() {
                             htmlFor="autoCleanup"
                             className="dvr-toggle-switch"
                             style={{
-                                background: autoCleanup ? 'linear-gradient(135deg, #00d4ff, #0072ff)' : undefined,
+                                background: autoCleanup ? 'linear-gradient(135deg, #ff8c00, #0072ff)' : undefined,
                             }}
                         >
                             <span
@@ -466,7 +466,7 @@ export function DvrTab() {
                                 htmlFor="allowPermissiveHls"
                                 className="dvr-toggle-switch"
                                 style={{
-                                    background: allowPermissiveHls ? 'linear-gradient(135deg, #00d4ff, #0072ff)' : undefined,
+                                    background: allowPermissiveHls ? 'linear-gradient(135deg, #ff8c00, #0072ff)' : undefined,
                                 }}
                             >
                                 <span

@@ -28,7 +28,7 @@
 .stremio-cal-view-btn {
   padding: 6px 16px;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-muted, rgba(255, 255, 255, 0.5));
   font-size: 0.8rem;
@@ -278,7 +278,7 @@
 
 .stremio-cal-grid-ep-se {
   display: block;
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
   font-weight: 600;
   font-size: 0.6rem;
 }

@@ -92,7 +92,7 @@
 
 .movie-detail:hover::-webkit-scrollbar-thumb,
 .movie-detail::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover-color, var(--accent-primary, #00d4ff));
+  background: var(--scrollbar-hover-color, var(--accent-primary, #ff8c00));
 }
 
 /* Header */

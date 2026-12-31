@@ -186,7 +186,7 @@
 .meta-birth-link:hover,
 .meta-place-link:hover {
   color: #ffffff;
-  text-decoration-color: var(--accent-primary, #00d4ff);
+  text-decoration-color: var(--accent-primary, #ff8c00);
 }
 
 .person-bio-container {
@@ -236,7 +236,7 @@
 }
 
 .bio-film-link:hover {
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
 }
 
 .nuvio-person-filmography {
@@ -409,7 +409,7 @@
   border-radius: 4px;
   font-size: 0.6875rem;
   font-weight: 700;
-  color: var(--accent-primary, #00d4ff);
+  color: var(--accent-primary, #ff8c00);
   z-index: 2;
 }
 

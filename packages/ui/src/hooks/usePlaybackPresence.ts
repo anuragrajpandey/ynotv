@@ -34,7 +34,7 @@ export function usePlaybackPresence(state: PlaybackState): void {
     }
 
     setPlaybackPresence({
-      title: title || i18n.t('common:watchingYnotv'),
+      title: title || i18n.t('common:watchingApp'),
       subtitle: subtitle || undefined,
       posterUrl: posterUrl || undefined,
       paused,

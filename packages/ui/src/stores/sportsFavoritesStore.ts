@@ -7,7 +7,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { SportsTeam } from '@ynotv/core';
+import type { SportsTeam } from '@elitestockstv/core';
 
 export interface FavoriteTeam extends SportsTeam {
   addedAt: number;

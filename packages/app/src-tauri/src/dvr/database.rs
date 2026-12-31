@@ -46,7 +46,7 @@ impl DvrDatabase {
             .app_data_dir()
             .context("Failed to get app data directory")?;
 
-        let db_path = app_data_dir.join("ynotv.db");
+        let db_path = app_data_dir.join("elitestocks.db");
 
         info!("Initializing DVR database at: {:?}", db_path);
 

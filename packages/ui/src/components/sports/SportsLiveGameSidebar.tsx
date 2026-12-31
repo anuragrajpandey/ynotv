@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import type { Ref } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import type { StoredChannel, TeamChannelLink } from '../../db';
 import { db } from '../../db';
 import { useSportsPolling } from '../../hooks/useSportsPolling';
@@ -17,7 +17,6 @@ import {
   setCachedGameStreams,
   queuePrefetchGameStreams,
 } from '../../services/sports/gameStreamSearcher';
-import { applyTvFocus } from '../../services/spatialNavigation';
 import { useUIStore } from '../../stores/uiStore';
 import { GameDetail } from './GameDetail';
 import './SportsLiveGameSidebar.css';
@@ -328,21 +327,6 @@ export function MiniGameCard({
     },
     [rootRef]
   );
-
-  // When inline search results finish loading, drop the D-pad highlight on the
-  // first result (controller flows only), so selecting Find Streams lands at
-  // the top of the results instead of leaving the highlight on the toggle or
-  // the results ✕ button.
-  useEffect(() => {
-    if (!localSearchChannels || localSearchChannels.length === 0) return;
-    if (!document.body.classList.contains('tv-nav-active')) return;
-    const cardEl = cardRef.current;
-    if (!cardEl) return;
-    const firstPill = cardEl.querySelector<HTMLElement>('.slg-stream-pill');
-    if (firstPill) {
-      applyTvFocus(firstPill);
-    }
-  }, [localSearchChannels]);
 
   const awayWinning = (event.awayScore ?? 0) > (event.homeScore ?? 0);
   const homeWinning = (event.homeScore ?? 0) > (event.awayScore ?? 0);

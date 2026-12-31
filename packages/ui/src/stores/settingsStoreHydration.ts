@@ -1,9 +1,6 @@
-import { useSettingsStore, DEFAULT_SUBTITLE_SETTINGS, DEFAULT_MAX_SEARCH_RESULTS, DEFAULT_CONTROLLER_MAPPINGS, DEFAULT_CONTROLLER_CHORDS, DEFAULT_KEYBOARD_CONTROLLER_MAPPINGS, clampMaxSearchResults } from './settingsStore';
+import { useSettingsStore, DEFAULT_SUBTITLE_SETTINGS, DEFAULT_MAX_SEARCH_RESULTS, clampMaxSearchResults } from './settingsStore';
 import type { SettingsState } from './settingsStore';
-import type { SavedLayoutState } from '../hooks/useLayoutPersistence';
 import type { ThemeId } from '../types/app';
-import type { PhoneRemoteConfig } from '../types/phoneRemote';
-import { DEFAULT_PHONE_REMOTE_CONFIG } from '../types/phoneRemote';
 import i18n, { isSupportedLocale } from '../i18n';
 
 /* ---------------------------------------------------------------------------
@@ -17,6 +14,8 @@ import i18n, { isSupportedLocale } from '../i18n';
    are guarded here; the `?? default` fallbacks in the setState below cover
    missing values.
    --------------------------------------------------------------------------- */
+
+import { isLowEndDevice, LOW_END_SETTINGS } from '../utils/performanceProfile';
 
 // The theme picker's id set is the source of truth; keep a copy here so the
 // store layer validates without importing a component (ThemeTab renders THEMES).
@@ -41,7 +40,7 @@ const THEME_IDS: ReadonlySet<string> = new Set([
 ]);
 
 const BOOLEAN_KEYS = new Set([
-  'rememberLastChannels', 'reopenLastOnStartup', 'timeshiftEnabled', 'includeSourceInSearch',
+  'timeshiftEnabled', 'includeSourceInSearch',
   'includeSourceInVodSearch', 'includeAllChannelsToPlaylist', 'hideDisabledSources',
   'useAdvancedSearchForRegular', 'searchCustomPlaylists', 'channelInfoOverlayEnabled',
   'channelInfoOverlayHideDescription', 'channelInfoOverlayHideMetaBadge', 'channelInfoOverlayHideLogo',
@@ -69,8 +68,7 @@ const BOOLEAN_KEYS = new Set([
   'showVodAll', 'showVodFavorites', 'showVodPlaylists', 'showVodLocal', 'showVodRecent',
   'useEventBasedReconnect', 'stallDetectionEnabled', 'showLoadingScreen',
   'transparentGuideHideHeader', 'allowLanSources', 'categorySidebarAutohide', 'v3DefaultMigrated', 'volumePercentDefaultMigrated', 'subAssOverrideDefaultMigrated', 'epgLazyLoadingDefaultMigrated', 'collapseSourceCategoriesOnStartupDefaultMigrated',
-  'hdrTonemapToSdr', 'showHdrQuickToggle', 'controllerEnabled', 'controllerBackgroundListening', 'remoteControlEnabled',
-] as const);
+  'hdrTonemapToSdr', 'showHdrQuickToggle', ] as const);
 
 const NUMBER_KEYS = new Set([
   'timeshiftCacheBytes', 'liveBufferOffset', 'maxSearchResults', 'sourceFontSize',
@@ -81,8 +79,7 @@ const NUMBER_KEYS = new Set([
   'streamMaxRetries', 'streamWatchdogSeconds', 'channelFontSize', 'categoryFontSize',
   'epgTitleFontSize', 'epgBodyFontSize', 'uiScale', 'transparentGuideHeight',
   'transparentGuideOverlayOpacity', 'transparentGuideSidebarOpacity',
-  'stremioBadgeSize', 'nuvioBadgeSize', 'controllerDeadzone', 'remoteControlPort',
-]);
+  'stremioBadgeSize', 'nuvioBadgeSize', ]);
 
 /** Coerce type-sensitive stored values; leave everything else untouched. */
 function sanitizeSettingData(data: Record<string, any>): Record<string, any> {
@@ -147,24 +144,6 @@ let hydrationStarted = false;
 /** Kick off the single boot load once (idempotent, race-free). */
 export function sanitizeHydratedSettings(data: Record<string, any>): Record<string, any> {
   const result: Record<string, any> = { ...data };
-  if (data.phoneRemoteConfig && typeof data.phoneRemoteConfig === 'object') {
-    result.phoneRemoteConfig = {
-      ...DEFAULT_PHONE_REMOTE_CONFIG,
-      ...data.phoneRemoteConfig,
-      cornerButtons: {
-        ...DEFAULT_PHONE_REMOTE_CONFIG.cornerButtons,
-        ...(data.phoneRemoteConfig.cornerButtons || {}),
-      },
-      centerButtons: {
-        ...DEFAULT_PHONE_REMOTE_CONFIG.centerButtons,
-        ...(data.phoneRemoteConfig.centerButtons || {}),
-      },
-      layout: {
-        ...DEFAULT_PHONE_REMOTE_CONFIG.layout,
-        ...(data.phoneRemoteConfig.layout || {}),
-      },
-    };
-  }
   return result;
 }
 
@@ -185,14 +164,12 @@ async function hydrateSettingsStore(): Promise<void> {
   try {
     const result = await window.storage.getSettings();
 
-    // Also check localStorage for saved layout state and theme (saved on app close)
-    let localStorageState: SavedLayoutState | null = null;
+    // Also check localStorage for the theme (saved on app close)
     let localStorageTheme: string | null = null;
     try {
       const localData = localStorage.getItem('app-settings');
       if (localData) {
         const parsed = JSON.parse(localData);
-        localStorageState = parsed.savedLayoutState ?? null;
         localStorageTheme = parsed.theme ?? null;
       }
     } catch (e) {
@@ -268,6 +245,25 @@ async function hydrateSettingsStore(): Promise<void> {
         }
       }
 
+      // Low-end PCs start with the lighter visual settings. Runs once, and only
+      // if the user has never chosen any of them. Changeable in Performance.
+      if (!data.performanceProfileChecked) {
+        data.performanceProfileChecked = true;
+        const untouched = Object.keys(LOW_END_SETTINGS).every(
+          (key) => (data as Record<string, unknown>)[key] === undefined,
+        );
+        const patch = {
+          performanceProfileChecked: true,
+          ...(untouched && isLowEndDevice() ? LOW_END_SETTINGS : {}),
+        };
+        Object.assign(data, patch);
+        try {
+          window.storage.updateSettings(patch as any).catch(() => {});
+        } catch (e) {
+          console.warn('[settingsHydration] Failed to persist performance profile:', e);
+        }
+      }
+
       // collapseSourceCategoriesOnStartup default ON migration: runs once for
       // users upgrading or installing. If the flag is missing, force it ON once
       // and mark the migration done. If a user later turns it off, the flag
@@ -286,15 +282,13 @@ async function hydrateSettingsStore(): Promise<void> {
 
       if (data.savedVolume !== undefined) {
         try {
-          if (localStorage.getItem('ynotv_volume') === null) {
-            localStorage.setItem('ynotv_volume', String(data.savedVolume));
+          if (localStorage.getItem('elitestocks_volume') === null) {
+            localStorage.setItem('elitestocks_volume', String(data.savedVolume));
           }
         } catch {}
       }
 
       store.setState({
-        rememberLastChannels: data.rememberLastChannels ?? false,
-        reopenLastOnStartup: data.reopenLastOnStartup ?? false,
         timeshiftEnabled: data.timeshiftEnabled ?? true,
         timeshiftCacheBytes: data.timeshiftCacheBytes ?? 268_435_456,
         liveBufferOffset: data.liveBufferOffset ?? 0,
@@ -432,7 +426,6 @@ async function hydrateSettingsStore(): Promise<void> {
         stallDetectionEnabled: data.stallDetectionEnabled ?? true,
         showLoadingScreen: data.showLoadingScreen ?? false,
         channelAudioDelays: data.channelAudioDelays && typeof data.channelAudioDelays === 'object' ? data.channelAudioDelays : {},
-        startupView: data.startupView ?? 'none',
         castEnabled: data.castEnabled ?? false,
         castRewriteTs: data.castRewriteTs ?? true,
         discordRichPresence: data.discordRichPresence ?? false,
@@ -441,39 +434,6 @@ async function hydrateSettingsStore(): Promise<void> {
         discordShowWhenBrowsing: data.discordShowWhenBrowsing ?? true,
         discordShowPoster: data.discordShowPoster ?? true,
         discordShowTimestamp: data.discordShowTimestamp ?? true,
-        controllerEnabled: data.controllerEnabled ?? false,
-        controllerBackgroundListening: data.controllerBackgroundListening ?? false,
-        controllerDeadzone: typeof data.controllerDeadzone === 'number' ? data.controllerDeadzone : 0.45,
-        controllerMappings: data.controllerMappings && typeof data.controllerMappings === 'object'
-          ? { ...DEFAULT_CONTROLLER_MAPPINGS, ...data.controllerMappings }
-          : { ...DEFAULT_CONTROLLER_MAPPINGS },
-        keyboardControllerEnabled: data.keyboardControllerEnabled ?? false,
-        keyboardControllerMappings: data.keyboardControllerMappings && typeof data.keyboardControllerMappings === 'object'
-          ? { ...DEFAULT_KEYBOARD_CONTROLLER_MAPPINGS, ...data.keyboardControllerMappings }
-          : { ...DEFAULT_KEYBOARD_CONTROLLER_MAPPINGS },
-        controllerChords: data.controllerChords && typeof data.controllerChords === 'object'
-          ? { ...DEFAULT_CONTROLLER_CHORDS, ...data.controllerChords }
-          : { ...DEFAULT_CONTROLLER_CHORDS },
-        remoteControlEnabled: data.remoteControlEnabled ?? false,
-        remoteControlPort: typeof data.remoteControlPort === 'number' ? data.remoteControlPort : 11470,
-        phoneRemoteConfig: data.phoneRemoteConfig && typeof data.phoneRemoteConfig === 'object'
-          ? {
-              ...DEFAULT_PHONE_REMOTE_CONFIG,
-              ...data.phoneRemoteConfig,
-              cornerButtons: {
-                ...DEFAULT_PHONE_REMOTE_CONFIG.cornerButtons,
-                ...(data.phoneRemoteConfig.cornerButtons || {}),
-              },
-              centerButtons: {
-                ...DEFAULT_PHONE_REMOTE_CONFIG.centerButtons,
-                ...(data.phoneRemoteConfig.centerButtons || {}),
-              },
-              layout: {
-                ...DEFAULT_PHONE_REMOTE_CONFIG.layout,
-                ...(data.phoneRemoteConfig.layout || {}),
-              },
-            }
-          : { ...DEFAULT_PHONE_REMOTE_CONFIG },
         enableCustomScrollbarWidth: data.enableCustomScrollbarWidth ?? false,
         customScrollbarWidth: data.customScrollbarWidth ?? 12,
         hardwareAcceleration: data.hardwareAcceleration ?? true,
@@ -535,9 +495,6 @@ async function hydrateSettingsStore(): Promise<void> {
       // values are set below purely as STATE — the DOM applier (Phase 3)
       // applies them from the store.
 
-      // Use localStorage state if available (more recent), otherwise use Tauri storage
-      store.setState({ savedLayoutState: localStorageState || data.savedLayoutState || null });
-
       // Load active custom theme config FIRST so the theme never applies with
       // an uninitialized config. Tauri storage is authoritative; fall back to
       // the localStorage mirror only when the store has none (e.g. a fresh
@@ -572,7 +529,7 @@ async function hydrateSettingsStore(): Promise<void> {
       // Theme — Tauri storage is authoritative; localStorage mirror is the
       // fallback (the mirror is seeded at module load for first paint, so a
       // fresh install without a stored theme resolves to the default below).
-      const savedTheme: ThemeId = (data.theme as ThemeId) || (localStorageTheme as ThemeId) || 'dark-cyan';
+      const savedTheme: ThemeId = (data.theme as ThemeId) || (localStorageTheme as ThemeId) || 'dark-orange';
       store.setState({ theme: savedTheme });
 
       // Propagate Tauri values to localStorage
@@ -609,11 +566,7 @@ async function hydrateSettingsStore(): Promise<void> {
             .catch((err) => console.warn('[settingsHydration] Failed to save timeshift migration flag:', err));
         }
       }
-    } else if (localStorageState) {
-      // Fallback to localStorage if Tauri storage is empty
-      store.setState({ savedLayoutState: localStorageState });
-      console.log('[settingsHydration] Loaded saved layout state from localStorage:', localStorageState);
-
+    } else {
       if (localStorageTheme) {
         store.setState({ theme: localStorageTheme as ThemeId });
       }

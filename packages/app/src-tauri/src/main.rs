@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    packagesapp_lib::run();
+    elitestocks_tv_lib::run();
 }

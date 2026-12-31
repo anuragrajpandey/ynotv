@@ -302,7 +302,7 @@ export function FailoverTab() {
                 style={{
                   background: 'rgba(0, 212, 255, 0.12)',
                   borderColor: 'rgba(0, 212, 255, 0.35)',
-                  color: 'var(--accent-primary, #00d4ff)',
+                  color: 'var(--accent-primary, #ff8c00)',
                 }}
                 title={i18n.t('settings:failover.smartAutoGroupTooltip', { defaultValue: 'Automatically scan and cluster similar channels into failover groups' })}
               >

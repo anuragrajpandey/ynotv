@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { formatTime } from '../utils/dateTime';
 import i18n from '../i18n';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import { getLiveScores, getLiveScoresForLeagues, isEventLiveOrPastStart } from '../services/sports';
 import { DEFAULT_LIVE_LEAGUES } from '../services/sports/config';
 

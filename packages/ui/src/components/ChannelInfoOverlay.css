@@ -180,7 +180,7 @@
 
 .cio-progress-fill {
   height: 100%;
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   border-radius: 2px;
   transition: width 0.5s ease;
 }

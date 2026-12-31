@@ -41,7 +41,7 @@ function LocalEpisodeRow({
           <span className="local-ep-item__file">{episode.filename}</span>
           {watchStatus.progressPercent > 0 && !watchStatus.completed && (
             <div style={{ width: '100%', maxWidth: '200px', height: '3px', background: 'rgba(255,255,255,0.1)', borderRadius: '2px', overflow: 'hidden', marginTop: '4px' }}>
-              <div style={{ width: `${watchStatus.progressPercent}%`, height: '100%', background: 'var(--accent-primary, #00d4ff)' }} />
+              <div style={{ width: `${watchStatus.progressPercent}%`, height: '100%', background: 'var(--accent-primary, #ff8c00)' }} />
             </div>
           )}
         </div>

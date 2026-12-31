@@ -23,13 +23,13 @@ export interface ScanState {
   updatedAt: number;
 }
 
-const SCAN_STATE_KEY = 'ynotv.library.local.scanState.v1';
+const SCAN_STATE_KEY = 'elitestocks.library.local.scanState.v1';
 
 // Per-file checkpoint: the full path list of the folder as first walked by the
 // scan. Persisted once at scan start so a resume can compute the remaining
 // files without re-walking the whole folder (the done-set is derived from the
 // local_entries table, which the scan now populates incrementally).
-const SCAN_FILES_KEY = 'ynotv.library.local.scanFiles.v1';
+const SCAN_FILES_KEY = 'elitestocks.library.local.scanFiles.v1';
 
 export function readScanStateSync(): ScanState | null {
   const raw = readAppKvSync(SCAN_STATE_KEY);

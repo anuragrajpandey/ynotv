@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
 import { formatTime, formatDate } from '../../utils/dateTime';
 import { useEpgClockFormat } from '../../stores/uiStore';
-import type { SportsEvent, SportsTeam } from '@ynotv/core';
+import type { SportsEvent, SportsTeam } from '@elitestockstv/core';
 import { 
   getTeamSchedule, 
   getTeamDetails, 

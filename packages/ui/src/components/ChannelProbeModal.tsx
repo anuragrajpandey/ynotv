@@ -18,7 +18,7 @@ import { reorderFailoverGroupChannels } from '../services/failover-groups';
 import { useTeamChannelLinksStore } from '../stores/teamChannelLinksStore';
 import { useSettingsStore } from '../stores/settingsStore';
 import { useSportsSettingsStore, ALL_LEAGUES } from '../stores/sportsSettingsStore';
-import type { Source } from '@ynotv/core';
+import type { Source } from '@elitestockstv/core';
 import { useTranslation } from 'react-i18next';
 import './ChannelProbeModal.css';
 
@@ -108,13 +108,13 @@ export function ChannelProbeModal({
   const [maxRetries, setMaxRetries] = useState<number>(3);
   const [autoSaveBadges, setAutoSaveBadges] = useState<boolean>(true);
   const [measureBitrate, setMeasureBitrate] = useState<boolean>(() =>
-    localStorage.getItem('ynotv:probeMeasureBitrate') === 'true'
+    localStorage.getItem('elitestocks:probeMeasureBitrate') === 'true'
   );
   const [ffmpegStatus, setFfmpegStatus] = useState<FfmpegStatus | null>(null);
 
   // Persist the "Measure Bitrate" toggle so it survives relaunches
   useEffect(() => {
-    localStorage.setItem('ynotv:probeMeasureBitrate', String(measureBitrate));
+    localStorage.setItem('elitestocks:probeMeasureBitrate', String(measureBitrate));
   }, [measureBitrate]);
 
   // Scan state
@@ -759,14 +759,14 @@ export function ChannelProbeModal({
   // primary. The mode is user-selectable and persists across relaunches.
   const [sortMode, setSortMode] = useState<'resolution' | 'bitrate'>(() => {
     try {
-      return localStorage.getItem('ynotv:probeSortMode') === 'bitrate' ? 'bitrate' : 'resolution';
+      return localStorage.getItem('elitestocks:probeSortMode') === 'bitrate' ? 'bitrate' : 'resolution';
     } catch {
       return 'resolution';
     }
   });
   useEffect(() => {
     try {
-      localStorage.setItem('ynotv:probeSortMode', sortMode);
+      localStorage.setItem('elitestocks:probeSortMode', sortMode);
     } catch {
       /* ignore */
     }

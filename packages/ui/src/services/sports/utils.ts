@@ -1,6 +1,6 @@
 import { formatTime, formatDate } from '../../utils/dateTime';
 import i18n from '../../i18n';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 
 /**
  * Sports Utils

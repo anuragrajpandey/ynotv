@@ -1,4 +1,4 @@
-const OVERRIDES_KEY = 'ynotv:customizedCategorySortOrders';
+const OVERRIDES_KEY = 'elitestocks:customizedCategorySortOrders';
 
 export function getCustomizedCategorySortOrders(): string[] {
   try {
@@ -23,5 +23,5 @@ export function setCategorySortCustomized(sourceId: string, customized: boolean)
     updated = current.filter(id => id !== sourceId);
   }
   localStorage.setItem(OVERRIDES_KEY, JSON.stringify(updated));
-  window.dispatchEvent(new CustomEvent('ynotv:category-sort-overrides-changed'));
+  window.dispatchEvent(new CustomEvent('elitestocks:category-sort-overrides-changed'));
 }

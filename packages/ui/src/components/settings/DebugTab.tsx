@@ -193,7 +193,7 @@ export function DebugTab({
                 }}
                 title={entry.key}
               >
-                <span style={{ color: '#00d4ff', marginRight: '8px' }}>
+                <span style={{ color: '#ff8c00', marginRight: '8px' }}>
                   {formatBytes(entry.bytes)}
                 </span>
                 {entry.key}

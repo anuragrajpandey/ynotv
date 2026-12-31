@@ -53,7 +53,7 @@
 .series-download-modal__title svg {
   width: 20px;
   height: 20px;
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
 }
 
 .series-download-modal__close {
@@ -106,9 +106,9 @@
   font-size: 0.8rem;
   font-weight: 500;
   padding: 4px 10px;
-  background: rgba(0, 212, 255, 0.15);
-  color: #00d4ff;
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  color: var(--accent-primary, #ff8c00);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
   border-radius: 9999px;
   flex-shrink: 0;
 }
@@ -142,9 +142,9 @@
 }
 
 .series-download-modal__option-card.active {
-  background: rgba(0, 212, 255, 0.08);
-  border-color: #00d4ff;
-  box-shadow: 0 0 16px rgba(0, 212, 255, 0.15);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent);
+  border-color: var(--accent-primary, #ff8c00);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
 }
 
 .series-download-modal__radio-outer {
@@ -161,14 +161,14 @@
 }
 
 .series-download-modal__option-card.active .series-download-modal__radio-outer {
-  border-color: #00d4ff;
+  border-color: var(--accent-primary, #ff8c00);
 }
 
 .series-download-modal__radio-inner {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #00d4ff;
+  background: var(--accent-primary, #ff8c00);
   opacity: 0;
   transform: scale(0.5);
   transition: all 150ms ease;
@@ -219,7 +219,7 @@
 .series-download-modal__preview-path {
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
   font-size: 0.82rem;
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
   word-break: break-all;
   white-space: normal;
 }
@@ -236,7 +236,7 @@
 
 .series-download-modal__btn-cancel {
   padding: 9px 18px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.8);
@@ -253,8 +253,8 @@
 
 .series-download-modal__btn-confirm {
   padding: 9px 20px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #00d4ff, #0072ff);
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-primary, #ff8c00), #0072ff);
   border: none;
   color: #fff;
   font-size: 0.9rem;

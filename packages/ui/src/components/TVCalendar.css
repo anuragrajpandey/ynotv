@@ -47,7 +47,7 @@
 .tvcal-controls button {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 6px 12px;
   color: #fff;
   cursor: pointer;
@@ -64,9 +64,9 @@
 }
 
 .tvcal-sync {
-  background: rgba(0, 212, 255, 0.15) !important;
-  color: #00d4ff !important;
-  border-color: rgba(0, 212, 255, 0.3) !important;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent) !important;
+  color: var(--accent-primary, #ff8c00) !important;
+  border-color: color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent) !important;
 }
 
 .tvcal-manage-btn {
@@ -147,8 +147,8 @@
 }
 
 .tvcal-day.today {
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
 }
 
 .tvcal-daynum {
@@ -159,7 +159,7 @@
 }
 
 .tvcal-day.today .tvcal-daynum {
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
 }
 
 .tvcal-daycontent {
@@ -198,7 +198,7 @@
 }
 
 .tvcal-ep-time {
-  color: #00d4ff;
+  color: var(--accent-primary, #ff8c00);
   font-weight: 600;
   font-size: 0.7rem;
 }
@@ -298,7 +298,7 @@
   background: rgba(255, 80, 80, 0.2);
   color: #ff5050;
   border: 1px solid rgba(255, 80, 80, 0.4);
-  border-radius: 4px;
+  border-radius: 10px;
   padding: 2px 8px;
   font-size: 0.75rem;
   cursor: pointer;

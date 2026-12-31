@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef, memo } from 'react';
 import i18n from '../../i18n';
-import type { SportsEvent } from '@ynotv/core';
+import type { SportsEvent } from '@elitestockstv/core';
 import { GameDetail } from './GameDetail';
 import { isEventLiveOrPastStart } from '../../services/sports';
 import { getStatusDisplay, sameEvents } from '../../services/sports/utils';

@@ -87,8 +87,8 @@
 }
 
 .nuvio-pin-modal-input:focus {
-  border-color: var(--accent-primary, #00d4ff);
-  box-shadow: 0 0 8px var(--accent-glow, rgba(0, 212, 255, 0.25));
+  border-color: var(--accent-primary, #ff8c00);
+  box-shadow: 0 0 8px var(--accent-glow, rgba(255, 140, 0, 0.25));
 }
 
 .nuvio-pin-modal-input::placeholder {
@@ -114,7 +114,7 @@
 .nuvio-pin-btn {
   flex: 1;
   height: 40px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -134,13 +134,13 @@
 }
 
 .nuvio-pin-btn-submit {
-  background: var(--accent-primary, #00d4ff);
+  background: var(--accent-primary, #ff8c00);
   color: #000000;
 }
 
 .nuvio-pin-btn-submit:hover:not(:disabled) {
   background: var(--accent-hover, #00b8d4);
-  box-shadow: 0 0 12px var(--accent-glow, rgba(0, 212, 255, 0.3));
+  box-shadow: 0 0 12px var(--accent-glow, rgba(255, 140, 0, 0.3));
 }
 
 .nuvio-pin-btn:disabled {

@@ -6,10 +6,10 @@
 }
 
 .tvcal-sync-btn {
-  background: linear-gradient(135deg, var(--surface-glow, rgba(0, 212, 255, 0.2)), var(--accent-glow, rgba(0, 212, 255, 0.1)));
-  color: var(--accent-primary, #00d4ff);
-  border: 1px solid var(--accent-glow, rgba(0, 212, 255, 0.4));
-  border-radius: 8px;
+  background: linear-gradient(135deg, var(--surface-glow, rgba(255, 140, 0, 0.2)), var(--accent-glow, rgba(255, 140, 0, 0.1)));
+  color: var(--accent-primary, #ff8c00);
+  border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.4));
+  border-radius: 10px;
   padding: 10px 20px;
   font-size: 0.9rem;
   font-weight: 500;
@@ -21,9 +21,9 @@
 }
 
 .tvcal-sync-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--accent-glow, rgba(0, 212, 255, 0.3)), var(--surface-glow, rgba(0, 212, 255, 0.15)));
+  background: linear-gradient(135deg, var(--accent-glow, rgba(255, 140, 0, 0.3)), var(--surface-glow, rgba(255, 140, 0, 0.15)));
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px var(--accent-glow, rgba(0, 212, 255, 0.2));
+  box-shadow: 0 4px 12px var(--accent-glow, rgba(255, 140, 0, 0.2));
 }
 
 .tvcal-sync-btn:active:not(:disabled) {
@@ -112,7 +112,7 @@
 }
 
 .tvcal-toggle-switch input:checked + .tvcal-toggle-slider {
-  background-color: var(--accent-primary, #00d4ff);
+  background-color: var(--accent-primary, #ff8c00);
 }
 
 .tvcal-toggle-switch input:checked + .tvcal-toggle-slider:before {

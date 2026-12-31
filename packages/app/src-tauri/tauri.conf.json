@@ -1,12 +1,12 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "EliteStocks TV",
-  "version": "2.5.2",
-  "identifier": "com.ynotv.app",
+  "version": "2.6.0",
+  "identifier": "com.elitestockstv.app",
   "build": {
-    "beforeDevCommand": "pnpm --filter @ynotv/ui dev",
+    "beforeDevCommand": "pnpm --filter @elitestockstv/ui dev",
     "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "pnpm --filter @ynotv/ui build",
+    "beforeBuildCommand": "pnpm --filter @elitestockstv/ui build",
     "frontendDist": "../../ui/dist"
   },
   "app": {
@@ -15,8 +15,9 @@
     "windows": [
       {
         "title": "EliteStocks TV",
-        "width": 1920,
-        "height": 1080,
+        "width": 1280,
+        "height": 720,
+        "center": true,
         "minWidth": 400,
         "minHeight": 300,
         "decorations": false,
@@ -34,7 +35,7 @@
     "updater": {
       "active": true,
       "dialog": false,
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZGRERENzgyRkQ3MkE3REMKUldUY3AzTDlndGZkYjZhdVB0QmpTellTMUU3VGdTcXFORWlXbzduMWMrd2V2dk4rR2xKWW95T0kK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDk2NUQwMkY3QTNCMDc4NUMKUldSY2VMQ2o5d0pkbG5wWThuVnJSL1phVlAremtMbmFZZVU3bm54a3hhdHFlSllvNndEK2dTZUcK",
       "endpoints": [
         "https://github.com/anuragrajpandey/EliteStocksTV-Player/releases/latest/download/latest.json"
       ]

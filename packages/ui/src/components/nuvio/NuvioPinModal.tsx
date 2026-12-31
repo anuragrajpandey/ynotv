@@ -83,7 +83,7 @@ export function NuvioPinModal({ profile, onClose, onSuccess }: NuvioPinModalProp
       <div className="nuvio-pin-modal-card" onClick={(e) => e.stopPropagation()}>
         <div 
           className="nuvio-pin-modal-avatar" 
-          style={{ backgroundColor: profile.avatar_color_hex || '#00d4ff' }}
+          style={{ backgroundColor: profile.avatar_color_hex || '#ff8c00' }}
         >
           {profile.name.charAt(0).toUpperCase()}
         </div>

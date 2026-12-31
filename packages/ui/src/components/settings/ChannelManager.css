@@ -107,9 +107,9 @@
 }
 
 .channel-manager-actions .active-toggle {
-    background: var(--sm-toggle-active-bg, var(--accent-primary, #00d4ff));
+    background: var(--sm-toggle-active-bg, var(--accent-primary, #ff8c00));
     color: var(--sm-toggle-active-color, var(--bg-primary, #000));
-    border: var(--sm-toggle-active-border, 1px solid var(--accent-primary, #00d4ff));
+    border: var(--sm-toggle-active-border, 1px solid var(--accent-primary, #ff8c00));
     box-shadow: var(--sm-toggle-active-shadow, none);
     font-weight: var(--sm-toggle-active-weight, 600);
 }
@@ -139,9 +139,9 @@
 
 .channel-search input:focus {
     outline: none;
-    border-color: var(--sm-input-focus-border, var(--accent-primary, #00d4ff));
+    border-color: var(--sm-input-focus-border, var(--accent-primary, #ff8c00));
     background: var(--sm-input-focus-bg, var(--surface-color, rgba(255, 255, 255, 0.05)));
-    box-shadow: var(--sm-input-focus-shadow, 0 0 0 1px var(--accent-primary, #00d4ff), 0 0 10px var(--accent-glow, rgba(0, 212, 255, 0.3)));
+    box-shadow: var(--sm-input-focus-shadow, 0 0 0 1px var(--accent-primary, #ff8c00), 0 0 10px var(--accent-glow, rgba(255, 140, 0, 0.3)));
 }
 
 .channel-search input::placeholder {
@@ -163,7 +163,7 @@
 }
 
 .channel-list:hover {
-    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(0, 212, 255, 0.5))) transparent;
+    scrollbar-color: var(--scrollbar-hover-color, var(--accent-primary, rgba(255, 140, 0, 0.5))) transparent;
 }
 
 .channel-list::-webkit-scrollbar {
@@ -180,7 +180,7 @@
 }
 
 .channel-list::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-thumb-hover-bg, var(--accent-primary, rgba(0, 212, 255, 0.5)));
+    background: var(--scrollbar-thumb-hover-bg, var(--accent-primary, rgba(255, 140, 0, 0.5)));
 }
 
 .channel-list .channel-item {
@@ -232,10 +232,10 @@
     left: 8px;
     right: 8px;
     height: 2px;
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     border-radius: 1px;
     pointer-events: none;
-    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent-primary, #ff8c00) 60%, transparent);
 }
 
 .channel-list .channel-item.drop-above::before {
@@ -247,7 +247,7 @@
 }
 
 .channel-list .channel-item.drag-over {
-    border-top: var(--sm-item-dragover-border-top, 2px solid var(--accent-primary, #00d4ff));
+    border-top: var(--sm-item-dragover-border-top, 2px solid var(--accent-primary, #ff8c00));
     background: var(--sm-item-dragover-bg, none);
 }
 
@@ -263,7 +263,7 @@
     width: 20px;
     height: 20px;
     cursor: pointer;
-    accent-color: var(--accent-primary, #00d4ff);
+    accent-color: var(--accent-primary, #ff8c00);
 }
 
 .channel-name {
@@ -298,7 +298,7 @@
 .channel-manager-footer button {
     padding: 10px 24px;
     border: var(--glass-border, 1px solid rgba(255, 255, 255, 0.1));
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: var(--category-font-size, 13px);
     transition: all 0.2s;
@@ -320,10 +320,10 @@
 }
 
 .save-btn {
-    background: var(--accent-primary, #00d4ff);
+    background: var(--accent-primary, #ff8c00);
     color: var(--bg-primary, #000);
     font-weight: 600;
-    border-color: var(--accent-primary, #00d4ff);
+    border-color: var(--accent-primary, #ff8c00);
 }
 
 .save-btn:hover:not(:disabled) {
@@ -339,9 +339,9 @@
 /* Filter Words Panel */
 .filter-words-panel {
     padding: var(--sm-panel-padding, 15px 20px);
-    background: var(--sm-panel-bg, var(--surface-glow, rgba(0, 212, 255, 0.05)));
-    border-top: var(--sm-panel-border, 1px solid var(--accent-primary, rgba(0, 212, 255, 0.2)));
-    border-bottom: var(--sm-panel-border, 1px solid var(--accent-primary, rgba(0, 212, 255, 0.2)));
+    background: var(--sm-panel-bg, var(--surface-glow, rgba(255, 140, 0, 0.05)));
+    border-top: var(--sm-panel-border, 1px solid var(--accent-primary, rgba(255, 140, 0, 0.2)));
+    border-bottom: var(--sm-panel-border, 1px solid var(--accent-primary, rgba(255, 140, 0, 0.2)));
 }
 
 .filter-words-header {
@@ -381,17 +381,17 @@
 
 .filter-words-input-row input:focus {
     outline: none;
-    border-color: var(--sm-input-focus-border, var(--accent-primary, #00d4ff));
+    border-color: var(--sm-input-focus-border, var(--accent-primary, #ff8c00));
     background: var(--sm-input-focus-bg, var(--surface-color, rgba(255, 255, 255, 0.05)));
-    box-shadow: var(--sm-input-focus-shadow, 0 0 0 1px var(--accent-primary, #00d4ff), 0 0 10px var(--accent-glow, rgba(0, 212, 255, 0.3)));
+    box-shadow: var(--sm-input-focus-shadow, 0 0 0 1px var(--accent-primary, #ff8c00), 0 0 10px var(--accent-glow, rgba(255, 140, 0, 0.3)));
 }
 
 .filter-add-btn {
     padding: 8px 16px;
-    background: var(--sm-btn-bg, var(--surface-glow, rgba(0, 212, 255, 0.2)));
-    border: var(--sm-btn-border, 1px solid var(--accent-primary, rgba(0, 212, 255, 0.4)));
+    background: var(--sm-btn-bg, var(--surface-glow, rgba(255, 140, 0, 0.2)));
+    border: var(--sm-btn-border, 1px solid var(--accent-primary, rgba(255, 140, 0, 0.4)));
     border-radius: var(--sm-btn-radius, 6px);
-    color: var(--sm-btn-color, var(--accent-primary, #00d4ff));
+    color: var(--sm-btn-color, var(--accent-primary, #ff8c00));
     cursor: pointer;
     font-size: var(--category-font-size, 13px);
     transition: var(--sm-btn-transition, all 0.2s);
@@ -399,9 +399,9 @@
 }
 
 .filter-add-btn:hover {
-    background: var(--sm-btn-hover-bg, var(--surface-hover, rgba(0, 212, 255, 0.3)));
-    border-color: var(--sm-btn-hover-border, var(--accent-primary, rgba(0, 212, 255, 0.4)));
-    color: var(--sm-btn-hover-color, var(--accent-primary, #00d4ff));
+    background: var(--sm-btn-hover-bg, var(--surface-hover, rgba(255, 140, 0, 0.3)));
+    border-color: var(--sm-btn-hover-border, var(--accent-primary, rgba(255, 140, 0, 0.4)));
+    color: var(--sm-btn-hover-color, var(--accent-primary, #ff8c00));
     transform: var(--sm-btn-hover-transform, none);
 }
 
@@ -422,17 +422,17 @@
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    background: var(--sm-tag-bg, var(--surface-glow, rgba(0, 212, 255, 0.15)));
-    border: var(--sm-tag-border, 1px solid var(--accent-primary, rgba(0, 212, 255, 0.3)));
+    background: var(--sm-tag-bg, var(--surface-glow, rgba(255, 140, 0, 0.15)));
+    border: var(--sm-tag-border, 1px solid var(--accent-primary, rgba(255, 140, 0, 0.3)));
     border-radius: var(--sm-tag-radius, 4px);
-    color: var(--sm-tag-color, var(--accent-primary, #00d4ff));
+    color: var(--sm-tag-color, var(--accent-primary, #ff8c00));
     font-size: calc(var(--channel-font-size, 14px) * 0.9);
 }
 
 .filter-word-remove {
     background: transparent;
     border: none;
-    color: var(--text-secondary, rgba(0, 212, 255, 0.7));
+    color: var(--text-secondary, rgba(255, 140, 0, 0.7));
     cursor: pointer;
     font-size: 12px;
     padding: 0 2px;
@@ -440,7 +440,7 @@
 }
 
 .filter-word-remove:hover {
-    color: var(--accent-primary, #00d4ff);
+    color: var(--accent-primary, #ff8c00);
 }
 
 /* Channel display name (filtered name) */
@@ -463,7 +463,7 @@
     font-size: 13px;
     cursor: pointer;
     padding: 4px 6px;
-    border-radius: 4px;
+    border-radius: 10px;
     margin-left: 4px;
     transition: all 0.15s;
     opacity: 0;
@@ -621,7 +621,7 @@
     border: 1px dashed var(--accent-glow, rgba(60, 200, 180, 0.25));
     color: var(--accent-primary, rgba(100, 230, 210, 0.85));
     padding: 7px 10px;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 12px;
     cursor: pointer;
     transition: all 0.15s;
@@ -657,7 +657,7 @@
     background: var(--surface-glow, rgba(60, 200, 180, 0.12));
     border: 1px solid var(--accent-glow, rgba(60, 200, 180, 0.25));
     color: var(--accent-primary, rgba(100, 230, 210, 0.9));
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 12px;
     cursor: pointer;
 }
@@ -684,7 +684,7 @@
 .channel-reorder .order-btn {
     width: 24px;
     height: 24px;
-    border-radius: 4px;
+    border-radius: 10px;
     border: var(--glass-border, 1px solid rgba(255, 255, 255, 0.15));
     background: var(--surface-color, transparent);
     color: var(--text-muted, rgba(255, 255, 255, 0.6));

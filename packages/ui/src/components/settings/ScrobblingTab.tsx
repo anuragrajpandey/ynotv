@@ -181,7 +181,7 @@ export function ScrobblingTab() {
                   </div>
                   <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '0 0 12px 0' }}>
                     {i18n.t('settings:scrobbling.goToUrlPrefix')}{' '}
-                    <a href={traktVerificationUrl} target="_blank" rel="noreferrer" style={{ color: '#00d4ff' }}>
+                    <a href={traktVerificationUrl} target="_blank" rel="noreferrer" style={{ color: '#ff8c00' }}>
                       {traktVerificationUrl}
                     </a>
                     {' '}{i18n.t('settings:scrobbling.goToUrlSuffix')}

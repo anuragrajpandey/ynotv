@@ -39,8 +39,8 @@
 }
 
 .back-button-overlay__btn:hover {
-  background: var(--stremio-overlay-btn-hover-bg, color-mix(in srgb, var(--accent-primary, #00d4ff) 20%, var(--surface-color, rgba(20, 20, 30, 0.6))));
-  border-color: var(--stremio-overlay-btn-hover-border-color, color-mix(in srgb, var(--accent-primary, #00d4ff) 50%, rgba(255, 255, 255, 0.3)));
+  background: var(--stremio-overlay-btn-hover-bg, color-mix(in srgb, var(--accent-primary, #ff8c00) 20%, var(--surface-color, rgba(20, 20, 30, 0.6))));
+  border-color: var(--stremio-overlay-btn-hover-border-color, color-mix(in srgb, var(--accent-primary, #ff8c00) 50%, rgba(255, 255, 255, 0.3)));
   color: var(--stremio-overlay-btn-hover-color, #fff);
   transform: var(--stremio-overlay-btn-hover-transform, scale(1.02));
   box-shadow: var(--stremio-overlay-btn-hover-shadow, none);
@@ -54,7 +54,7 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  color: var(--stremio-overlay-icon-color, var(--accent-primary, #00d4ff));
+  color: var(--stremio-overlay-icon-color, var(--accent-primary, #ff8c00));
 }
 
 .back-button-overlay__text {

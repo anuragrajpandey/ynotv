@@ -190,14 +190,14 @@ describe('settings store write path', () => {
     expect(store.getState().favoritesMode).toBe('perSource');
     expect(store.getState().showFavorites).toBe(true);
     const dispatched = dispatchSpy.mock.calls.find((c) =>
-      (c[0] as CustomEvent).type === 'ynotv:category-settings-changed'
+      (c[0] as CustomEvent).type === 'elitestocks:category-settings-changed'
     );
     expect(dispatched).toBeTruthy();
     const detail = (dispatched![0] as CustomEvent).detail;
     expect(detail.favoritesMode).toBe('perSource');
   });
 
-  it('setVodNavigationSettings dispatches the ynotv:vod-navigation-settings-changed event', () => {
+  it('setVodNavigationSettings dispatches the elitestocks:vod-navigation-settings-changed event', () => {
     const store = useSettingsStore;
     const dispatchSpy = vi.spyOn(window, 'dispatchEvent');
     store.getState().setVodNavigationSettings({ showVodAll: false, showVodFavorites: true });
@@ -205,7 +205,7 @@ describe('settings store write path', () => {
     expect(store.getState().showVodAll).toBe(false);
     expect(store.getState().showVodFavorites).toBe(true);
     const dispatched = dispatchSpy.mock.calls.find((c) =>
-      (c[0] as CustomEvent).type === 'ynotv:vod-navigation-settings-changed'
+      (c[0] as CustomEvent).type === 'elitestocks:vod-navigation-settings-changed'
     );
     expect(dispatched).toBeTruthy();
     const detail = (dispatched![0] as CustomEvent).detail;

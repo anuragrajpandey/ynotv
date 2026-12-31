@@ -6,7 +6,7 @@ import { useLiveQuery } from '../hooks/useSqliteLiveQuery';
 import { useCategoriesBySource, useEnabledSources, type CategoryWithCount, type SourceWithCategories } from '../hooks/useChannels';
 import { db, getWatchlistCount, type CustomGroup, updateCategoryEnabled, updateCategoryAlias, type CustomPlaylist, type PlaylistCategoryLink, type CategoryFolder, updateCategoriesBatch } from '../db';
 import { PlaylistEditorModal } from './PlaylistEditorModal';
-import type { Source } from '@ynotv/core';
+import type { Source } from '@elitestockstv/core';
 import { useSourceVersion } from '../contexts/SourceVersionContext';
 import { normalizeBoolean } from '../utils/db-helpers';
 import { matchesSearch } from '../utils/searchNormalization';
@@ -149,7 +149,7 @@ const CategoryStripVisibilityContext = createContext(true);
 // flag. The only thing that can turn it off is the crash boundary below, which
 // sets a ONE-SHOT per-session sentinel on error so the legacy renderer boots
 // once for that session (never a dead sidebar) and then asks again next boot.
-const VIRT_CRASH_KEY = 'ynotv:virtualized-crashed';
+const VIRT_CRASH_KEY = 'elitestocks:virtualized-crashed';
 function useVirtualizedSidebar(): boolean {
   // Enabled unless a crash boundary set the session sentinel (then legacy runs
   // for the remainder of this session and the sentinel is cleared).
@@ -1592,7 +1592,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
 
   const [pinnedCategories, setPinnedCategories] = useState<string[]>(() => {
     try {
-      const saved = localStorage.getItem('ynotv:pinnedCategories');
+      const saved = localStorage.getItem('elitestocks:pinnedCategories');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -1604,7 +1604,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
     setPinnedCategories(prev => {
       if (prev.includes(key)) return prev;
       const next = [...prev, key];
-      localStorage.setItem('ynotv:pinnedCategories', JSON.stringify(next));
+      localStorage.setItem('elitestocks:pinnedCategories', JSON.stringify(next));
       return next;
     });
   };
@@ -1613,14 +1613,14 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
     const key = `${sourceId}:${categoryId}`;
     setPinnedCategories(prev => {
       const next = prev.filter(k => k !== key);
-      localStorage.setItem('ynotv:pinnedCategories', JSON.stringify(next));
+      localStorage.setItem('elitestocks:pinnedCategories', JSON.stringify(next));
       return next;
     });
   }, []);
 
   const [pinnedFolders, setPinnedFolders] = useState<string[]>(() => {
     try {
-      const saved = localStorage.getItem('ynotv:pinnedFolders');
+      const saved = localStorage.getItem('elitestocks:pinnedFolders');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -1632,7 +1632,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
     setPinnedFolders(prev => {
       if (prev.includes(key)) return prev;
       const next = [...prev, key];
-      localStorage.setItem('ynotv:pinnedFolders', JSON.stringify(next));
+      localStorage.setItem('elitestocks:pinnedFolders', JSON.stringify(next));
       return next;
     });
   }, []);
@@ -1641,7 +1641,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
     const key = `${sourceId}:${folderId}`;
     setPinnedFolders(prev => {
       const next = prev.filter(k => k !== key);
-      localStorage.setItem('ynotv:pinnedFolders', JSON.stringify(next));
+      localStorage.setItem('elitestocks:pinnedFolders', JSON.stringify(next));
       return next;
     });
   }, []);
@@ -1659,9 +1659,9 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
     const handleOverridesChange = () => {
       setSortOverridesVersion(prev => prev + 1);
     };
-    window.addEventListener('ynotv:category-sort-overrides-changed', handleOverridesChange);
+    window.addEventListener('elitestocks:category-sort-overrides-changed', handleOverridesChange);
     return () => {
-      window.removeEventListener('ynotv:category-sort-overrides-changed', handleOverridesChange);
+      window.removeEventListener('elitestocks:category-sort-overrides-changed', handleOverridesChange);
     };
   }, []);
 
@@ -1688,7 +1688,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
   const [sources, setSources] = useState<Record<string, string>>({});
   const [expandedSources, setExpandedSources] = useState<Record<string, boolean>>(() => {
     try {
-      const saved = localStorage.getItem('ynotv:expandedSources');
+      const saved = localStorage.getItem('elitestocks:expandedSources');
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -1696,7 +1696,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
   });
 
   useEffect(() => {
-    localStorage.setItem('ynotv:expandedSources', JSON.stringify(expandedSources));
+    localStorage.setItem('elitestocks:expandedSources', JSON.stringify(expandedSources));
   }, [expandedSources]);
   const { version } = useSourceVersion(); // Listen for source changes
 
@@ -1810,7 +1810,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
   // Custom Playlists states
   const [expandedPlaylists, setExpandedPlaylists] = useState<Record<string, boolean>>(() => {
     try {
-      const saved = localStorage.getItem('ynotv:expandedPlaylists');
+      const saved = localStorage.getItem('elitestocks:expandedPlaylists');
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -1822,7 +1822,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
   const [editingPlaylist, setEditingPlaylist] = useState<{ id: string; name: string } | null>(null);
 
   useEffect(() => {
-    localStorage.setItem('ynotv:expandedPlaylists', JSON.stringify(expandedPlaylists));
+    localStorage.setItem('elitestocks:expandedPlaylists', JSON.stringify(expandedPlaylists));
   }, [expandedPlaylists]);
 
   const handleTogglePlaylist = (playlistId: string) => {
@@ -1880,25 +1880,6 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
 
   // Recently Viewed Context Menu additions
   const [recentContextMenu, setRecentContextMenu] = useState<{ x: number, y: number } | null>(null);
-
-  // Generic Sidebar Item Context Menu additions
-  const [genericSidebarContextMenu, setGenericSidebarContextMenu] = useState<{ x: number, y: number, type: 'all' | 'watchlist', title: string } | null>(null);
-
-  const handleSidebarItemHide = async (type: 'all' | 'watchlist' | 'favorites' | 'recent') => {
-    // Write through the store setter (persists + dispatches the legacy event
-    // so Settings.tsx's local-state listener stays in sync).
-    const patch: Partial<CategorySettings> = {};
-    if (type === 'all') {
-      patch.showAllChannels = false;
-    } else if (type === 'watchlist') {
-      patch.showWatchlist = false;
-    } else if (type === 'favorites') {
-      patch.showFavorites = false;
-    } else {
-      patch.showRecentlyViewed = false;
-    }
-    useSettingsStore.getState().setCategorySettings(patch);
-  };
 
   // Category Context Menu additions
   const [categoryContextMenu, setCategoryContextMenu] = useState<{ x: number, y: number, categoryId: string, categoryName: string, sourceId: string, sourceName: string } | null>(null);
@@ -2831,10 +2812,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
           <button
             className={`category-item category-list-bar ${selectedCategoryId === null ? 'selected' : ''}`}
             onClick={() => onSelectCategory(null)}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              setGenericSidebarContextMenu({ x: e.clientX, y: e.clientY, type: 'all', title: t('allChannels') });
-            }}
+            onContextMenu={(e) => e.preventDefault()}
           >
             <div className="category-item-left">
               <span className="category-icon all-channels-icon">
@@ -2863,10 +2841,7 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
           <WatchlistButton
             selectedCategoryId={selectedCategoryId}
             onSelectCategory={onSelectCategory}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              setGenericSidebarContextMenu({ x: e.clientX, y: e.clientY, type: 'watchlist', title: 'Watchlist' });
-            }}
+            onContextMenu={(e) => e.preventDefault()}
           />
         )}
 
@@ -3410,7 +3385,6 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
           position={{ x: favoritesContextMenu.x, y: favoritesContextMenu.y }}
           onClose={() => setFavoritesContextMenu(null)}
           onManageFavorites={() => setManagingFavorites(true)}
-          onHide={() => handleSidebarItemHide('favorites')}
         />
       )}
 
@@ -3431,19 +3405,9 @@ export const CategoryStrip = memo(function CategoryStrip({ selectedCategoryId, o
               }
             );
           }}
-          onHide={() => handleSidebarItemHide('recent')}
         />
       )}
 
-      {/* Generic Sidebar Context Menu */}
-      {genericSidebarContextMenu && (
-        <SidebarItemContextMenu
-          position={{ x: genericSidebarContextMenu.x, y: genericSidebarContextMenu.y }}
-          title={genericSidebarContextMenu.title}
-          onClose={() => setGenericSidebarContextMenu(null)}
-          onHide={() => handleSidebarItemHide(genericSidebarContextMenu.type)}
-        />
-      )}
 
       {/* Favorite Manager Modal */}
       {managingFavorites && (

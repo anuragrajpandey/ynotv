@@ -44,7 +44,7 @@
   flex-shrink: 0;
   background: none;
   border: none;
-  border-radius: 4px;
+  border-radius: 10px;
   color: rgba(255,255,255,0.85);
   cursor: pointer;
   transition: background 0.15s;
@@ -78,7 +78,7 @@
 
 .pip-seek-fill {
   height: 100%;
-  background: linear-gradient(90deg, #00d4ff, #00a8cc);
+  background: linear-gradient(90deg, var(--accent-primary, #ff8c00), #cc7000);
   border-radius: 2px;
 }
 
@@ -150,7 +150,7 @@
   height: 28px;
   background: none;
   border: none;
-  border-radius: 4px;
+  border-radius: 10px;
   color: rgba(255,255,255,0.85);
   cursor: pointer;
   transition: background 0.15s;
@@ -195,8 +195,8 @@
 }
 
 .pip-ar-item.active {
-  background: rgba(0,212,255,0.12);
-  color: #00d4ff;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 12%, transparent);
+  color: var(--accent-primary, #ff8c00);
   font-weight: 600;
 }
 

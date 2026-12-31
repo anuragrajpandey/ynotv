@@ -327,7 +327,7 @@ export const useNuvioAuthStore = create<NuvioAuthStore>()(
           // Sync TMDB key locally if found
           const tmdbKey = profileSettings?.features?.tmdb_settings?.apiKey;
           if (tmdbKey) {
-            // Store setter persists and dispatches `ynotv:tmdb-key-changed`.
+            // Store setter persists and dispatches `elitestocks:tmdb-key-changed`.
             useSettingsStore.getState().setTmdbApiKey(tmdbKey);
           }
         } catch (e) {
@@ -457,7 +457,7 @@ export const useNuvioAuthStore = create<NuvioAuthStore>()(
       },
     }),
     {
-      name: 'ynotv-nuvio-auth',
+      name: 'elitestocks-nuvio-auth',
       partialize: (state) => ({
         token: state.token,
         refreshToken: state.refreshToken,

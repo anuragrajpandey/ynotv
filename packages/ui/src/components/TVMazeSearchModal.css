@@ -72,14 +72,14 @@
 }
 
 .tvmaze-input:focus {
-  border-color: #00d4ff;
+  border-color: var(--accent-primary, #ff8c00);
   background: rgba(255,255,255,0.1);
 }
 
 .tvmaze-search-btn {
-  background: #00d4ff;
+  background: var(--accent-primary, #ff8c00);
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 10px 16px;
   color: #000;
   font-weight: 600;
@@ -115,7 +115,7 @@
 }
 
 .tvmaze-result:hover { background: rgba(255,255,255,0.1); }
-.tvmaze-result:active { background: rgba(0,212,255,0.15); }
+.tvmaze-result:active { background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent); }
 .tvmaze-result.adding { opacity: 0.6; cursor: default; }
 
 .tvmaze-thumb {
@@ -155,14 +155,14 @@
 }
 
 .tvmaze-add-label {
-  background: rgba(0,212,255,0.15);
-  color: #00d4ff;
+  background: color-mix(in srgb, var(--accent-primary, #ff8c00) 15%, transparent);
+  color: var(--accent-primary, #ff8c00);
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
-  border: 1px solid rgba(0,212,255,0.3);
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
   user-select: none;
 }
 

@@ -7,11 +7,11 @@ import { useUIStore } from '../stores/uiStore';
 import { useSettingsStore } from '../stores/settingsStore';
 
 const BACKUP_DIR = 'backups';
-const BACKUP_PREFIX = 'ynotv-backup-';
-const LAST_BACKUP_KEY = 'ynotv:lastAutoBackupAt';
+const BACKUP_PREFIX = 'elitestocks-backup-';
+const LAST_BACKUP_KEY = 'elitestocks:lastAutoBackupAt';
 // Seeded once on first launch so a fresh install waits a full interval before
 // its first backup instead of backing up an empty database at startup.
-const INSTALL_TIME_KEY = 'ynotv:autoBackupInstalledAt';
+const INSTALL_TIME_KEY = 'elitestocks:autoBackupInstalledAt';
 
 export interface AutoBackupSettings {
     enabled: boolean;
@@ -277,7 +277,7 @@ export function startAutoBackupScheduler(): void {
         }
     }
     void scheduleNext();
-    window.addEventListener('ynotv:auto-backup-settings-changed', scheduleNext);
+    window.addEventListener('elitestocks:auto-backup-settings-changed', scheduleNext);
 }
 
 export function stopAutoBackupScheduler(): void {
@@ -287,5 +287,5 @@ export function stopAutoBackupScheduler(): void {
         syncWatchUnsubscribe();
         syncWatchUnsubscribe = null;
     }
-    window.removeEventListener('ynotv:auto-backup-settings-changed', scheduleNext);
+    window.removeEventListener('elitestocks:auto-backup-settings-changed', scheduleNext);
 }

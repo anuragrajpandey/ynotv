@@ -1303,7 +1303,7 @@ function DownloadsTab({ onPlay }: DownloadsTabProps) {
     const [searchQuery, setSearchQuery] = useState('');
     const [showPosters, setShowPosters] = useState<boolean>(() => {
         try {
-            return localStorage.getItem('ynotv-downloads-show-posters') !== 'false';
+            return localStorage.getItem('elitestocks-downloads-show-posters') !== 'false';
         } catch {
             return true;
         }
@@ -1434,7 +1434,7 @@ function DownloadsTab({ onPlay }: DownloadsTabProps) {
                             onChange={(e) => {
                                 setShowPosters(e.target.checked);
                                 try {
-                                    localStorage.setItem('ynotv-downloads-show-posters', String(e.target.checked));
+                                    localStorage.setItem('elitestocks-downloads-show-posters', String(e.target.checked));
                                 } catch (err) {
                                     console.error('[DownloadsTab] Failed to save poster preference:', err);
                                 }
