@@ -1,3 +1,4 @@
+import { clampSeek } from '../utils/clampSeek';
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import * as dialog from '@tauri-apps/plugin-dialog';
@@ -503,7 +504,8 @@ export const Bridge = {
         return invoke('mpv_set_volume', { volume: parseFloat(String(volume)) });
     },
 
-    async seek(seconds: number) {
+    async seek(position: number) {
+        const seconds = clampSeek(position);
         if (REDIRECT_CONTROLS_TO_CAST && isCasting) {
             try {
                 return await invoke('cast_seek', { seconds: parseFloat(String(seconds)) });

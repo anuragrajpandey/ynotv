@@ -115,7 +115,7 @@
 .swap-btn,
 .delete-btn {
     padding: 6px 12px;
-    border-radius: 4px;
+    border-radius: 10px;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
@@ -147,7 +147,7 @@
 
 .test-btn {
     padding: 6px 12px;
-    border-radius: 4px;
+    border-radius: 10px;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
@@ -186,7 +186,7 @@
     padding: 10px;
     background: var(--surface-color, rgba(255, 255, 255, 0.05));
     border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
-    border-radius: 4px;
+    border-radius: 10px;
     color: var(--text-secondary, rgba(255, 255, 255, 0.8));
     cursor: pointer;
     font-size: 0.85rem;
@@ -246,7 +246,7 @@
 .confirm-btn,
 .cancel-btn {
     padding: 8px 14px;
-    border-radius: 4px;
+    border-radius: 10px;
     font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
@@ -298,7 +298,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
+    border-radius: 10px;
     transition: color 0.2s, background 0.2s;
 }
 
@@ -777,7 +777,7 @@
     height: 28px;
     background: var(--surface-color, rgba(255, 255, 255, 0.04));
     border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.08));
-    border-radius: 6px;
+    border-radius: 10px;
     color: var(--text-muted, rgba(255, 255, 255, 0.5));
     cursor: pointer;
     transition: all 0.15s ease;
@@ -804,7 +804,7 @@
     padding: 6px 12px;
     background: var(--surface-glow, rgba(255, 140, 0, 0.1));
     border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.25));
-    border-radius: 8px;
+    border-radius: 10px;
     color: var(--accent-primary, rgba(255, 140, 0, 0.9));
     font-size: 0.75rem;
     font-weight: 600;
@@ -834,7 +834,7 @@
     height: 30px;
     background: var(--surface-color, rgba(255, 255, 255, 0.04));
     border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.08));
-    border-radius: 8px;
+    border-radius: 10px;
     color: var(--text-secondary, rgba(255, 255, 255, 0.6));
     cursor: pointer;
     transition: all 0.15s ease;

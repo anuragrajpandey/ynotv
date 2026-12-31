@@ -225,7 +225,7 @@
     outline: none;
     box-sizing: border-box;
     flex-shrink: 0;
-    border-radius: 4px;
+    border-radius: 10px;
 }
 
 .multiview-cell-controls-btn svg {

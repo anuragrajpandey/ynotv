@@ -280,7 +280,7 @@
 .spm-refresh-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 5px 12px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.7);

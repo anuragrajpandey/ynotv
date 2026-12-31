@@ -128,7 +128,7 @@
 
 .stremio-addon-install-btn {
   padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: none;
   background: linear-gradient(135deg, var(--accent-glow, rgba(255, 140, 0, 0.2)), var(--surface-color, rgba(255, 140, 0, 0.1)));
   color: var(--accent-primary, #ff8c00);
@@ -224,7 +224,7 @@
 
 .stremio-addon-remove-btn {
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 80, 80, 0.2);
   background: rgba(255, 80, 80, 0.08);
   color: rgba(255, 120, 120, 0.9);
@@ -258,7 +258,7 @@
   background: var(--surface-color, rgba(255, 255, 255, 0.04));
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.06));
   color: var(--text-muted, rgba(255, 255, 255, 0.5));
-  border-radius: 4px;
+  border-radius: 10px;
   width: 24px;
   height: 24px;
   font-size: 0.65rem;
@@ -285,7 +285,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: 10px;
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
   background: var(--surface-color, rgba(255, 255, 255, 0.04));
   color: var(--text-secondary, rgba(255, 255, 255, 0.6));
@@ -304,7 +304,7 @@
 
 .stremio-addon-toggle-btn {
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: 10px;
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.15));
   background: var(--surface-color, rgba(255, 255, 255, 0.06));
   color: var(--text-secondary, rgba(255, 255, 255, 0.8));
@@ -337,7 +337,7 @@
   padding: 6px 14px;
   font-size: 0.8rem;
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   border: 1px solid var(--accent-primary, #ff8c00);

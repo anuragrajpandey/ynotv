@@ -174,7 +174,7 @@
     border: 1px solid var(--border-color, #2a2a2a);
     background: transparent;
     color: var(--text-secondary, #888);
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
@@ -417,7 +417,7 @@
     justify-content: center;
     background: var(--surface-hover, rgba(60, 60, 60, 0.9));
     border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
-    border-radius: 8px;
+    border-radius: 10px;
     color: var(--text-secondary, rgba(255, 255, 255, 0.7));
     cursor: pointer;
     transition: all 0.2s ease;
@@ -1080,7 +1080,7 @@
     border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
     color: var(--text-secondary, rgba(255, 255, 255, 0.7));
     padding: 6px 14px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -1553,7 +1553,7 @@
     font-weight: 500;
     text-align: left;
     cursor: pointer;
-    border-radius: 6px;
+    border-radius: 10px;
     white-space: nowrap;
     transition: all 0.2s ease;
     display: flex;
@@ -1745,7 +1745,7 @@
     border: none;
     background: transparent;
     color: var(--text-secondary, rgba(255, 255, 255, 0.6));
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -1893,7 +1893,7 @@
     padding: 6px 12px;
     font-size: 0.8rem;
     border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
-    border-radius: 4px;
+    border-radius: 10px;
     cursor: pointer;
     outline: none;
 }

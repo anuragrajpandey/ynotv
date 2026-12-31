@@ -4212,7 +4212,8 @@
       "dismissHint": "Auto-dismisses in {{seconds}}s · Press Esc or {{key}} to close"
     },
     "fullscreen": "Full screen",
-    "exitFullscreen": "Exit full screen"
+    "exitFullscreen": "Exit full screen",
+    "bufferingShort": "Buffering"
   },
   "stremio": {
     "account": "Account",

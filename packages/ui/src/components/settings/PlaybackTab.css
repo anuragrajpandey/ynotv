@@ -89,7 +89,7 @@
 
 .playback-actions button {
   padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -234,7 +234,7 @@
 
 .timeshift-preset-btn {
   padding: 8px 18px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.12));
   background: var(--surface-color, rgba(255, 255, 255, 0.06));
   color: var(--text-secondary, rgba(255, 255, 255, 0.75));
@@ -377,7 +377,7 @@
 
 .stremio-picker-btn {
   padding: 8px 16px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.12));
   background: var(--surface-color, rgba(255, 255, 255, 0.06));
   color: var(--text-secondary, rgba(255, 255, 255, 0.7));

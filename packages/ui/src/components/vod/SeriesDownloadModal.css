@@ -236,7 +236,7 @@
 
 .series-download-modal__btn-cancel {
   padding: 9px 18px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.8);
@@ -253,7 +253,7 @@
 
 .series-download-modal__btn-confirm {
   padding: 9px 20px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: linear-gradient(135deg, var(--accent-primary, #ff8c00), #0072ff);
   border: none;
   color: #fff;

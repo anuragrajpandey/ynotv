@@ -70,7 +70,7 @@
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: 10px;
   transition: all 0.15s;
 }
 
@@ -363,7 +363,7 @@
 
 .fac-btn-mini {
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.75);
@@ -637,7 +637,7 @@
 
 .fac-card-accept-btn {
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: 10px;
   border: none;
   background: var(--accent-primary, #ff8c00);
   color: #000;
@@ -653,7 +653,7 @@
 
 .fac-card-dismiss-btn {
   padding: 5px 10px;
-  border-radius: 6px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: none;
   color: rgba(255, 255, 255, 0.6);
@@ -792,7 +792,7 @@
 
 .fac-btn-primary {
   padding: 8px 18px;
-  border-radius: 6px;
+  border-radius: 10px;
   border: none;
   background: var(--accent-primary, #ff8c00);
   color: #000;
@@ -813,7 +813,7 @@
 
 .fac-btn-secondary {
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.8);

@@ -192,7 +192,7 @@
 .slg-close-btn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  border-radius: 10px;
   color: rgba(255, 255, 255, 0.7);
   width: 28px;
   height: 28px;
@@ -738,7 +738,7 @@
   padding: 2px 4px;
   font-size: 0.75rem;
   line-height: 1;
-  border-radius: 3px;
+  border-radius: 10px;
   transition: all 0.12s ease;
 }
 

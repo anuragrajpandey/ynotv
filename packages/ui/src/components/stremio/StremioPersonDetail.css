@@ -61,7 +61,7 @@
   width: fit-content;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 8px 16px;
   color: var(--color-ink-muted, rgba(255, 255, 255, 0.7));
   font-size: 0.875rem;

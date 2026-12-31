@@ -1423,6 +1423,8 @@ async fn mpv_set_volume<R: Runtime>(app: AppHandle<R>, volume: f64) -> Result<()
 
 #[tauri::command]
 async fn mpv_seek<R: Runtime>(app: AppHandle<R>, seconds: f64) -> Result<(), String> {
+    // mpv counts a negative absolute position from the END of the file.
+    let seconds = seconds.max(0.0);
     #[cfg(target_os = "macos")]
     {
         mpv_core::seek(&app, seconds).await
@@ -2122,7 +2124,7 @@ async fn popout_seek<R: Runtime>(app: AppHandle<R>, seconds: f64) -> Result<(), 
         inst.as_ref().and_then(|i| i.ipc_tx.clone())
     };
     if let Some(tx) = tx {
-        mpv_popout::send_ipc(&tx, "seek", vec![serde_json::json!(seconds), serde_json::json!("absolute")]).await;
+        mpv_popout::send_ipc(&tx, "seek", vec![serde_json::json!(seconds.max(0.0)), serde_json::json!("absolute")]).await;
     }
     Ok(())
 }

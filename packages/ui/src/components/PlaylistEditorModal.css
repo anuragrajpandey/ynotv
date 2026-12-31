@@ -350,7 +350,7 @@
 
 .ple-add-btn {
     padding: 4px 8px;
-    border-radius: 5px;
+    border-radius: 10px;
     background: rgba(255, 255, 255, 0.06);
     color: var(--text-primary, #fff);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -808,7 +808,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
+    border-radius: 10px;
     transition: all 0.2s;
 }
 
@@ -1074,7 +1074,7 @@
 
 .ple-add-custom-cat-btn {
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: 10px;
     background: rgba(255, 255, 255, 0.05);
     color: var(--text-primary, #fff);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1094,7 +1094,7 @@
 
 .ple-block-target-btn {
     padding: 4px 8px;
-    border-radius: 5px;
+    border-radius: 10px;
     background: rgba(255, 255, 255, 0.04);
     color: var(--text-secondary, #aaa);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1292,7 +1292,7 @@
     padding: 2px 6px;
     font-size: 0.85rem;
     font-weight: 600;
-    border-radius: 4px;
+    border-radius: 10px;
     background: rgba(255, 255, 255, 0.06);
     color: var(--text-primary, #fff);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -1317,7 +1317,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
+    border-radius: 10px;
     transition: all 0.2s ease;
 }
 
@@ -1450,7 +1450,7 @@
   background: color-mix(in srgb, var(--accent-primary, #ff8c00) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 30%, transparent);
   color: var(--accent-primary, #ff8c00);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 4px 10px;
   font-size: 0.78rem;
   font-weight: 600;
@@ -1504,7 +1504,7 @@
   color: rgba(255, 255, 255, 0.6);
   cursor: pointer;
   padding: 2px 4px;
-  border-radius: 4px;
+  border-radius: 10px;
   transition: all 0.15s ease;
 }
 

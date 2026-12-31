@@ -395,7 +395,7 @@
   height: 28px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  border-radius: 10px;
   color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   padding: 5px;
@@ -1989,7 +1989,7 @@ html.epg-disable-channel-fade .guide-channels {
   background: var(--accent-glow, rgba(255, 140, 0, 0.15));
   border: 1px solid color-mix(in srgb, var(--accent-primary, #ff8c00) 40%, transparent);
   color: var(--accent-primary, #ff8c00);
-  border-radius: 4px;
+  border-radius: 10px;
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
@@ -2509,7 +2509,7 @@ html.epg-disable-channel-fade .guide-channels {
   width: 32px;
   height: 32px;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2922,7 +2922,7 @@ html[data-theme]:has(.guide-transparent-mode) .category-strip {
 .multiview-slot-btn {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: rgba(255, 255, 255, 0.8);

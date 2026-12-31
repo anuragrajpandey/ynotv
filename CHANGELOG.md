@@ -7,6 +7,12 @@
 - **Sign-in screen** - Shown at launch until a playlist is added. Xtream Codes first, M3U link or file as the alternative. Can be skipped.
 - **Low-end PC mode** - One switch in `Settings → Performance`, enabled automatically on weak hardware.
 
+### Latest
+
+- Buffering spinner for live TV, movies and shows.
+- Skipping back near the start now stops at 0:00 instead of jumping to the end.
+- Rounder buttons and short entrance and press animations.
+
 ### Removed
 
 - Startup settings, game controller support and the phone remote.

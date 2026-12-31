@@ -5,6 +5,29 @@
   outline-offset: 2px;
 }
 
+/* Motion. :where() has no specificity, so a component's own transition wins.
+   `scale` and `translate` are used so existing transforms are left alone. */
+:where(button, [role='button']) {
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+    opacity 0.18s ease, scale 0.12s ease;
+}
+
+:where(button, [role='button']):active:not(:disabled) {
+  scale: 0.96;
+}
+
+@keyframes polish-rise {
+  from { opacity: 0; translate: 0 14px; }
+}
+
+@keyframes polish-fade {
+  from { opacity: 0; }
+}
+
+@keyframes polish-pop {
+  from { opacity: 0; scale: 0.96; }
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 140, 0, 0.35) transparent;

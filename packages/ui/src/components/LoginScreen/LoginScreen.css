@@ -267,3 +267,11 @@ body:has(.login-screen) .title-bar {
     display: none;
   }
 }
+
+.login-card {
+  animation: polish-rise 0.26s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.login-intro {
+  animation: polish-fade 0.22s ease-out backwards;
+}

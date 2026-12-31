@@ -1061,7 +1061,7 @@ html.modern-ui-v3 .now-playing-bar.clean-design::after,
   font-size: 0.7rem;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   gap: 6px;

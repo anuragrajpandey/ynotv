@@ -1,0 +1,76 @@
+.buffering-spinner {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.buffering-spinner-disc {
+  width: 104px;
+  height: 104px;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgba(10, 8, 6, 0.62);
+  animation: media-spinner-in 0.25s ease-out both;
+}
+
+.media-spinner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.media-spinner-track {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 4;
+}
+
+.media-spinner-arc,
+.media-spinner-inner,
+.media-spinner-play {
+  transform-origin: 32px 32px;
+}
+
+.media-spinner-arc {
+  stroke-width: 4.5;
+  stroke-dasharray: 118 52;
+  animation: media-spinner-turn 1s linear infinite;
+}
+
+.media-spinner-inner {
+  stroke: rgba(255, 140, 0, 0.45);
+  stroke-width: 2;
+  stroke-dasharray: 18 41.7;
+  animation: media-spinner-turn 1.8s linear infinite reverse;
+}
+
+.media-spinner-play {
+  fill: #fff;
+  animation: media-spinner-breathe 1.4s ease-in-out infinite;
+}
+
+@keyframes media-spinner-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes media-spinner-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes media-spinner-in {
+  from { opacity: 0; scale: 0.85; }
+}
+
+/* A spinner that does not move looks frozen, so it keeps turning, slowly. */
+@media (prefers-reduced-motion: reduce) {
+  .media-spinner .media-spinner-arc {
+    animation-duration: 3s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

@@ -95,6 +95,7 @@ import { VideoErrorOverlay } from './components/VideoErrorOverlay';
 import { AudioVisualizer, type VisualizerMode } from './components/AudioVisualizer';
 import { StreamRetryOverlay } from './components/StreamRetryOverlay';
 import { FailoverOverlay } from './components/FailoverOverlay';
+import { BufferingSpinner } from './components/MediaSpinner/MediaSpinner';
 import { ChannelLoadingOverlay } from './components/ChannelLoadingOverlay';
 import { CastButton } from './components/CastButton';
 import { CastOverlay } from './components/CastOverlay';
@@ -881,6 +882,8 @@ function App() {
     currentChannel,
     vodInfo,
     vodLoadingInfo,
+    pausedForCache,
+    coreIdle,
     loadingState,
     catchupInfo,
     isCatchup,
@@ -5067,8 +5070,20 @@ function useTmdbPresencePoster(
           <FailoverOverlay state={failoverState} />
         )}
 
+        {/* Spinner whenever a video stalls mid-play: live, movies and shows.
+            `playing` is false when the user pauses, so pause never shows it. */}
+        <BufferingSpinner
+          label={i18n.t('player:bufferingShort')}
+          active={
+            playing && (pausedForCache || coreIdle) && (!!currentChannel || !!vodInfo)
+            && !error && !retryState?.isRetrying && !failoverState?.isFailingOver
+            && (loadingState === 'idle' || loadingState === 'buffering')
+            && activeView === 'none' && !Bridge.getIsCasting?.()
+          }
+        />
+
         {/* Channel loading & buffering overlay */}
-        {loadingState !== 'idle' && !retryState?.isRetrying && !failoverState?.isFailingOver && activeView !== 'guide' && (
+        {loadingState !== 'idle' && loadingState !== 'buffering' && !retryState?.isRetrying && !failoverState?.isFailingOver && activeView !== 'guide' && (
           <ChannelLoadingOverlay
             channelName={currentChannel?.name || 'Channel'}
             loadingState={loadingState}

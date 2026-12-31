@@ -1078,7 +1078,7 @@ select.nuvio-input option {
   gap: 6px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 8px 16px;
   color: #fff;
   font-size: 0.8rem;
@@ -1445,7 +1445,7 @@ select.nuvio-input option {
   align-items: center;
   gap: 12px;
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: 10px;
   text-align: left;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);

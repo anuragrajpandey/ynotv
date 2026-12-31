@@ -137,7 +137,7 @@
   color: #ffffff;
   border: none;
   padding: 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -345,7 +345,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--text-primary, #ffffff);
   padding: 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -368,7 +368,7 @@
   border: 1px solid rgba(239, 68, 68, 0.2);
   color: #f87171;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;

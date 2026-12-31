@@ -79,7 +79,7 @@
 .tvmaze-search-btn {
   background: var(--accent-primary, #ff8c00);
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 10px 16px;
   color: #000;
   font-weight: 600;

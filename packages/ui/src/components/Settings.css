@@ -123,7 +123,7 @@
   color: var(--text-muted, rgba(255, 255, 255, 0.5));
   font-size: 1rem;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 10px;
   transition: all 0.15s ease;
 }
 
@@ -334,7 +334,7 @@
   color: var(--accent-primary, #ff8c00);
   border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.4));
   padding: 6px 12px;
-  border-radius: 4px;
+  border-radius: 10px;
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
@@ -368,7 +368,7 @@
   color: var(--accent-primary, #ff8c00);
   border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.4));
   padding: 6px 12px;
-  border-radius: 4px;
+  border-radius: 10px;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -537,7 +537,7 @@
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
   color: var(--text-secondary, rgba(255, 255, 255, 0.7));
   padding: 6px 12px;
-  border-radius: 4px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 0.8rem;
   transition: all 0.15s ease;
@@ -784,7 +784,7 @@
   flex: 1;
   padding: 10px;
   border: 1px solid var(--accent-primary, rgba(255, 140, 0, 0.4));
-  border-radius: 4px;
+  border-radius: 10px;
   background: var(--surface-glow, rgba(255, 140, 0, 0.15));
   color: var(--accent-primary, #ff8c00);
   cursor: pointer;
@@ -1302,7 +1302,7 @@
   width: 100%;
   padding: 10px;
   border: 1px dashed var(--surface-border, rgba(255, 255, 255, 0.2));
-  border-radius: 4px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-secondary, rgba(255, 255, 255, 0.6));
   cursor: pointer;
@@ -1338,7 +1338,7 @@
   margin-top: 8px;
   padding: 6px 12px;
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
-  border-radius: 4px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-muted, rgba(255, 255, 255, 0.5));
   cursor: pointer;
@@ -1554,7 +1554,7 @@
   backdrop-filter: blur(8px) saturate(130%) !important;
   -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
   border: var(--src-act-border, 1px solid var(--surface-border, rgba(255, 255, 255, 0.1))) !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   color: var(--src-act-color, var(--text-secondary, rgba(255, 255, 255, 0.7))) !important;
   cursor: pointer !important;
   transition: all 0.2s ease !important;
@@ -1609,7 +1609,7 @@
   border: var(--src-sync-border, 1px solid var(--surface-border, rgba(255, 255, 255, 0.1))) !important;
   color: var(--src-sync-color, var(--text-secondary, rgba(255, 255, 255, 0.8))) !important;
   padding: 5px 12px !important;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 0.7rem !important;
   font-weight: 600;
@@ -1649,7 +1649,7 @@
   /* Match .cancel-btn style */
   padding: 10px;
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
-  border-radius: 4px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-secondary, rgba(255, 255, 255, 0.6));
   cursor: pointer;
@@ -1720,7 +1720,7 @@
   min-width: 120px;
   padding: 6px 12px;
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
-  border-radius: 4px;
+  border-radius: 10px;
   background: var(--surface-color, rgba(255, 255, 255, 0.03));
   color: var(--text-primary, white);
   font-size: 0.85rem;
@@ -1838,7 +1838,7 @@
   border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
   color: var(--text-muted, rgba(255, 255, 255, 0.5));
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 10px;
   transition: all 0.15s ease;
   padding: 0;
 }
@@ -1854,3 +1854,11 @@
   height: 14px;
   display: block;
 }
+
+.settings-panel {
+  animation: polish-rise 0.26s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.settings-content > * {
+  animation: polish-fade 0.22s ease-out backwards;
+}

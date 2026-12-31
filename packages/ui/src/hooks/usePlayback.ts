@@ -1,3 +1,4 @@
+import { clampSeek } from '../utils/clampSeek';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import type { RetryState } from '../components/StreamRetryOverlay';
 import { invoke } from '@tauri-apps/api/core';
@@ -350,6 +351,8 @@ export interface PlaybackState {
     duration: number;
     programDesc?: string;
   } | null;
+  pausedForCache: boolean;
+  coreIdle: boolean;
   loadingState: 'idle' | 'loading' | 'buffering' | 'unavailable';
 
   // Refs
@@ -2758,7 +2761,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
     setFailoverState(null);
   }, [vodInfo, position, duration, clearPendingSeeks]);
 
-  const handleSeek = useCallback(async (seconds: number) => {
+  const handleSeek = useCallback(async (target: number) => {
+    const seconds = clampSeek(target);
     seekingRef.current = true;
     wasSeekingRef.current = true;
     setPosition(seconds);
@@ -2830,6 +2834,8 @@ export function usePlayback(options: UsePlaybackOptions): PlaybackState {
     currentChannel,
     vodInfo,
     vodLoadingInfo,
+    pausedForCache,
+    coreIdle,
     loadingState,
     catchupInfo,
     volumeDraggingRef,

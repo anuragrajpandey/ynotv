@@ -69,7 +69,7 @@
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.2));
   background: transparent;
   color: var(--text-secondary, #888);
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.15s ease;
 }

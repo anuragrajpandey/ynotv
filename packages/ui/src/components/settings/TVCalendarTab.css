@@ -9,7 +9,7 @@
   background: linear-gradient(135deg, var(--surface-glow, rgba(255, 140, 0, 0.2)), var(--accent-glow, rgba(255, 140, 0, 0.1)));
   color: var(--accent-primary, #ff8c00);
   border: 1px solid var(--accent-glow, rgba(255, 140, 0, 0.4));
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 10px 20px;
   font-size: 0.9rem;
   font-weight: 500;
