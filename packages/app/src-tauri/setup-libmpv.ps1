@@ -12,9 +12,7 @@ $expectedSha256 = "E9C87D19055BC5A82771B2B48E9FBAE047BD5180603F5A1AAAE10C90CA690
 
 $dllUrls = @(
     $env:ELITESTOCKS_LIBMPV_URL,
-    "https://github.com/tbeezy/ynotv/releases/download/v-assets/libmpv-2.dll",
-    "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20260505/mpv-dev-x86_64-v3-20260505-git-cfd818b.7z",
-    "https://github.com/harborstremio/harbor/releases/download/mpvdll/libmpv-2.dll"
+    "https://raw.githubusercontent.com/anuragrajpandey/EliteStocksTV-Player/build-assets/libmpv-2.dll.7z"
 ) | Where-Object { $_ -and $_.Trim() -ne "" }
 
 $dllPath = Join-Path $libDir "libmpv-2.dll"
