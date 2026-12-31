@@ -35,7 +35,7 @@
     "updater": {
       "active": true,
       "dialog": false,
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZGRERENzgyRkQ3MkE3REMKUldUY3AzTDlndGZkYjZhdVB0QmpTellTMUU3VGdTcXFORWlXbzduMWMrd2V2dk4rR2xKWW95T0kK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDk2NUQwMkY3QTNCMDc4NUMKUldSY2VMQ2o5d0pkbG5wWThuVnJSL1phVlAremtMbmFZZVU3bm54a3hhdHFlSllvNndEK2dTZUcK",
       "endpoints": [
         "https://github.com/anuragrajpandey/EliteStocksTV-Player/releases/latest/download/latest.json"
       ]
